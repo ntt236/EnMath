@@ -171,7 +171,7 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
       <div className="space-y-2">
         <label
           htmlFor="class-select"
-          className="flex items-center gap-2 text-xs font-semibold text-slate-800"
+          className="flex items-center gap-2 text-sm font-semibold text-slate-800"
         >
           <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#2563EB] font-mono text-[11px] font-bold text-white shadow-sm shadow-blue-600/20">
             {isStep1Done ? <Check className="h-3 w-3" /> : "1"}
@@ -185,17 +185,17 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
             value={selectedClassId}
             onChange={handleClassChange}
             className={cn(
-              "h-11 w-full appearance-none rounded-xl border bg-white pl-10 pr-9 text-base font-medium text-slate-900 transition-all sm:text-sm",
+              "h-12 w-full appearance-none rounded-xl border bg-white pl-10 pr-9 text-base font-medium text-slate-900 transition-all sm:text-[15px]",
               isStep1Done
                 ? "border-blue-200 hover:border-blue-300"
                 : "border-slate-200 hover:border-slate-300",
               "focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/15"
             )}
           >
-            <option value="">Chọn lớp của em (vd: Lớp 9/1)</option>
+            <option value="">Chọn lớp của em</option>
             {initialClasses.map((cls) => (
               <option key={cls.id} value={cls.id}>
-                Lớp {cls.name} ({cls.students.length} học sinh)
+                Lớp {cls.name}
               </option>
             ))}
           </select>
@@ -208,7 +208,7 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
         <label
           id="student-picker-label"
           className={cn(
-            "flex items-center gap-2 text-xs font-semibold transition-colors",
+            "flex items-center gap-2 text-sm font-semibold transition-colors",
             isStep2Unlocked ? "text-slate-800" : "text-slate-400"
           )}
         >
@@ -233,7 +233,7 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
             aria-expanded={studentDropdownOpen}
             onClick={() => setStudentDropdownOpen((prev) => !prev)}
             className={cn(
-              "flex h-11 w-full items-center justify-between gap-2 rounded-xl border px-3.5 text-left text-base transition-all sm:text-sm",
+              "flex h-12 w-full items-center justify-between gap-2 rounded-xl border px-3.5 text-left text-base transition-all sm:text-[15px]",
               !isStep2Unlocked
                 ? "cursor-not-allowed border-slate-200/80 bg-slate-50 text-slate-400"
                 : studentDropdownOpen
@@ -283,8 +283,8 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
                     type="text"
                     value={studentQuery}
                     onChange={(e) => setStudentQuery(e.target.value)}
-                    placeholder={`Gõ tên để lọc trong ${students.length} học sinh...`}
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-xs"
+                    placeholder="Gõ tên để lọc nhanh..."
+                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm"
                   />
                 </div>
               </div>
@@ -343,7 +343,7 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
           type="submit"
           disabled={!canSubmit}
           className={cn(
-            "inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl text-sm font-medium transition-all",
+            "inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-all",
             canSubmit
               ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/20 hover:bg-[#1D4ED8] active:scale-[0.99]"
               : "cursor-not-allowed border border-slate-200/80 bg-slate-100 text-slate-400"

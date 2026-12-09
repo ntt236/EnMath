@@ -398,6 +398,11 @@
   - [page.tsx](file:///d:/Study-math/src/app/page.tsx): Bỏ danh sách 4 chương dài dòng trên trang chủ (giảm thêm truy vấn thừa); phủ nền `#F8FAFC` kết hợp họa tiết lưới chấm tọa độ mảnh `radial-gradient` `24×24px`; nâng cấp cột trái (chỉ hiện trên desktop, mobile vẫn tập trung 100% vào thẻ đăng nhập) với 3 inline feature pills (`Phát âm IPA UK/US`, `Lý thuyết song ngữ`, `Luyện đề 2 lượt`); thiết kế thẻ **Vào lớp học** nổi nhẹ (`rounded-2xl shadow-[0_8px_30px_rgb(15,23,42,0.04)]`) kèm cụm icon `GraduationCap` + nhãn `CỔNG HỌC SINH`.
   - [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Bước 1 chọn lớp có icon trường học + badge số `1` xanh `#2563EB`; Bước 2 nâng cấp thành dropdown lọc nhanh tên tiếng Việt có/không dấu trong danh sách 40+ học sinh (khóa nhập tay, bỏ dòng ghi chú thừa); nút **Vào lớp học →** chuyển mượt giữa trạng thái khóa (`bg-slate-100 text-slate-400`) và sẵn sàng (`bg-[#2563EB] hover:bg-[#1D4ED8] text-white`).
 
+### [LOG-057] Bỏ hiển thị sĩ số trong dropdown lớp, nâng vị trí & phóng to khung đăng nhập Trang chủ (`/`)
+- **Thay đổi:**
+  - [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Chỉ hiển thị `Lớp {name}` (bỏ `(X học sinh)`), tăng kích thước input/dropdown/nút lên `h-12 text-[15px]` và đổi placeholder lọc tên thành `"Gõ tên để lọc nhanh..."`.
+  - [page.tsx](file:///d:/Study-math/src/app/page.tsx): Đẩy khối nội dung lên cao hơn (`pt-8 sm:pt-12 lg:pt-20`, bỏ căn giữa dọc màn hình), mở rộng khung `max-w-6xl` và tăng cỡ chữ tiêu đề (`48px`), thẻ đăng nhập (`p-7 sm:p-8`) để giao diện thoáng và nổi bật hơn.
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

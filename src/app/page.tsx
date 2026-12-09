@@ -75,7 +75,7 @@ export default async function HomePage() {
     >
       {/* Full-width Aligned Topbar */}
       <header className="h-16 w-full border-b border-slate-200/90 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-white">
               <Image
@@ -107,37 +107,37 @@ export default async function HomePage() {
         </div>
       </header>
 
-      {/* Main Split Workspace — Centered on Dot-Grid Canvas */}
-      <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-4 py-8 sm:px-6 lg:py-12">
-        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+      {/* Main Split Workspace — Positioned Higher & Scaled Up for Crisp Presence */}
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-8 sm:px-6 sm:pt-12 lg:pt-20">
+        <div className="grid w-full grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left Column (Desktop Only): Crisp Minimalist Academic Intro + 3 Inline Feature Pills */}
-          <section className="hidden space-y-6 lg:col-span-7 lg:block">
+          <section className="hidden space-y-7 pt-2 lg:col-span-7 lg:block">
             <div className="space-y-4">
-              <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/95 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                 Toán 9 Song ngữ · Kết nối tri thức với cuộc sống
               </p>
 
-              <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-slate-900 xl:text-[42px]">
+              <h1 className="text-4xl font-bold leading-[1.14] tracking-tight text-slate-900 xl:text-[48px]">
                 Học Toán lớp 9
                 <br />
                 bằng Tiếng Anh
               </h1>
 
-              <p className="max-w-lg text-[15px] leading-relaxed text-slate-600">
+              <p className="max-w-xl text-base leading-relaxed text-slate-600">
                 Không gian tự học hiện đại dành cho học sinh Trường THCS Nguyễn Phú Hường — nắm vững thuật ngữ Toán quốc tế, hiểu sâu lý thuyết song ngữ và luyện đề thông minh theo từng bài học.
               </p>
             </div>
 
             {/* 3 Inline Feature Pills */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               {FEATURE_PILLS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <span
                     key={item.label}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-2 text-xs font-medium text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white/95 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
                   >
-                    <Icon className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                    <Icon className="h-4 w-4 shrink-0 text-[#2563EB]" />
                     {item.label}
                   </span>
                 );
@@ -146,21 +146,21 @@ export default async function HomePage() {
           </section>
 
           {/* Right Column: Tactile & Friendly Student Login Card (Sole focus on mobile) */}
-          <section className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_8px_30px_rgb(15,23,42,0.04)] sm:p-7">
+          <section className="mx-auto w-full max-w-lg lg:col-span-5 lg:max-w-none">
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_8px_30px_rgb(15,23,42,0.05)] sm:p-8">
               {/* Friendly Student Portal Identity Header */}
-              <div className="mb-6 flex items-start gap-3.5 border-b border-slate-100 pb-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+              <div className="mb-6 flex items-start gap-4 border-b border-slate-100 pb-5">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
                   <GraduationCap className="h-5 w-5" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-600">
                     Cổng học sinh
                   </p>
-                  <h2 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900">
+                  <h2 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
                     Vào lớp học
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-1 text-sm leading-relaxed text-slate-500">
                     Chọn đúng lớp, tên của em để bắt đầu học.
                   </p>
                 </div>

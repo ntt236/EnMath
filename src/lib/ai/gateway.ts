@@ -133,11 +133,14 @@ class DualEndpointAiGateway {
           } catch (err: unknown) {
             lastError = err;
             const msg = err instanceof Error ? err.message : String(err);
-            const isRateOrOverload =
-              msg.includes("429") ||
-              msg.includes("RESOURCE_EXHAUSTED") ||
+            const isModelOverloadOrMissing =
               msg.includes("503") ||
-              msg.includes("UNAVAILABLE");
+              msg.includes("UNAVAILABLE") ||
+              msg.includes("high demand") ||
+              msg.includes("404") ||
+              msg.includes("NOT_FOUND");
+            const isKeyRateLimit =
+              msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED");
             const isAuthInvalid =
               msg.includes("401") ||
               msg.includes("403") ||
@@ -146,7 +149,10 @@ class DualEndpointAiGateway {
 
             if (isAuthInvalid) {
               slot.disabled = true;
-            } else if (isRateOrOverload) {
+            } else if (isModelOverloadOrMissing) {
+              // Model-level outage/high demand: switch immediately to fallbackModel instead of burning all key slots
+              break;
+            } else if (isKeyRateLimit) {
               slot.cooldownUntil = Date.now() + this.cooldownMs;
             }
           }

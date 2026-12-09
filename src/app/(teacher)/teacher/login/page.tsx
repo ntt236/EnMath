@@ -90,7 +90,7 @@ export default function TeacherLoginPage() {
               Đăng nhập Giáo viên
             </CardTitle>
             <CardDescription>
-              Quản lý danh sách lớp, mã PIN 4 số, thống kê chi tiết bài làm và đánh giá học sinh bằng AI.
+              Quản lý lớp học, thống kê chi tiết bài làm, chấm lại ảnh tự luận và đánh giá học sinh bằng AI.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -110,7 +110,7 @@ export default function TeacherLoginPage() {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="giaovien.toan9@thcsnguyenphuhuong.edu.vn"
+                    placeholder="hanhle@enmath.edu.vn"
                     className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-3.5 text-base text-ink-primary placeholder:text-ink-disabled focus:border-line-active focus:outline-none focus:ring-2 focus:ring-primary/25 sm:text-sm"
                   />
                 </div>

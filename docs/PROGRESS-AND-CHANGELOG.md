@@ -388,6 +388,11 @@
   - Bổ sung Skeleton Loading tức thì `0ms` tại [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx), [lessons/[slug]/loading.tsx](file:///d:/Study-math/src/app/(student)/lessons/[slug]/loading.tsx), [teacher/loading.tsx](file:///d:/Study-math/src/app/(teacher)/teacher/loading.tsx).
   - Tối ưu [next.config.ts](file:///d:/Study-math/next.config.ts) (`avif/webp`, `compress`, `optimizePackageImports`) và tạo [vercel.json](file:///d:/Study-math/vercel.json) đặt serverless region tại **`sin1` (Singapore)** gần Việt Nam nhất kèm `maxDuration: 60s` cho các route AI Vision / AI Đánh giá / Import DOCX.
 
+### [LOG-055] Đổi email tài khoản Giáo viên sang `hanhle@enmath.edu.vn`
+- **Thay đổi:**
+  - Cập nhật trực tiếp email trong Supabase Auth (`auth.users`) và bảng `public.teachers` (giữ nguyên UUID nên toàn bộ lớp `9/1`, `9/2` và dữ liệu bài làm không thay đổi); đã xác thực đăng nhập trực tiếp `HTTP 200 OK`.
+  - Cập nhật placeholder trang đăng nhập [teacher/login/page.tsx](file:///d:/Study-math/src/app/(teacher)/teacher/login/page.tsx) và [seed-demo-class.ts](file:///d:/Study-math/scripts/seed-demo-class.ts).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

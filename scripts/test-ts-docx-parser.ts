@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseLessonDocxBuffer } from "../src/lib/curriculum/docx-parser";
 
-const SOURCE_DIR = "C:\\Users\\Admin\\Downloads\\gửi Triều\\gửi Triều";
+const SOURCE_DIR = process.env.CURRICULUM_SOURCE_DIR || "./curriculum-source";
 
 function walkDocx(dir: string): string[] {
   const out: string[] = [];

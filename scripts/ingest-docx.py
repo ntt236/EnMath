@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-SOURCE_DIR = Path(r"C:\Users\Admin\Downloads\gửi Triều\gửi Triều")
+SOURCE_DIR = Path(os.environ.get("CURRICULUM_SOURCE_DIR", "./curriculum-source"))
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_OUT = ROOT_DIR / "scripts" / "data"
 ASSETS_OUT = ROOT_DIR / "public" / "assets"

@@ -1,16 +1,12 @@
-# Bộ Tài Liệu Kế Hoạch Dự Án — Web Học Toán 9 Bằng Tiếng Anh (THCS Nguyễn Phú Hường)
+# Tài Liệu Kỹ Thuật — Math9 English
 
-Bộ kế hoạch được xây dựng dựa trên kiểm kê thực tế toàn bộ học liệu tại `C:\Users\Admin\Downloads\gửi Triều\gửi Triều` (4 Chương, 12 Bài học, 16 tiểu mục, 72 từ vựng kèm IPA, 12 trò chơi tương tác và 19 tệp hình ảnh).
+Tài liệu kiến trúc, cơ sở dữ liệu và lộ trình phát triển của hệ thống học Toán 9 song ngữ Anh – Việt (**Trường THCS Nguyễn Phú Hường**).
 
-## Danh Mục Tài Liệu Kế Hoạch
+## Danh mục tài liệu
 
-1. **[01-PROJECT-ARCHITECTURE-PLAN.md](./01-PROJECT-ARCHITECTURE-PLAN.md)**  
-   Kiến trúc tổng thể (Next.js App Router + Supabase + Vision AI), Tech Stack chuẩn hóa, phân quyền kép (Học sinh chọn Lớp + Tên có sẵn + PIN 4 số vs Giáo viên Supabase Auth), cơ chế chống gian lận 2 lượt làm bài và cấu trúc thư mục dự án.
-2. **[02-SUPABASE-SCHEMA-PLAN.md](./02-SUPABASE-SCHEMA-PLAN.md)**  
-   Sơ đồ ERD (Mermaid), mã SQL DDL đầy đủ cho **14 bảng PostgreSQL**, chính sách bảo mật **Row Level Security (RLS)**, cấu hình **Storage Buckets** (`lesson-assets` & `student-submissions` Private Signed URL), hàm RPC `verify_student_pin` chống dò PIN và View thống kê cho Giáo viên.
-3. **[03-CURRICULUM-CONTENT-AND-GAMES-PLAN.md](./03-CURRICULUM-CONTENT-AND-GAMES-PLAN.md)**  
-   Bản đồ chi tiết 4 Chương – 12 Bài – 16 Tiểu mục, pipeline bóc tách tự động 12 file `.docx` sang JSON/KaTeX/Supabase, thiết kế Flashcard 3D + IPA + phát âm TTS (UK/US, nghe chậm), cấu trúc 4 dạng bài tập I–IV và kiến trúc 8 module cho 12 Mini-Games.
-4. **[04-AI-GRADING-AND-TEACHER-ANALYTICS-PLAN.md](./04-AI-GRADING-AND-TEACHER-ANALYTICS-PLAN.md)**  
-   Quy trình **AI Vision chấm ảnh bài tự luận Phần IV** (hỗ trợ tiếng Anh & tiếng Việt, không lộ đáp án ở Lần 1, có Teacher Override), thiết kế **Dashboard Giáo viên** (`@tanstack/react-table`, Import CSV lớp + PIN, Drawer xem ảnh) và tính năng **AI Đánh giá học sinh**.
-5. **[05-UI-UX-DESIGN-SYSTEM-AND-ROADMAP.md](./05-UI-UX-DESIGN-SYSTEM-AND-ROADMAP.md)**  
-   Toàn bộ **Design Tokens & CSS Variables** chuẩn *Calm Minimalist EdTech* sẵn sàng dán vào `globals.css` & `tailwind.config.ts`, đặc tả từng màn hình theo phong cách *ForumFlash / Notion* và lộ trình triển khai 7 Phase kèm checklist kiểm thử trước khi deploy.
+1. **[01-PROJECT-ARCHITECTURE-PLAN.md](./01-PROJECT-ARCHITECTURE-PLAN.md)** — Kiến trúc tổng thể (Next.js App Router, Supabase, AI Gateway), phân quyền Học sinh / Giáo viên và cấu trúc thư mục dự án.
+2. **[02-SUPABASE-SCHEMA-PLAN.md](./02-SUPABASE-SCHEMA-PLAN.md)** — Sơ đồ ERD, thiết kế bảng PostgreSQL, chính sách Row Level Security (RLS), Storage Buckets và hàm RPC.
+3. **[03-CURRICULUM-CONTENT-AND-GAMES-PLAN.md](./03-CURRICULUM-CONTENT-AND-GAMES-PLAN.md)** — Cấu trúc chương trình 4 Chương – 12 Bài học – 16 Tiểu mục, quy trình số hóa học liệu `.docx` sang KaTeX và đặc tả 12 trò chơi tương tác.
+4. **[04-AI-GRADING-AND-TEACHER-ANALYTICS-PLAN.md](./04-AI-GRADING-AND-TEACHER-ANALYTICS-PLAN.md)** — Quy trình AI Vision chấm ảnh tự luận, ghi đè điểm của Giáo viên, bảng thống kê đa lớp và báo cáo đánh giá học sinh bằng AI.
+5. **[05-UI-UX-DESIGN-SYSTEM-AND-ROADMAP.md](./05-UI-UX-DESIGN-SYSTEM-AND-ROADMAP.md)** — Hệ thống Design Tokens, bố cục các màn hình và lộ trình triển khai.
+6. **[PROGRESS-AND-CHANGELOG.md](./PROGRESS-AND-CHANGELOG.md)** — Nhật ký triển khai và các bản cập nhật kỹ thuật.

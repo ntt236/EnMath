@@ -1,6 +1,6 @@
 # 03. Kế Hoạch Số Hóa Nội Dung Học Liệu & Thiết Kế 12 Trò Chơi Tương Tác
 
-> **Nguồn học liệu gốc:** `C:\Users\Admin\Downloads\gửi Triều\gửi Triều`  
+> **Nguồn học liệu:** Bộ giáo án Toán 9 song ngữ (*Kết nối tri thức với cuộc sống*)  
 > **Mục tiêu:** Đảm bảo 100% nội dung từ 12 file `.docx`, 17 ảnh logo/minh họa, 2 ảnh hình học nhúng và file `Câu lệnh thiết kế 12 trò chơi.docx` được bóc tách chính xác, hiển thị chuẩn công thức toán KaTeX, phát âm IPA mượt mà và không sai lệch bất kỳ đề/đáp án nào.
 
 ---

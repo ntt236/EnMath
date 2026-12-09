@@ -9,7 +9,7 @@
 
 ## 1. Tổng Quan Phạm Vi & Kiểm Kê Tài Nguyên Nguồn
 
-Dữ liệu nguồn tại `C:\Users\Admin\Downloads\gửi Triều\gửi Triều` đã được kiểm kê thực tế gồm **4 Chương, 12 Bài học (16 tiểu mục học tập), 72 từ vựng kèm IPA, 12 trò chơi chuyên biệt và 19 tệp hình ảnh**:
+Dữ liệu học liệu Toán 9 (*Kết nối tri thức với cuộc sống*) gồm **4 Chương, 12 Bài học (16 tiểu mục học tập), 72 từ vựng kèm IPA, 12 trò chơi chuyên biệt và 19 tệp hình ảnh**:
 
 | Chương | Tên Chương (EN / VI) | Số bài | Các bài học trong thư mục nguồn | Ghi chú cấu trúc phát hiện từ `.docx` |
 | :--- | :--- | :---: | :--- | :--- |

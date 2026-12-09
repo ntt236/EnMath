@@ -393,6 +393,11 @@
   - Cập nhật trực tiếp email trong Supabase Auth (`auth.users`) và bảng `public.teachers` (giữ nguyên UUID nên toàn bộ lớp `9/1`, `9/2` và dữ liệu bài làm không thay đổi); đã xác thực đăng nhập trực tiếp `HTTP 200 OK`.
   - Cập nhật placeholder trang đăng nhập [teacher/login/page.tsx](file:///d:/Study-math/src/app/(teacher)/teacher/login/page.tsx) và [seed-demo-class.ts](file:///d:/Study-math/scripts/seed-demo-class.ts).
 
+### [LOG-056] Tái thiết kế màn hình đăng nhập Học sinh phong cách Modern Calm EdTech (Dot-Grid + Searchable Student Picker)
+- **Thay đổi:**
+  - [page.tsx](file:///d:/Study-math/src/app/page.tsx): Bỏ danh sách 4 chương dài dòng trên trang chủ (giảm thêm truy vấn thừa); phủ nền `#F8FAFC` kết hợp họa tiết lưới chấm tọa độ mảnh `radial-gradient` `24×24px`; nâng cấp cột trái (chỉ hiện trên desktop, mobile vẫn tập trung 100% vào thẻ đăng nhập) với 3 inline feature pills (`Phát âm IPA UK/US`, `Lý thuyết song ngữ`, `Luyện đề 2 lượt`); thiết kế thẻ **Vào lớp học** nổi nhẹ (`rounded-2xl shadow-[0_8px_30px_rgb(15,23,42,0.04)]`) kèm cụm icon `GraduationCap` + nhãn `CỔNG HỌC SINH`.
+  - [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Bước 1 chọn lớp có icon trường học + badge số `1` xanh `#2563EB`; Bước 2 nâng cấp thành dropdown lọc nhanh tên tiếng Việt có/không dấu trong danh sách 40+ học sinh (khóa nhập tay, bỏ dòng ghi chú thừa); nút **Vào lớp học →** chuyển mượt giữa trạng thái khóa (`bg-slate-100 text-slate-400`) và sẵn sàng (`bg-[#2563EB] hover:bg-[#1D4ED8] text-white`).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

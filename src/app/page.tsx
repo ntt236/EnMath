@@ -1,96 +1,60 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  GraduationCap,
+  PenLine,
+  Volume2,
+} from "lucide-react";
 import {
   StudentPinGate,
   type PublicClassItem,
 } from "@/components/auth/StudentPinGate";
 import { getStudentSession } from "@/lib/auth/student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { getCachedLandingChapters } from "@/lib/cache/curriculum-cache";
 
 export const dynamic = "force-dynamic";
 
-interface ChapterRow {
-  id?: number;
-  chapter_number: number;
-  title_vi: string;
-  title_en: string;
-  lesson_count: number;
-}
-
-const FALLBACK_CHAPTERS: ChapterRow[] = [
-  {
-    chapter_number: 1,
-    title_vi: "Phương trình và hệ phương trình bậc nhất hai ẩn",
-    title_en: "Linear equations and systems in two variables",
-    lesson_count: 3,
-  },
-  {
-    chapter_number: 2,
-    title_vi: "Phương trình và bất phương trình bậc nhất một ẩn",
-    title_en: "Linear equations and inequalities in one variable",
-    lesson_count: 3,
-  },
-  {
-    chapter_number: 3,
-    title_vi: "Căn bậc hai và căn bậc ba",
-    title_en: "Square roots and cube roots",
-    lesson_count: 4,
-  },
-  {
-    chapter_number: 4,
-    title_vi: "Hệ thức lượng trong tam giác vuông",
-    title_en: "Trigonometric ratios in right triangles",
-    lesson_count: 2,
-  },
-];
-
-async function loadLandingData(): Promise<{
-  classes: PublicClassItem[];
-  chapters: ChapterRow[];
-}> {
+async function loadPublicClasses(): Promise<PublicClassItem[]> {
   try {
     const supabase = createSupabaseAdminClient();
-    const [{ data: classes }, cachedChapters] = await Promise.all([
-      supabase
-        .from("classes")
-        .select("id, name, academic_year, students(id, full_name, is_active)")
-        .eq("is_active", true)
-        .order("name", { ascending: true }),
-      getCachedLandingChapters(),
-    ]);
+    const { data: classes } = await supabase
+      .from("classes")
+      .select("id, name, academic_year, students(id, full_name, is_active)")
+      .eq("is_active", true)
+      .order("name", { ascending: true });
 
-    const mappedChapters: ChapterRow[] =
-      cachedChapters.length > 0 ? cachedChapters : FALLBACK_CHAPTERS;
-
-    return {
-      classes: (classes ?? []).map((cls) => {
-        const rawStudents =
-          (cls.students as Array<{
-            id: string;
-            full_name: string;
-            is_active: boolean;
-          }> | null) ?? [];
-        const activeStudents = rawStudents
-          .filter((s) => s.is_active)
-          .sort((a, b) => a.full_name.localeCompare(b.full_name, "vi"))
-          .map((s) => ({ id: s.id, full_name: s.full_name }));
-        return {
-          id: cls.id,
-          name: cls.name,
-          academic_year: cls.academic_year,
-          students: activeStudents,
-        };
-      }),
-      chapters: mappedChapters,
-    };
+    return (classes ?? []).map((cls) => {
+      const rawStudents =
+        (cls.students as Array<{
+          id: string;
+          full_name: string;
+          is_active: boolean;
+        }> | null) ?? [];
+      const activeStudents = rawStudents
+        .filter((s) => s.is_active)
+        .sort((a, b) => a.full_name.localeCompare(b.full_name, "vi"))
+        .map((s) => ({ id: s.id, full_name: s.full_name }));
+      return {
+        id: cls.id,
+        name: cls.name,
+        academic_year: cls.academic_year,
+        students: activeStudents,
+      };
+    });
   } catch (err) {
-    console.error("[HomePage loadLandingData]", err);
-    return { classes: [], chapters: FALLBACK_CHAPTERS };
+    console.error("[HomePage loadPublicClasses]", err);
+    return [];
   }
 }
+
+const FEATURE_PILLS = [
+  { icon: Volume2, label: "Phát âm IPA UK/US" },
+  { icon: Compass, label: "Lý thuyết song ngữ" },
+  { icon: PenLine, label: "Luyện đề 2 lượt" },
+];
 
 export default async function HomePage() {
   const session = await getStudentSession();
@@ -98,13 +62,19 @@ export default async function HomePage() {
     redirect("/courses");
   }
 
-  const { classes, chapters } = await loadLandingData();
-  const totalLessons = chapters.reduce((sum, ch) => sum + ch.lesson_count, 0);
+  const classes = await loadPublicClasses();
 
   return (
-    <div className="flex min-h-screen flex-col bg-canvas">
-      {/* Full-width Aligned Topbar (ovice grid precision) */}
-      <header className="h-16 w-full border-b border-slate-200 bg-white">
+    <div
+      className="flex min-h-screen flex-col bg-[#F8FAFC]"
+      style={{
+        backgroundImage:
+          "radial-gradient(rgba(203, 213, 225, 0.75) 1px, transparent 1px)",
+        backgroundSize: "24px 24px",
+      }}
+    >
+      {/* Full-width Aligned Topbar */}
+      <header className="h-16 w-full border-b border-slate-200/90 bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-white">
@@ -118,18 +88,18 @@ export default async function HomePage() {
               />
             </div>
             <div className="leading-tight">
-              <span className="block text-sm font-semibold tracking-tight text-ink-primary">
+              <span className="block text-sm font-semibold tracking-tight text-slate-900">
                 THCS Nguyễn Phú Hường
               </span>
-              {/* <span className="block text-[11px] text-ink-muted">
+              <span className="block text-[11px] text-slate-500">
                 Math9 English · Hòa Tiến
-              </span> */}
+              </span>
             </div>
           </div>
 
           <Link
             href="/teacher/login"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-secondary transition-colors hover:border-slate-300 hover:bg-canvas hover:text-ink-primary"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
           >
             Giáo viên đăng nhập
             <ArrowRight className="h-3.5 w-3.5" />
@@ -137,65 +107,63 @@ export default async function HomePage() {
         </div>
       </header>
 
-      {/* Balanced 12-Column Grid Aligned Strictly to Header Container */}
+      {/* Main Split Workspace — Centered on Dot-Grid Canvas */}
       <main className="mx-auto flex w-full max-w-5xl flex-1 items-center px-4 py-8 sm:px-6 lg:py-12">
-        <div className="grid w-full grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column (7/12): Desktop only — hidden on mobile so students focus directly on login */}
-          <section className="hidden space-y-5 lg:col-span-7 lg:block">
-            <div className="space-y-2.5">
-              <p className="font-mono text-xs font-semibold uppercase tracking-wider text-primary">
+        <div className="grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column (Desktop Only): Crisp Minimalist Academic Intro + 3 Inline Feature Pills */}
+          <section className="hidden space-y-6 lg:col-span-7 lg:block">
+            <div className="space-y-4">
+              <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/90 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#2563EB] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
                 Toán 9 Song ngữ · Kết nối tri thức với cuộc sống
               </p>
-              <h1 className="text-2xl font-bold leading-tight tracking-tight text-ink-primary sm:text-[34px]">
-                Học Toán lớp 9 bằng Tiếng Anh
+
+              <h1 className="text-3xl font-bold leading-[1.15] tracking-tight text-slate-900 xl:text-[42px]">
+                Học Toán lớp 9
+                <br />
+                bằng Tiếng Anh
               </h1>
-              <p className="max-w-xl text-sm leading-relaxed text-ink-secondary">
-                Hệ thống tự học dành cho học sinh Trường THCS Nguyễn Phú Hường — luyện từ vựng IPA, lý thuyết song ngữ, bài tập và trò chơi củng cố theo từng bài.
+
+              <p className="max-w-lg text-[15px] leading-relaxed text-slate-600">
+                Không gian tự học hiện đại dành cho học sinh Trường THCS Nguyễn Phú Hường — nắm vững thuật ngữ Toán quốc tế, hiểu sâu lý thuyết song ngữ và luyện đề thông minh theo từng bài học.
               </p>
             </div>
 
-            {/* Editorial 4-Chapter Syllabus Table */}
-            <div>
-              <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                Nội dung chương trình ({chapters.length} chương ·{" "}
-                {totalLessons > 0 ? totalLessons : 12} bài học)
-              </p>
-              <ol className="divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white">
-                {chapters.map((ch) => (
-                  <li
-                    key={ch.chapter_number}
-                    className="flex items-center gap-3.5 px-4 py-2.5"
+            {/* 3 Inline Feature Pills */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              {FEATURE_PILLS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <span
+                    key={item.label}
+                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white/95 px-3.5 py-2 text-xs font-medium text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
                   >
-                    <span className="shrink-0 font-mono text-xs font-semibold text-primary">
-                      {String(ch.chapter_number).padStart(2, "0")}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-medium text-ink-primary">
-                        {ch.title_vi}
-                      </p>
-                      <p className="truncate text-xs text-ink-muted">
-                        {ch.title_en}
-                      </p>
-                    </div>
-                    <span className="ml-auto shrink-0 rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-400">
-                      {ch.lesson_count} bài
-                    </span>
-                  </li>
-                ))}
-              </ol>
+                    <Icon className="h-3.5 w-3.5 shrink-0 text-[#2563EB]" />
+                    {item.label}
+                  </span>
+                );
+              })}
             </div>
           </section>
 
-          {/* Right Column (5/12): Flat Student Login Card (Sole focus on mobile) */}
+          {/* Right Column: Tactile & Friendly Student Login Card (Sole focus on mobile) */}
           <section className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-card sm:p-7">
-              <div className="mb-5 border-b border-slate-100 pb-4">
-                <h2 className="text-lg font-semibold tracking-tight text-ink-primary">
-                  Vào lớp học
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  Chọn đúng lớp và họ tên của em để vào không gian học tập.
-                </p>
+            <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_8px_30px_rgb(15,23,42,0.04)] sm:p-7">
+              {/* Friendly Student Portal Identity Header */}
+              <div className="mb-6 flex items-start gap-3.5 border-b border-slate-100 pb-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
+                  <GraduationCap className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-600">
+                    Cổng học sinh
+                  </p>
+                  <h2 className="mt-0.5 text-xl font-bold tracking-tight text-slate-900">
+                    Vào lớp học
+                  </h2>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                    Chọn đúng lớp, tên của em để bắt đầu học.
+                  </p>
+                </div>
               </div>
 
               <StudentPinGate initialClasses={classes} />

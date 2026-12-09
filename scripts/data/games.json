@@ -1,0 +1,2902 @@
+[
+  {
+    "lesson_number": 1,
+    "title_en": "EQUATION DETECTIVE",
+    "title_vi": "Thám Tử Phương Trình",
+    "mechanic": "equation_detective",
+    "badge_name": "EQUATION DETECTIVE",
+    "instructions_vi": "Thiết kế trò chơi tìm manh mối gồm 8 câu hỏi với 4 dạng thử thách: nhận diện, ghép cặp, chọn đáp án và tìm nghiệm.",
+    "points_per_question": 10,
+    "special_note_vi": "Sau mỗi câu, giải thích đáp án bằng tiếng Việt. Khi hoàn thành, trao huy hiệu EQUATION DETECTIVE cho học sinh.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "Which is a linear equation in two variables?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2x + 3y = 6"
+          },
+          {
+            "key": "B",
+            "text": "x² + y = 5"
+          },
+          {
+            "key": "C",
+            "text": "xy = 4"
+          },
+          {
+            "key": "D",
+            "text": "x + 2 = 0"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Phương trình bậc nhất hai ẩn có dạng $ax + by = c$ ($a, b$ không đồng thời bằng $0$). $2x + 3y = 6$ đúng dạng; $x^2 + y = 5$ là bậc 2, $xy = 4$ có tích hai ẩn, $x + 2 = 0$ chỉ có 1 ẩn.",
+        "prompt_vi": "Đâu là phương trình bậc nhất hai ẩn?",
+        "tag_vi": "Nhận diện"
+      },
+      {
+        "question_number": 2,
+        "prompt": "In the equation 2x + 3y = 6, how many variables are there?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "1"
+          },
+          {
+            "key": "B",
+            "text": "2"
+          },
+          {
+            "key": "C",
+            "text": "3"
+          },
+          {
+            "key": "D",
+            "text": "4"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Phương trình $2x + 3y = 6$ có đúng **2 ẩn số** là $x$ và $y$.",
+        "prompt_vi": "Trong phương trình $2x + 3y = 6$, có bao nhiêu ẩn số?",
+        "tag_vi": "Nhận diện"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Choose the correct ordered pair satisfying x + y = 5.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "(1; 2)"
+          },
+          {
+            "key": "B",
+            "text": "(2; 3)"
+          },
+          {
+            "key": "C",
+            "text": "(3; 3)"
+          },
+          {
+            "key": "D",
+            "text": "(4; 2)"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Thay từng cặp vào $x + y$: chỉ có $(2; 3)$ cho $2 + 3 = 5$ đúng. Các cặp khác cho $3, 6, 6 \\ne 5$.",
+        "prompt_vi": "Chọn cặp số có thứ tự đúng thỏa mãn $x + y = 5$.",
+        "tag_vi": "Tìm nghiệm"
+      },
+      {
+        "question_number": 4,
+        "prompt": "Which is a system of two linear equations in two variables?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x + y = 5; 2x - y = 1"
+          },
+          {
+            "key": "B",
+            "text": "x² + y = 5; x + y = 2"
+          },
+          {
+            "key": "C",
+            "text": "xy = 4; x - y = 2"
+          },
+          {
+            "key": "D",
+            "text": "x + 1 = 0"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Cả hai phương trình $x + y = 5$ và $2x - y = 1$ đều là phương trình bậc nhất hai ẩn $x, y$.",
+        "prompt_vi": "Đâu là hệ hai phương trình bậc nhất hai ẩn?",
+        "tag_vi": "Nhận diện"
+      },
+      {
+        "question_number": 5,
+        "prompt": "Match the English math terms with their Vietnamese meanings.",
+        "question_type": "match",
+        "pairs": [
+          {
+            "left": "Equation",
+            "right": "Phương trình"
+          },
+          {
+            "left": "Variable",
+            "right": "Biến"
+          },
+          {
+            "left": "Solution",
+            "right": "Nghiệm"
+          },
+          {
+            "left": "System",
+            "right": "Hệ phương trình"
+          }
+        ],
+        "correct_answer": "MATCH_ALL",
+        "explanation_vi": "Equation = Phương trình; Variable = Biến (ẩn); Solution = Nghiệm; System = Hệ phương trình.",
+        "prompt_vi": "Ghép các từ tiếng Anh Toán học với nghĩa tiếng Việt tương ứng:",
+        "tag_vi": "Ghép cặp"
+      },
+      {
+        "question_number": 6,
+        "prompt": "Does (1; 2) satisfy 2x + y = 4?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Yes"
+          },
+          {
+            "key": "B",
+            "text": "No"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Thay $x = 1, y = 2$ vào vế trái: $2(1) + 2 = 4$ bằng vế phải. Vậy $(1; 2)$ thỏa mãn (Yes).",
+        "prompt_vi": "Cặp số $(1; 2)$ có thỏa mãn $2x + y = 4$ không?",
+        "tag_vi": "Kiểm tra nghiệm"
+      },
+      {
+        "question_number": 7,
+        "prompt": "Which pair satisfies both equations x + y = 5 and x - y = 1?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "(2; 3)"
+          },
+          {
+            "key": "B",
+            "text": "(3; 2)"
+          },
+          {
+            "key": "C",
+            "text": "(4; 1)"
+          },
+          {
+            "key": "D",
+            "text": "(1; 4)"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Thay $(3; 2)$: $3 + 2 = 5$ (đúng) và $3 - 2 = 1$ (đúng). Vậy $(3; 2)$ là nghiệm chung của hệ.",
+        "prompt_vi": "Cặp số nào thỏa mãn cả hai phương trình $x + y = 5$ và $x - y = 1$?",
+        "tag_vi": "Tìm nghiệm"
+      },
+      {
+        "question_number": 8,
+        "prompt": "A solution of a system is:",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "A pair satisfying both equations."
+          },
+          {
+            "key": "B",
+            "text": "Any number."
+          },
+          {
+            "key": "C",
+            "text": "Only x."
+          },
+          {
+            "key": "D",
+            "text": "Only y."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Nghiệm của hệ hai phương trình bậc nhất hai ẩn là một cặp số $(x; y)$ thỏa mãn đồng thời **cả hai phương trình** của hệ.",
+        "prompt_vi": "Nghiệm của một hệ phương trình là gì?",
+        "tag_vi": "Chọn đáp án"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Linear equation",
+        "vi": "Phương trình bậc nhất"
+      },
+      {
+        "en": "Variable",
+        "vi": "Ẩn số / Biến"
+      },
+      {
+        "en": "Ordered pair",
+        "vi": "Cặp số có thứ tự"
+      },
+      {
+        "en": "System of equations",
+        "vi": "Hệ phương trình"
+      },
+      {
+        "en": "Solution",
+        "vi": "Nghiệm"
+      }
+    ]
+  },
+  {
+    "lesson_number": 2,
+    "title_en": "MISSION: SOLVE THE SYSTEM",
+    "title_vi": "Nhiệm Vụ: Giải Hệ Phương Trình",
+    "mechanic": "door_mission",
+    "badge_name": "MISSION COMPLETED",
+    "instructions_vi": "Bối cảnh: Học sinh phải vượt qua 4 cánh cửa để giải mã kho báu. Mỗi cánh cửa có 2 câu hỏi. Trò chơi tập trung vào phương pháp thế và phương pháp cộng đại số.",
+    "points_per_question": 10,
+    "special_note_vi": "Tạo hiệu ứng mở khóa sau mỗi 2 câu. Khi trả lời đúng 8 câu, cánh cửa cuối cùng mở ra với thông điệp: MISSION COMPLETED!",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "Which method uses substitution?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Phương pháp thế."
+          },
+          {
+            "key": "B",
+            "text": "Phương pháp cộng."
+          },
+          {
+            "key": "C",
+            "text": "Phương pháp đo góc."
+          },
+          {
+            "key": "D",
+            "text": "Phương pháp khai căn."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Substitution nghĩa là **phương pháp thế**: rút một ẩn từ phương trình này rồi thế vào phương trình còn lại.",
+        "prompt_vi": "Phương pháp nào dùng kỹ thuật thế (substitution)?",
+        "tag_vi": "Cửa 1 · Câu 1/2"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Solve: x + y = 5; x - y = 1.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "(2; 3)"
+          },
+          {
+            "key": "B",
+            "text": "(3; 2)"
+          },
+          {
+            "key": "C",
+            "text": "(4; 1)"
+          },
+          {
+            "key": "D",
+            "text": "(1; 4)"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Cộng hai phương trình: $(x+y)+(x-y) = 5+1 \\Rightarrow 2x = 6 \\Rightarrow x = 3$. Thay vào được $y = 5 - 3 = 2$. Nghiệm là $(3; 2)$.",
+        "prompt_vi": "Giải hệ phương trình: $x + y = 5$; $x - y = 1$.",
+        "tag_vi": "Cửa 1 · Câu 2/2"
+      },
+      {
+        "question_number": 3,
+        "prompt": "From x + y = 7, express y:",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "y = x - 7"
+          },
+          {
+            "key": "B",
+            "text": "y = 7 - x"
+          },
+          {
+            "key": "C",
+            "text": "y = 7 + x"
+          },
+          {
+            "key": "D",
+            "text": "y = 7x"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Chuyển $x$ từ vế trái sang vế phải và đổi dấu: $y = 7 - x$.",
+        "prompt_vi": "Từ $x + y = 7$, hãy biểu diễn $y$ theo $x$:",
+        "tag_vi": "Cửa 2 · Câu 1/2"
+      },
+      {
+        "question_number": 4,
+        "prompt": "Solve: x + y = 6; x = 2.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "(2; 4)"
+          },
+          {
+            "key": "B",
+            "text": "(4; 2)"
+          },
+          {
+            "key": "C",
+            "text": "(2; 6)"
+          },
+          {
+            "key": "D",
+            "text": "(6; 2)"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Thế $x = 2$ vào $x + y = 6$: $2 + y = 6 \\Rightarrow y = 4$. Vậy nghiệm là $(2; 4)$.",
+        "prompt_vi": "Giải hệ phương trình: $x + y = 6$; $x = 2$.",
+        "tag_vi": "Cửa 2 · Câu 2/2"
+      },
+      {
+        "question_number": 5,
+        "prompt": "Solve: 2x + y = 7; x - y = 2.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "(3; 1)"
+          },
+          {
+            "key": "B",
+            "text": "(2; 3)"
+          },
+          {
+            "key": "C",
+            "text": "(1; 3)"
+          },
+          {
+            "key": "D",
+            "text": "(4; 1)"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Cộng vế theo vế để khử $y$: $3x = 9 \\Rightarrow x = 3$. Thay vào $x - y = 2 \\Rightarrow 3 - y = 2 \\Rightarrow y = 1$. Nghiệm là $(3; 1)$.",
+        "prompt_vi": "Giải hệ phương trình: $2x + y = 7$; $x - y = 2$.",
+        "tag_vi": "Cửa 3 · Câu 1/2"
+      },
+      {
+        "question_number": 6,
+        "prompt": "Which operation helps eliminate y?2x + y = 7x - y = 2",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Add the two equations."
+          },
+          {
+            "key": "B",
+            "text": "Subtract the second from the first."
+          },
+          {
+            "key": "C",
+            "text": "Multiply by zero."
+          },
+          {
+            "key": "D",
+            "text": "Divide by y."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Hệ số của $y$ ở hai phương trình là $+1$ và $-1$ (đối nhau), nên **cộng hai phương trình** (Add the two equations) sẽ triệt tiêu $y$.",
+        "prompt_vi": "Phép toán nào giúp khử ẩn $y$ trong hệ $2x + y = 7$ và $x - y = 2$?",
+        "tag_vi": "Cửa 3 · Câu 2/2"
+      },
+      {
+        "question_number": 7,
+        "prompt": "Solve: x + y = 8; x - y = 2.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "(5; 3)"
+          },
+          {
+            "key": "B",
+            "text": "(3; 5)"
+          },
+          {
+            "key": "C",
+            "text": "(4; 4)"
+          },
+          {
+            "key": "D",
+            "text": "(6; 2)"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Cộng hai phương trình: $2x = 10 \\Rightarrow x = 5$. Suy ra $y = 8 - 5 = 3$. Nghiệm là $(5; 3)$.",
+        "prompt_vi": "Giải hệ phương trình: $x + y = 8$; $x - y = 2$.",
+        "tag_vi": "Cửa 4 · Câu 1/2"
+      },
+      {
+        "question_number": 8,
+        "prompt": "The solution of a system must satisfy:",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "The first equation only."
+          },
+          {
+            "key": "B",
+            "text": "The second equation only."
+          },
+          {
+            "key": "C",
+            "text": "Both equations."
+          },
+          {
+            "key": "D",
+            "text": "Neither equation."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Nghiệm của hệ phải làm đúng đồng thời **cả hai phương trình** (Both equations).",
+        "prompt_vi": "Nghiệm của một hệ phương trình phải thỏa mãn điều kiện nào?",
+        "tag_vi": "Cửa 4 · Câu 2/2"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Substitution",
+        "vi": "Phương pháp thế"
+      },
+      {
+        "en": "Elimination",
+        "vi": "Phương pháp cộng đại số"
+      },
+      {
+        "en": "Express y",
+        "vi": "Biểu diễn y theo x"
+      },
+      {
+        "en": "Add / Subtract",
+        "vi": "Cộng / Trừ hai phương trình"
+      },
+      {
+        "en": "Both equations",
+        "vi": "Cả hai phương trình"
+      }
+    ]
+  },
+  {
+    "lesson_number": 3,
+    "title_en": "MATH IN REAL LIFE",
+    "title_vi": "Toán Học Quanh Ta",
+    "mechanic": "real_life_quiz",
+    "badge_name": "REAL LIFE SOLVER",
+    "instructions_vi": "Bối cảnh: Học sinh là nhân viên giải quyết các tình huống mua sắm và tính toán. Trò chơi gồm 8 câu hỏi, ưu tiên đọc hiểu dữ kiện ngắn và lập hệ phương trình.",
+    "points_per_question": 10,
+    "special_note_vi": "Dùng hình ảnh siêu thị, vé xem phim, sách vở và tình huống đời sống. Mỗi câu có bản dịch tiếng Việt. Hiển thị rõ đơn vị tiền Việt Nam đồng.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "What does total mean?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Tổng số."
+          },
+          {
+            "key": "B",
+            "text": "Hiệu số."
+          },
+          {
+            "key": "C",
+            "text": "Giá tiền."
+          },
+          {
+            "key": "D",
+            "text": "Số lượng."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Total nghĩa là **tổng số / tổng cộng** (thường dùng khi tính tổng tiền, tổng số lượng trong bài toán thực tế).",
+        "prompt_vi": "Từ \"total\" có nghĩa là gì?",
+        "tag_vi": "Từ vựng thực tế"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Two numbers have a sum of 10. Choose the correct equation.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x - y = 10"
+          },
+          {
+            "key": "B",
+            "text": "x + y = 10"
+          },
+          {
+            "key": "C",
+            "text": "xy = 10"
+          },
+          {
+            "key": "D",
+            "text": "x/y = 10"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Tổng (sum) của hai số $x$ và $y$ bằng $10$ được biểu diễn bằng phương trình $x + y = 10$.",
+        "prompt_vi": "Hai số có tổng bằng 10. Hãy chọn phương trình đúng.",
+        "tag_vi": "Lập phương trình"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Two pens cost 10,000 VND each. What is the total cost?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "10,000 VND"
+          },
+          {
+            "key": "B",
+            "text": "15,000 VND"
+          },
+          {
+            "key": "C",
+            "text": "20,000 VND"
+          },
+          {
+            "key": "D",
+            "text": "30,000 VND"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Tổng tiền $= 2 \\times 10.000 = 20.000\\text{ VND}$.",
+        "prompt_vi": "Hai cây bút có giá 10.000 VND mỗi cây. Tổng số tiền là bao nhiêu?",
+        "tag_vi": "Tính tiền siêu thị"
+      },
+      {
+        "question_number": 4,
+        "prompt": "A number is 3 more than another number. Choose the correct equation.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x = y + 3"
+          },
+          {
+            "key": "B",
+            "text": "x = y - 3"
+          },
+          {
+            "key": "C",
+            "text": "x + y = 3"
+          },
+          {
+            "key": "D",
+            "text": "xy = 3"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "\"3 more than\" nghĩa là lớn hơn $3$ đơn vị: $x = y + 3$.",
+        "prompt_vi": "Một số lớn hơn số kia 3 đơn vị. Hãy chọn phương trình đúng.",
+        "tag_vi": "Lập phương trình"
+      },
+      {
+        "question_number": 5,
+        "prompt": "The sum of two numbers is 12 and their difference is 4. Which system is correct?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x + y = 12; x - y = 4"
+          },
+          {
+            "key": "B",
+            "text": "x + y = 4; x - y = 12"
+          },
+          {
+            "key": "C",
+            "text": "x - y = 12; xy = 4"
+          },
+          {
+            "key": "D",
+            "text": "x + y = 16; x - y = 4"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Tổng là 12 $\\Rightarrow x + y = 12$; hiệu là 4 $\\Rightarrow x - y = 4$. Vậy hệ đúng là $x + y = 12;\\ x - y = 4$.",
+        "prompt_vi": "Tổng của hai số là 12 và hiệu của chúng là 4. Hệ phương trình nào đúng?",
+        "tag_vi": "Lập hệ phương trình"
+      },
+      {
+        "question_number": 6,
+        "prompt": "Solve the system: x + y = 12; x - y = 4.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "(8; 4)"
+          },
+          {
+            "key": "B",
+            "text": "(6; 6)"
+          },
+          {
+            "key": "C",
+            "text": "(4; 8)"
+          },
+          {
+            "key": "D",
+            "text": "(10; 2)"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Cộng hai phương trình: $2x = 16 \\Rightarrow x = 8$. Suy ra $y = 12 - 8 = 4$. Nghiệm là $(8; 4)$.",
+        "prompt_vi": "Giải hệ phương trình: $x + y = 12$; $x - y = 4$.",
+        "tag_vi": "Giải hệ thực tế"
+      },
+      {
+        "question_number": 7,
+        "prompt": "A shop sells 2 notebooks and 1 pen for 25,000 VND. If one notebook costs 10,000 VND, how much is one pen?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5,000 VND"
+          },
+          {
+            "key": "B",
+            "text": "10,000 VND"
+          },
+          {
+            "key": "C",
+            "text": "15,000 VND"
+          },
+          {
+            "key": "D",
+            "text": "20,000 VND"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Giá 2 quyển vở là $2 \\times 10.000 = 20.000\\text{ VND}$. Giá 1 cây bút $= 25.000 - 20.000 = 5.000\\text{ VND}$.",
+        "prompt_vi": "Một cửa hàng bán 2 quyển vở và 1 cây bút với giá 25.000 VND. Nếu 1 quyển vở giá 10.000 VND thì 1 cây bút giá bao nhiêu?",
+        "tag_vi": "Hóa đơn văn phòng phẩm"
+      },
+      {
+        "question_number": 8,
+        "prompt": "What is the first important step when solving a word problem by a system of equations?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Choose unknowns."
+          },
+          {
+            "key": "B",
+            "text": "Write the answer immediately."
+          },
+          {
+            "key": "C",
+            "text": "Ignore the data."
+          },
+          {
+            "key": "D",
+            "text": "Multiply all numbers."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Bước 1 luôn là **chọn ẩn số** (Choose unknowns) và đặt điều kiện thích hợp cho ẩn trước khi lập phương trình.",
+        "prompt_vi": "Bước quan trọng đầu tiên khi giải bài toán có lời văn bằng cách lập hệ phương trình là gì?",
+        "tag_vi": "Quy trình giải bài toán"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Total",
+        "vi": "Tổng số / Tổng tiền"
+      },
+      {
+        "en": "Sum",
+        "vi": "Tổng"
+      },
+      {
+        "en": "Difference",
+        "vi": "Hiệu"
+      },
+      {
+        "en": "More than",
+        "vi": "Lớn hơn / Nhiều hơn"
+      },
+      {
+        "en": "Unknowns",
+        "vi": "Ẩn số"
+      }
+    ]
+  },
+  {
+    "lesson_number": 4,
+    "title_en": "EQUATION PUZZLE CHALLENGE",
+    "title_vi": "Thử Thách Ghép Bước Phương Trình",
+    "mechanic": "step_puzzle",
+    "badge_name": "PUZZLE MASTER",
+    "instructions_vi": "Hình thức: Học sinh sắp xếp các bước giải, phát hiện lỗi sai và chọn kết quả đúng.",
+    "points_per_question": 10,
+    "special_note_vi": "Ở câu 2 và câu 4, tạo tương tác sắp xếp bước giải hoặc tìm lỗi sai. Các câu còn lại dùng lựa chọn đáp án. Hiển thị lời giải ngắn gọn sau mỗi câu.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "Solve: 2x + 4 = 10.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x = 2"
+          },
+          {
+            "key": "B",
+            "text": "x = 3"
+          },
+          {
+            "key": "C",
+            "text": "x = 4"
+          },
+          {
+            "key": "D",
+            "text": "x = 5"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Chuyển vế: $2x = 10 - 4 = 6 \\Rightarrow x = 6 : 2 = 3$.",
+        "prompt_vi": "Giải phương trình: $2x + 4 = 10$.",
+        "tag_vi": "Giải phương trình"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Choose the correct first step:3(x + 2) = 12",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "3x + 6 = 12"
+          },
+          {
+            "key": "B",
+            "text": "3x + 2 = 12"
+          },
+          {
+            "key": "C",
+            "text": "x + 6 = 12"
+          },
+          {
+            "key": "D",
+            "text": "3x = 12"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Nhân phân phối $3$ vào cả $x$ và $2$: $3 \\cdot x + 3 \\cdot 2 = 12 \\Rightarrow 3x + 6 = 12$. Sau đó $3x = 6 \\Rightarrow x = 2$.",
+        "prompt_vi": "Sắp xếp các bước giải và chọn bước đầu tiên đúng cho $3(x + 2) = 12$:",
+        "tag_vi": "Sắp xếp bước giải"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Solve: 2(x - 1) = 6.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x = 2"
+          },
+          {
+            "key": "B",
+            "text": "x = 3"
+          },
+          {
+            "key": "C",
+            "text": "x = 4"
+          },
+          {
+            "key": "D",
+            "text": "x = 5"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Chia hai vế cho $2$: $x - 1 = 3 \\Rightarrow x = 3 + 1 = 4$. (Hoặc khai triển $2x - 2 = 6 \\Rightarrow 2x = 8 \\Rightarrow x = 4$).",
+        "prompt_vi": "Giải phương trình: $2(x - 1) = 6$.",
+        "tag_vi": "Giải phương trình"
+      },
+      {
+        "question_number": 4,
+        "prompt": "Find the mistake:2(x + 3) = 2x + 3.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "No mistake."
+          },
+          {
+            "key": "B",
+            "text": "The correct expansion is 2x + 6."
+          },
+          {
+            "key": "C",
+            "text": "The correct expansion is x + 6."
+          },
+          {
+            "key": "D",
+            "text": "The correct expansion is 2x + 9."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Lỗi sai ở số hạng $+3$: khi nhân phân phối $2$ vào $(x + 3)$, phải nhân $2$ với cả $3$. Khai triển đúng là $2x + 6$.",
+        "prompt_vi": "Tìm lỗi sai trong phép biến đổi: $2(x + 3) = 2x + 3$.",
+        "tag_vi": "Tìm lỗi sai"
+      },
+      {
+        "question_number": 5,
+        "prompt": "Solve: (x/2) + 3 = 5.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x = 2"
+          },
+          {
+            "key": "B",
+            "text": "x = 3"
+          },
+          {
+            "key": "C",
+            "text": "x = 4"
+          },
+          {
+            "key": "D",
+            "text": "x = 5"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Chuyển $3$ sang vế phải: $\\dfrac{x}{2} = 5 - 3 = 2$. Nhân hai vế với $2$: $x = 4$.",
+        "prompt_vi": "Giải phương trình: $\\dfrac{x}{2} + 3 = 5$.",
+        "tag_vi": "Giải phương trình"
+      },
+      {
+        "question_number": 6,
+        "prompt": "What does simplify mean?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Rút gọn."
+          },
+          {
+            "key": "B",
+            "text": "Nhân."
+          },
+          {
+            "key": "C",
+            "text": "Chia."
+          },
+          {
+            "key": "D",
+            "text": "Đổi dấu."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Simplify nghĩa là **rút gọn** (thu gọn các hạng tử đồng dạng hoặc đưa biểu thức về dạng đơn giản nhất).",
+        "prompt_vi": "Từ \"simplify\" có nghĩa là gì?",
+        "tag_vi": "Từ vựng Toán học"
+      },
+      {
+        "question_number": 7,
+        "prompt": "Solve: (x - 1)/3 = 2.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x = 5"
+          },
+          {
+            "key": "B",
+            "text": "x = 6"
+          },
+          {
+            "key": "C",
+            "text": "x = 7"
+          },
+          {
+            "key": "D",
+            "text": "x = 8"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Nhân hai vế với $3$: $x - 1 = 6 \\Rightarrow x = 6 + 1 = 7$.",
+        "prompt_vi": "Giải phương trình: $\\dfrac{x - 1}{3} = 2$.",
+        "tag_vi": "Giải phương trình"
+      },
+      {
+        "question_number": 8,
+        "prompt": "What should we do after finding a solution?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Check the solution."
+          },
+          {
+            "key": "B",
+            "text": "Delete the equation."
+          },
+          {
+            "key": "C",
+            "text": "Change the answer."
+          },
+          {
+            "key": "D",
+            "text": "Ignore the result."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Sau khi giải xong cần **thử lại nghiệm** (Check the solution) vào phương trình ban đầu (và kiểm tra điều kiện xác định nếu có).",
+        "prompt_vi": "Chúng ta nên làm gì sau khi tìm được nghiệm?",
+        "tag_vi": "Kiểm tra nghiệm"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Solve",
+        "vi": "Giải phương trình"
+      },
+      {
+        "en": "Expand",
+        "vi": "Nhân phân phối / Bỏ ngoặc"
+      },
+      {
+        "en": "Find the mistake",
+        "vi": "Tìm lỗi sai"
+      },
+      {
+        "en": "Simplify",
+        "vi": "Rút gọn"
+      },
+      {
+        "en": "Check the solution",
+        "vi": "Thử lại nghiệm"
+      }
+    ]
+  },
+  {
+    "lesson_number": 5,
+    "title_en": "TRUE OR FALSE?",
+    "title_vi": "Đúng Hay Sai?",
+    "mechanic": "true_false_light",
+    "badge_name": "INEQUALITY PRO",
+    "instructions_vi": "Thiết kế trò chơi gồm 8 nhận định. Mỗi câu có hai nút TRUE và FALSE. Khi chọn, giải thích bằng tiếng Việt.",
+    "points_per_question": 10,
+    "special_note_vi": "Các từ vựng xuất hiện: Greater than, Less than, True, False, Inequality. Tạo hiệu ứng đèn xanh cho TRUE và đèn đỏ cho FALSE. Không tiết lộ đáp án trước khi học sinh chọn.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "5 > 3.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "TRUE",
+        "explanation_vi": "ĐÚNG (TRUE): Trên trục số, $5$ nằm bên phải $3$ nên $5 > 3$.",
+        "prompt_vi": "Nhận định: $5 > 3$ (5 lớn hơn 3).",
+        "tag_vi": "So sánh số"
+      },
+      {
+        "question_number": 2,
+        "prompt": "2 < 1.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "FALSE",
+        "explanation_vi": "SAI (FALSE): $2$ lớn hơn $1$ ($2 > 1$), không phải nhỏ hơn $1$.",
+        "prompt_vi": "Nhận định: $2 < 1$ (2 nhỏ hơn 1).",
+        "tag_vi": "So sánh số"
+      },
+      {
+        "question_number": 3,
+        "prompt": "If a > b, then a + 2 > b + 2.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "TRUE",
+        "explanation_vi": "ĐÚNG (TRUE): Khi cộng cùng một số ($+2$) vào hai vế của bất đẳng thức, chiều bất đẳng thức **giữ nguyên**.",
+        "prompt_vi": "Nếu $a > b$, thì $a + 2 > b + 2$.",
+        "tag_vi": "Cộng hai vế"
+      },
+      {
+        "question_number": 4,
+        "prompt": "If a > b, then a - 3 > b - 3.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "TRUE",
+        "explanation_vi": "ĐÚNG (TRUE): Khi trừ cùng một số ($-3$) ở hai vế của bất đẳng thức, chiều bất đẳng thức **giữ nguyên**.",
+        "prompt_vi": "Nếu $a > b$, thì $a - 3 > b - 3$.",
+        "tag_vi": "Trừ hai vế"
+      },
+      {
+        "question_number": 5,
+        "prompt": "If a > b, then -a > -b.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "FALSE",
+        "explanation_vi": "SAI (FALSE): Khi nhân hai vế với số âm ($-1$), ta phải **đổi chiều** bất đẳng thức thành $-a < -b$.",
+        "prompt_vi": "Nếu $a > b$, thì $-a > -b$.",
+        "tag_vi": "Nhân số âm"
+      },
+      {
+        "question_number": 6,
+        "prompt": "If 2 < 5, then 2 + 3 < 5 + 3.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "TRUE",
+        "explanation_vi": "ĐÚNG (TRUE): Ta có $2 + 3 = 5$ và $5 + 3 = 8$, mà $5 < 8$.",
+        "prompt_vi": "Nếu $2 < 5$, thì $2 + 3 < 5 + 3$.",
+        "tag_vi": "Cộng hai vế"
+      },
+      {
+        "question_number": 7,
+        "prompt": "If 3 < 7, then -3 < -7.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "FALSE",
+        "explanation_vi": "SAI (FALSE): Nhân hai vế với $-1$ phải đổi chiều thành $-3 > -7$ (trên trục số $-3$ nằm bên phải $-7$).",
+        "prompt_vi": "Nếu $3 < 7$, thì $-3 < -7$.",
+        "tag_vi": "Nhân số âm"
+      },
+      {
+        "question_number": 8,
+        "prompt": "If a < b and c > 0, then ac < bc.",
+        "question_type": "true_false",
+        "options": [
+          {
+            "key": "TRUE",
+            "text": "TRUE (Đúng)"
+          },
+          {
+            "key": "FALSE",
+            "text": "FALSE (Sai)"
+          }
+        ],
+        "correct_answer": "TRUE",
+        "explanation_vi": "ĐÚNG (TRUE): Khi nhân cả hai vế của bất đẳng thức với một số dương ($c > 0$), chiều bất đẳng thức **giữ nguyên**.",
+        "prompt_vi": "Nếu $a < b$ và $c > 0$, thì $ac < bc$.",
+        "tag_vi": "Nhân số dương"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Greater than (>)",
+        "vi": "Lớn hơn"
+      },
+      {
+        "en": "Less than (<)",
+        "vi": "Nhỏ hơn"
+      },
+      {
+        "en": "True",
+        "vi": "Đúng"
+      },
+      {
+        "en": "False",
+        "vi": "Sai"
+      },
+      {
+        "en": "Inequality",
+        "vi": "Bất đẳng thức"
+      }
+    ]
+  },
+  {
+    "lesson_number": 6,
+    "title_en": "NUMBER LINE RACE",
+    "title_vi": "Đường Đua Trên Trục Số",
+    "mechanic": "number_line_race",
+    "badge_name": "NUMBER LINE RACER",
+    "instructions_vi": "Hình thức: Học sinh chọn nghiệm, xác định khoảng nghiệm và kéo thả điểm hoặc vùng nghiệm trên trục số. Nếu nền tảng không hỗ trợ kéo thả thực tế, hãy dùng các nút chọn tương đương.",
+    "points_per_question": 10,
+    "special_note_vi": "Vẽ trục số rõ ràng. Phân biệt vòng tròn rỗng và vòng tròn đặc. Với mỗi câu, sau khi chọn đáp án, hiển thị hình biểu diễn tập nghiệm chính xác.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "Solve: x + 2 > 5.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x > 3"
+          },
+          {
+            "key": "B",
+            "text": "x < 3"
+          },
+          {
+            "key": "C",
+            "text": "x > 7"
+          },
+          {
+            "key": "D",
+            "text": "x < 7"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Chuyển $+2$ sang vế phải: $x > 5 - 2 \\Rightarrow x > 3$. Biểu diễn bằng chấm rỗng tại $3$ và mũi tên sang phải.",
+        "prompt_vi": "Giải bất phương trình: $x + 2 > 5$.",
+        "tag_vi": "Trục số nghiệm"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Solve: 2x < 8.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x < 4"
+          },
+          {
+            "key": "B",
+            "text": "x > 4"
+          },
+          {
+            "key": "C",
+            "text": "x < 6"
+          },
+          {
+            "key": "D",
+            "text": "x > 6"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Chia hai vế cho $2 > 0$ (giữ nguyên chiều): $x < 4$. Biểu diễn bằng chấm rỗng tại $4$ và mũi tên sang trái.",
+        "prompt_vi": "Giải bất phương trình: $2x < 8$.",
+        "tag_vi": "Trục số nghiệm"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Solve: x - 3 ≤ 2.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x ≤ 5"
+          },
+          {
+            "key": "B",
+            "text": "x ≥ 5"
+          },
+          {
+            "key": "C",
+            "text": "x ≤ 1"
+          },
+          {
+            "key": "D",
+            "text": "x ≥ 1"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Chuyển $-3$ sang vế phải: $x \\le 2 + 3 \\Rightarrow x \\le 5$. Có dấu bằng nên dùng **chấm đặc** tại $5$, mũi tên sang trái.",
+        "prompt_vi": "Giải bất phương trình: $x - 3 \\le 2$.",
+        "tag_vi": "Trục số nghiệm"
+      },
+      {
+        "question_number": 4,
+        "prompt": "Solve: -2x > 6.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x > -3"
+          },
+          {
+            "key": "B",
+            "text": "x < -3"
+          },
+          {
+            "key": "C",
+            "text": "x > 3"
+          },
+          {
+            "key": "D",
+            "text": "x < 3"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Chia hai vế cho $-2 < 0$ phải **đổi chiều** dấu $>$ thành $<$: $x < \\dfrac{6}{-2} = -3$.",
+        "prompt_vi": "Giải bất phương trình: $-2x > 6$.",
+        "tag_vi": "Đổi chiều dấu"
+      },
+      {
+        "question_number": 5,
+        "prompt": "Which symbol means greater than?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "<"
+          },
+          {
+            "key": "B",
+            "text": ">"
+          },
+          {
+            "key": "C",
+            "text": "="
+          },
+          {
+            "key": "D",
+            "text": "≤"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Ký hiệu **$>$** đọc là \"greater than\" (lớn hơn). ($<$ là nhỏ hơn, $\\le$ là nhỏ hơn hoặc bằng).",
+        "prompt_vi": "Ký hiệu nào có nghĩa là \"greater than\" (lớn hơn)?",
+        "tag_vi": "Ký hiệu bất đẳng thức"
+      },
+      {
+        "question_number": 6,
+        "prompt": "Which number satisfies x < 4?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5"
+          },
+          {
+            "key": "B",
+            "text": "4"
+          },
+          {
+            "key": "C",
+            "text": "3"
+          },
+          {
+            "key": "D",
+            "text": "6"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Chỉ có $3 < 4$. Số $4$ không thỏa mãn vì dấu $<$ là nghiêm ngặt (chấm rỗng tại $4$).",
+        "prompt_vi": "Số nào thỏa mãn bất phương trình $x < 4$?",
+        "tag_vi": "Kiểm tra nghiệm"
+      },
+      {
+        "question_number": 7,
+        "prompt": "The solution x ≥ 2 is represented by:",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "A closed circle at 2, arrow to the right."
+          },
+          {
+            "key": "B",
+            "text": "An open circle at 2, arrow to the left."
+          },
+          {
+            "key": "C",
+            "text": "A closed circle at 2, arrow to the left."
+          },
+          {
+            "key": "D",
+            "text": "An open circle at 2, arrow to the right."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Vì có dấu bằng ($\\ge$) nên tại $2$ là **vòng tròn đặc (closed circle)**, và lớn hơn nên mũi tên hướng **sang phải**.",
+        "prompt_vi": "Tập nghiệm $x \\ge 2$ được biểu diễn trên trục số như thế nào?",
+        "tag_vi": "Biểu diễn trục số"
+      },
+      {
+        "question_number": 8,
+        "prompt": "Solve: 3x + 1 ≤ 10.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x ≤ 3"
+          },
+          {
+            "key": "B",
+            "text": "x ≥ 3"
+          },
+          {
+            "key": "C",
+            "text": "x ≤ 4"
+          },
+          {
+            "key": "D",
+            "text": "x ≥ 4"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Chuyển vế: $3x \\le 9$. Chia hai vế cho $3 > 0$: $x \\le 3$ (chấm đặc tại $3$, mũi tên sang trái).",
+        "prompt_vi": "Giải bất phương trình: $3x + 1 \\le 10$.",
+        "tag_vi": "Trục số nghiệm"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Number line",
+        "vi": "Trục số"
+      },
+      {
+        "en": "Greater than (>)",
+        "vi": "Lớn hơn"
+      },
+      {
+        "en": "Closed circle (●)",
+        "vi": "Chấm đặc (lấy dấu =)"
+      },
+      {
+        "en": "Open circle (○)",
+        "vi": "Chấm rỗng (không lấy dấu =)"
+      },
+      {
+        "en": "Reverse the sign",
+        "vi": "Đổi chiều bất đẳng thức"
+      }
+    ]
+  },
+  {
+    "lesson_number": 7,
+    "title_en": "SQUARE ROOT MEMORY",
+    "title_vi": "Trí Nhớ Căn Bậc Hai",
+    "mechanic": "memory_flip",
+    "badge_name": "MEMORY CHAMPION",
+    "instructions_vi": "Hình thức: Lật các thẻ để tìm cặp số và căn bậc hai tương ứng. Kết hợp câu hỏi trắc nghiệm.",
+    "points_per_question": 10,
+    "special_note_vi": "Tạo 4 cặp thẻ ghi nhớ: 25–5; 49–7; 64–8; 81–9. Mỗi cặp tìm được cộng 10 điểm. Các câu còn lại là trắc nghiệm. Có hiệu ứng lật thẻ và chúc mừng.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "What is the square root of 25?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "3"
+          },
+          {
+            "key": "B",
+            "text": "4"
+          },
+          {
+            "key": "C",
+            "text": "5"
+          },
+          {
+            "key": "D",
+            "text": "6"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Vì $5 \\ge 0$ và $5^2 = 25$ nên $\\sqrt{25} = 5$.",
+        "prompt_vi": "Căn bậc hai số học của 25 là bao nhiêu?",
+        "tag_vi": "Tính căn bậc hai"
+      },
+      {
+        "question_number": 2,
+        "prompt": "√49 = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "6"
+          },
+          {
+            "key": "B",
+            "text": "7"
+          },
+          {
+            "key": "C",
+            "text": "8"
+          },
+          {
+            "key": "D",
+            "text": "9"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Vì $7 \\ge 0$ và $7^2 = 49$ nên $\\sqrt{49} = 7$.",
+        "prompt_vi": "Tính giá trị của $\\sqrt{49}$.",
+        "tag_vi": "Tính căn bậc hai"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Which number has square root 8?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "16"
+          },
+          {
+            "key": "B",
+            "text": "32"
+          },
+          {
+            "key": "C",
+            "text": "64"
+          },
+          {
+            "key": "D",
+            "text": "81"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Bình phương hai vế: $8^2 = 64$, nên $\\sqrt{64} = 8$.",
+        "prompt_vi": "Số nào có căn bậc hai số học bằng 8?",
+        "tag_vi": "Tìm số từ căn"
+      },
+      {
+        "question_number": 4,
+        "prompt": "√0 = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "0"
+          },
+          {
+            "key": "B",
+            "text": "1"
+          },
+          {
+            "key": "C",
+            "text": "-1"
+          },
+          {
+            "key": "D",
+            "text": "2"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Vì $0^2 = 0$ nên $\\sqrt{0} = 0$.",
+        "prompt_vi": "Tính giá trị của $\\sqrt{0}$.",
+        "tag_vi": "Tính căn bậc hai"
+      },
+      {
+        "question_number": 5,
+        "prompt": "The square root of 81 is:",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "7"
+          },
+          {
+            "key": "B",
+            "text": "8"
+          },
+          {
+            "key": "C",
+            "text": "9"
+          },
+          {
+            "key": "D",
+            "text": "10"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Vì $9 \\ge 0$ và $9^2 = 81$ nên $\\sqrt{81} = 9$.",
+        "prompt_vi": "Căn bậc hai số học của 81 là:",
+        "tag_vi": "Tính căn bậc hai"
+      },
+      {
+        "question_number": 6,
+        "prompt": "Find the condition for √(x - 2) to be defined.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "x ≥ 2"
+          },
+          {
+            "key": "B",
+            "text": "x ≤ 2"
+          },
+          {
+            "key": "C",
+            "text": "x > 0"
+          },
+          {
+            "key": "D",
+            "text": "x < 2"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Căn thức $\\sqrt{A}$ xác định khi $A \\ge 0$. Do đó $x - 2 \\ge 0 \\Leftrightarrow x \\ge 2$.",
+        "prompt_vi": "Tìm điều kiện để $\\sqrt{x - 2}$ xác định (có nghĩa).",
+        "tag_vi": "Điều kiện xác định"
+      },
+      {
+        "question_number": 7,
+        "prompt": "√(16/25) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "4/5"
+          },
+          {
+            "key": "B",
+            "text": "5/4"
+          },
+          {
+            "key": "C",
+            "text": "8/5"
+          },
+          {
+            "key": "D",
+            "text": "4/25"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Áp dụng quy tắc khai phương một thương: $\\sqrt{\\dfrac{16}{25}} = \\dfrac{\\sqrt{16}}{\\sqrt{25}} = \\dfrac{4}{5}$.",
+        "prompt_vi": "Tính giá trị của $\\sqrt{\\dfrac{16}{25}}$.",
+        "tag_vi": "Căn của phân số"
+      },
+      {
+        "question_number": 8,
+        "prompt": "Which expression is always non-negative?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "√x (when defined)"
+          },
+          {
+            "key": "B",
+            "text": "-√x"
+          },
+          {
+            "key": "C",
+            "text": "-x²"
+          },
+          {
+            "key": "D",
+            "text": "-5"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Theo định nghĩa căn bậc hai số học, $\\sqrt{x} \\ge 0$ với mọi $x \\ge 0$. Các biểu thức $-\\sqrt{x}, -x^2, -5$ đều $\\le 0$.",
+        "prompt_vi": "Biểu thức nào luôn không âm (non-negative)?",
+        "tag_vi": "Tính chất không âm"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Square root (√)",
+        "vi": "Căn bậc hai số học"
+      },
+      {
+        "en": "Defined",
+        "vi": "Có nghĩa / Xác định"
+      },
+      {
+        "en": "Non-negative",
+        "vi": "Không âm (≥ 0)"
+      },
+      {
+        "en": "Expression",
+        "vi": "Biểu thức"
+      }
+    ]
+  },
+  {
+    "lesson_number": 8,
+    "title_en": "RADICAL TREASURE HUNT",
+    "title_vi": "Truy Tìm Kho Báu Căn Thức",
+    "mechanic": "treasure_hunt",
+    "badge_name": "RADICAL MASTER",
+    "instructions_vi": "Bối cảnh: Học sinh đi tìm kho báu qua 8 trạm. Mỗi câu đúng giúp tiến thêm một bước trên bản đồ.",
+    "points_per_question": 10,
+    "special_note_vi": "Tạo bản đồ kho báu với 8 điểm dừng. Khi trả lời đúng, nhân vật di chuyển đến điểm tiếp theo. Khi hoàn thành, mở rương kho báu và trao danh hiệu RADICAL MASTER.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "√(4 × 9) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5"
+          },
+          {
+            "key": "B",
+            "text": "6"
+          },
+          {
+            "key": "C",
+            "text": "7"
+          },
+          {
+            "key": "D",
+            "text": "8"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "$\\sqrt{4 \\times 9} = \\sqrt{4} \\times \\sqrt{9} = 2 \\times 3 = 6$ (hoặc $\\sqrt{36} = 6$).",
+        "prompt_vi": "Tính $\\sqrt{4 \\times 9}$.",
+        "tag_vi": "Trạm 1 · Khai căn tích"
+      },
+      {
+        "question_number": 2,
+        "prompt": "√(25 × 4) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5"
+          },
+          {
+            "key": "B",
+            "text": "10"
+          },
+          {
+            "key": "C",
+            "text": "15"
+          },
+          {
+            "key": "D",
+            "text": "20"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "$\\sqrt{25 \\times 4} = \\sqrt{25} \\times \\sqrt{4} = 5 \\times 2 = 10$ (hoặc $\\sqrt{100} = 10$).",
+        "prompt_vi": "Tính $\\sqrt{25 \\times 4}$.",
+        "tag_vi": "Trạm 2 · Khai căn tích"
+      },
+      {
+        "question_number": 3,
+        "prompt": "√(36/4) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2"
+          },
+          {
+            "key": "B",
+            "text": "3"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "6"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "$\\sqrt{\\dfrac{36}{4}} = \\dfrac{\\sqrt{36}}{\\sqrt{4}} = \\dfrac{6}{2} = 3$ (hoặc $\\sqrt{9} = 3$).",
+        "prompt_vi": "Tính $\\sqrt{\\dfrac{36}{4}}$.",
+        "tag_vi": "Trạm 3 · Khai căn thương"
+      },
+      {
+        "question_number": 4,
+        "prompt": "√(16 × 25) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "10"
+          },
+          {
+            "key": "B",
+            "text": "15"
+          },
+          {
+            "key": "C",
+            "text": "20"
+          },
+          {
+            "key": "D",
+            "text": "25"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "$\\sqrt{16 \\times 25} = \\sqrt{16} \\times \\sqrt{25} = 4 \\times 5 = 20$.",
+        "prompt_vi": "Tính $\\sqrt{16 \\times 25}$.",
+        "tag_vi": "Trạm 4 · Khai căn tích"
+      },
+      {
+        "question_number": 5,
+        "prompt": "√(100/25) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2"
+          },
+          {
+            "key": "B",
+            "text": "3"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "5"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "$\\sqrt{\\dfrac{100}{25}} = \\sqrt{4} = 2$ (hoặc $\\dfrac{10}{5} = 2$).",
+        "prompt_vi": "Tính $\\sqrt{\\dfrac{100}{25}}$.",
+        "tag_vi": "Trạm 5 · Khai căn thương"
+      },
+      {
+        "question_number": 6,
+        "prompt": "√(9 × 16) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "10"
+          },
+          {
+            "key": "B",
+            "text": "11"
+          },
+          {
+            "key": "C",
+            "text": "12"
+          },
+          {
+            "key": "D",
+            "text": "13"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "$\\sqrt{9 \\times 16} = \\sqrt{9} \\times \\sqrt{16} = 3 \\times 4 = 12$.",
+        "prompt_vi": "Tính $\\sqrt{9 \\times 16}$.",
+        "tag_vi": "Trạm 6 · Khai căn tích"
+      },
+      {
+        "question_number": 7,
+        "prompt": "√(49/64) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "7/8"
+          },
+          {
+            "key": "B",
+            "text": "8/7"
+          },
+          {
+            "key": "C",
+            "text": "7/64"
+          },
+          {
+            "key": "D",
+            "text": "49/8"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "$\\sqrt{\\dfrac{49}{64}} = \\dfrac{\\sqrt{49}}{\\sqrt{64}} = \\dfrac{7}{8}$.",
+        "prompt_vi": "Tính $\\sqrt{\\dfrac{49}{64}}$.",
+        "tag_vi": "Trạm 7 · Khai căn thương"
+      },
+      {
+        "question_number": 8,
+        "prompt": "Which property is correct for a ≥ 0 and b ≥ 0?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "√(ab) = √a × √b"
+          },
+          {
+            "key": "B",
+            "text": "√(ab) = √a + √b"
+          },
+          {
+            "key": "C",
+            "text": "√(ab) = a + b"
+          },
+          {
+            "key": "D",
+            "text": "√(ab) = ab"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Với hai số không âm $a, b \\ge 0$, căn bậc hai của một tích bằng tích các căn bậc hai: $\\sqrt{ab} = \\sqrt{a} \\times \\sqrt{b}$.",
+        "prompt_vi": "Tính chất nào đúng với $a \\ge 0$ và $b \\ge 0$?",
+        "tag_vi": "Trạm 8 · Kho báu"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Radical",
+        "vi": "Căn thức"
+      },
+      {
+        "en": "Product (a × b)",
+        "vi": "Tích"
+      },
+      {
+        "en": "Quotient (a / b)",
+        "vi": "Thương"
+      },
+      {
+        "en": "Property",
+        "vi": "Tính chất"
+      }
+    ]
+  },
+  {
+    "lesson_number": 9,
+    "title_en": "SIMPLIFY IT!",
+    "title_vi": "Rút Gọn Biểu Thức Căn",
+    "mechanic": "drag_classify",
+    "badge_name": "SIMPLIFY PRO",
+    "instructions_vi": "Hình thức: Học sinh tìm biểu thức tương đương, chọn bước biến đổi đúng và phát hiện lỗi sai.",
+    "points_per_question": 10,
+    "special_note_vi": "Tạo hoạt động kéo thả biểu thức vào nhóm: đã rút gọn và chưa rút gọn. Có phần giải thích phép đưa thừa số ra ngoài dấu căn và thu gọn căn thức đồng dạng.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "Simplify √50.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5√2"
+          },
+          {
+            "key": "B",
+            "text": "2√5"
+          },
+          {
+            "key": "C",
+            "text": "10√2"
+          },
+          {
+            "key": "D",
+            "text": "25√2"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Đưa thừa số $5^2 = 25$ ra ngoài dấu căn: $\\sqrt{50} = \\sqrt{25 \\times 2} = 5\\sqrt{2}$.",
+        "prompt_vi": "Rút gọn $\\sqrt{50}$.",
+        "tag_vi": "Đưa thừa số ra ngoài căn"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Simplify √12.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2√3"
+          },
+          {
+            "key": "B",
+            "text": "3√2"
+          },
+          {
+            "key": "C",
+            "text": "4√3"
+          },
+          {
+            "key": "D",
+            "text": "6√2"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Đưa thừa số $2^2 = 4$ ra ngoài dấu căn: $\\sqrt{12} = \\sqrt{4 \\times 3} = 2\\sqrt{3}$.",
+        "prompt_vi": "Rút gọn $\\sqrt{12}$.",
+        "tag_vi": "Đưa thừa số ra ngoài căn"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Simplify 3√2 + 2√2.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5√2"
+          },
+          {
+            "key": "B",
+            "text": "6√2"
+          },
+          {
+            "key": "C",
+            "text": "5√4"
+          },
+          {
+            "key": "D",
+            "text": "√10"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Thu gọn căn thức đồng dạng (cùng phần $\\sqrt{2}$): $(3 + 2)\\sqrt{2} = 5\\sqrt{2}$.",
+        "prompt_vi": "Rút gọn $3\\sqrt{2} + 2\\sqrt{2}$.",
+        "tag_vi": "Căn thức đồng dạng"
+      },
+      {
+        "question_number": 4,
+        "prompt": "Simplify 5√3 - 2√3.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "3√3"
+          },
+          {
+            "key": "B",
+            "text": "7√3"
+          },
+          {
+            "key": "C",
+            "text": "3√6"
+          },
+          {
+            "key": "D",
+            "text": "√3"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Thu gọn căn thức đồng dạng (cùng phần $\\sqrt{3}$): $(5 - 2)\\sqrt{3} = 3\\sqrt{3}$.",
+        "prompt_vi": "Rút gọn $5\\sqrt{3} - 2\\sqrt{3}$.",
+        "tag_vi": "Căn thức đồng dạng"
+      },
+      {
+        "question_number": 5,
+        "prompt": "Simplify √75.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "3√5"
+          },
+          {
+            "key": "B",
+            "text": "5√3"
+          },
+          {
+            "key": "C",
+            "text": "15√5"
+          },
+          {
+            "key": "D",
+            "text": "25√3"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Tách $75 = 25 \\times 3 = 5^2 \\times 3$, đưa $5$ ra ngoài dấu căn: $\\sqrt{75} = 5\\sqrt{3}$.",
+        "prompt_vi": "Rút gọn $\\sqrt{75}$.",
+        "tag_vi": "Đưa thừa số ra ngoài căn"
+      },
+      {
+        "question_number": 6,
+        "prompt": "Find the mistake: √(9 + 16) = √9 + √16.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Correct."
+          },
+          {
+            "key": "B",
+            "text": "Incorrect, because √25 = 5 but 3 + 4 = 7."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Sai! Không được tách căn của một tổng thành tổng hai căn: vế trái $\\sqrt{9 + 16} = \\sqrt{25} = 5$, còn vế phải $\\sqrt{9} + \\sqrt{16} = 3 + 4 = 7 \\ne 5$.",
+        "prompt_vi": "Tìm lỗi sai trong phép biến đổi: $\\sqrt{9 + 16} = \\sqrt{9} + \\sqrt{16}$.",
+        "tag_vi": "Tìm lỗi sai"
+      },
+      {
+        "question_number": 7,
+        "prompt": "Simplify 2√5 + √5 - 3√5.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "0"
+          },
+          {
+            "key": "B",
+            "text": "√5"
+          },
+          {
+            "key": "C",
+            "text": "2√5"
+          },
+          {
+            "key": "D",
+            "text": "6√5"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Cộng trừ hệ số các căn thức đồng dạng $\\sqrt{5}$: $(2 + 1 - 3)\\sqrt{5} = 0\\sqrt{5} = 0$.",
+        "prompt_vi": "Rút gọn $2\\sqrt{5} + \\sqrt{5} - 3\\sqrt{5}$.",
+        "tag_vi": "Căn thức đồng dạng"
+      },
+      {
+        "question_number": 8,
+        "prompt": "Simplify √(18) + √(8).",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5√2"
+          },
+          {
+            "key": "B",
+            "text": "2√2"
+          },
+          {
+            "key": "C",
+            "text": "6√2"
+          },
+          {
+            "key": "D",
+            "text": "4√2"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Đưa thừa số ra ngoài dấu căn rồi thu gọn: $\\sqrt{18} + \\sqrt{8} = 3\\sqrt{2} + 2\\sqrt{2} = 5\\sqrt{2}$.",
+        "prompt_vi": "Rút gọn $\\sqrt{18} + \\sqrt{8}$.",
+        "tag_vi": "Kết hợp 2 bước rút gọn"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Simplify",
+        "vi": "Rút gọn"
+      },
+      {
+        "en": "Simplified",
+        "vi": "Đã rút gọn"
+      },
+      {
+        "en": "Not simplified",
+        "vi": "Chưa rút gọn"
+      },
+      {
+        "en": "Like radicals",
+        "vi": "Căn thức đồng dạng"
+      },
+      {
+        "en": "Find the mistake",
+        "vi": "Tìm lỗi sai"
+      }
+    ]
+  },
+  {
+    "lesson_number": 10,
+    "title_en": "CUBE ROOT CHALLENGE",
+    "title_vi": "Vòng Quay Căn Bậc Ba",
+    "mechanic": "spin_wheel_cube",
+    "badge_name": "CUBE ROOT ACE",
+    "instructions_vi": "Hình thức: Vòng quay gồm 8 ô. Mỗi lần quay, học sinh nhận một câu hỏi.",
+    "points_per_question": 10,
+    "special_note_vi": "Mỗi câu có hình khối lập phương minh họa. Vòng quay có hiệu ứng chuyển động. Không để vòng quay chọn câu hỏi ngẫu nhiên trùng lặp; mỗi câu chỉ xuất hiện một lần trong một lượt chơi.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "What is the cube root of 8?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2"
+          },
+          {
+            "key": "B",
+            "text": "3"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "8"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Vì $2^3 = 8$ nên $\\sqrt[3]{8} = 2$. (Khối lập phương thể tích $V = 8$ có cạnh $a = 2$).",
+        "prompt_vi": "Căn bậc ba của 8 là bao nhiêu?",
+        "tag_vi": "Ô 1 · Căn bậc ba"
+      },
+      {
+        "question_number": 2,
+        "prompt": "∛27 = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2"
+          },
+          {
+            "key": "B",
+            "text": "3"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "9"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Vì $3^3 = 27$ nên $\\sqrt[3]{27} = 3$. (Khối lập phương thể tích $V = 27$ có cạnh $a = 3$).",
+        "prompt_vi": "Tính $\\sqrt[3]{27}$.",
+        "tag_vi": "Ô 2 · Căn bậc ba"
+      },
+      {
+        "question_number": 3,
+        "prompt": "∛(-8) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "-4"
+          },
+          {
+            "key": "B",
+            "text": "-3"
+          },
+          {
+            "key": "C",
+            "text": "-2"
+          },
+          {
+            "key": "D",
+            "text": "2"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Vì $(-2)^3 = -8$ nên $\\sqrt[3]{-8} = -2$. Căn bậc ba của số âm là số âm.",
+        "prompt_vi": "Tính $\\sqrt[3]{-8}$.",
+        "tag_vi": "Ô 3 · Số âm"
+      },
+      {
+        "question_number": 4,
+        "prompt": "∛64 = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2"
+          },
+          {
+            "key": "B",
+            "text": "3"
+          },
+          {
+            "key": "C",
+            "text": "4"
+          },
+          {
+            "key": "D",
+            "text": "8"
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Vì $4^3 = 64$ nên $\\sqrt[3]{64} = 4$. (Khối lập phương thể tích $V = 64$ có cạnh $a = 4$).",
+        "prompt_vi": "Tính $\\sqrt[3]{64}$.",
+        "tag_vi": "Ô 4 · Căn bậc ba"
+      },
+      {
+        "question_number": 5,
+        "prompt": "Which number has cube root 5?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "25"
+          },
+          {
+            "key": "B",
+            "text": "75"
+          },
+          {
+            "key": "C",
+            "text": "100"
+          },
+          {
+            "key": "D",
+            "text": "125"
+          }
+        ],
+        "correct_answer": "D",
+        "explanation_vi": "Lập phương hai vế: $5^3 = 5 \\times 5 \\times 5 = 125$, nên $\\sqrt[3]{125} = 5$.",
+        "prompt_vi": "Số nào có căn bậc ba bằng 5?",
+        "tag_vi": "Ô 5 · Tìm thể tích"
+      },
+      {
+        "question_number": 6,
+        "prompt": "∛(-27) = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "-3"
+          },
+          {
+            "key": "B",
+            "text": "3"
+          },
+          {
+            "key": "C",
+            "text": "-9"
+          },
+          {
+            "key": "D",
+            "text": "9"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Vì $(-3)^3 = -27$ nên $\\sqrt[3]{-27} = -3$.",
+        "prompt_vi": "Tính $\\sqrt[3]{-27}$.",
+        "tag_vi": "Ô 6 · Số âm"
+      },
+      {
+        "question_number": 7,
+        "prompt": "∛1000 = ?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "10"
+          },
+          {
+            "key": "B",
+            "text": "20"
+          },
+          {
+            "key": "C",
+            "text": "100"
+          },
+          {
+            "key": "D",
+            "text": "1000"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Vì $10^3 = 1000$ nên $\\sqrt[3]{1000} = 10$. (Khối lập phương $V = 1000$ có cạnh $a = 10$).",
+        "prompt_vi": "Tính $\\sqrt[3]{1000}$.",
+        "tag_vi": "Ô 7 · Căn bậc ba"
+      },
+      {
+        "question_number": 8,
+        "prompt": "Is the cube root of a negative number defined in real numbers?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Yes"
+          },
+          {
+            "key": "B",
+            "text": "No"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "CÓ (Yes): Mọi số thực (dương, $0$ hay âm) đều có duy nhất một căn bậc ba trong tập số thực $\\mathbb{R}$.",
+        "prompt_vi": "Căn bậc ba của một số âm có xác định trong tập số thực không?",
+        "tag_vi": "Ô 8 · Tính chất"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Cube root (∛)",
+        "vi": "Căn bậc ba"
+      },
+      {
+        "en": "Cube",
+        "vi": "Lập phương (a³)"
+      },
+      {
+        "en": "Negative number",
+        "vi": "Số âm"
+      },
+      {
+        "en": "Real numbers",
+        "vi": "Tập số thực"
+      }
+    ]
+  },
+  {
+    "lesson_number": 11,
+    "title_en": "TRIGONOMETRY WHEEL",
+    "title_vi": "Vòng Quay Lượng Giác",
+    "mechanic": "spin_wheel_trig",
+    "badge_name": "TRIG MASTER",
+    "instructions_vi": "Thiết kế vòng quay chia thành các chủ đề: Vocabulary, Identify sides, Choose formula, Calculate. Gồm 8 câu hỏi.",
+    "points_per_question": 10,
+    "special_note_vi": "Yêu cầu vẽ tam giác vuông chính xác, có ký hiệu góc α, cạnh đối, cạnh kề và cạnh huyền. Học sinh được quan sát hình trước khi trả lời. Có phần ghép từ vựng tiếng Anh với vị trí cạnh.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "What is the longest side of a right triangle called?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Opposite."
+          },
+          {
+            "key": "B",
+            "text": "Adjacent."
+          },
+          {
+            "key": "C",
+            "text": "Hypotenuse."
+          },
+          {
+            "key": "D",
+            "text": "Base."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Trong tam giác vuông, cạnh đối diện góc vuông và dài nhất là **cạnh huyền (Hypotenuse)**.",
+        "prompt_vi": "Cạnh dài nhất trong một tam giác vuông được gọi là gì?",
+        "tag_vi": "Vocabulary"
+      },
+      {
+        "question_number": 2,
+        "prompt": "Which ratio is sine?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Opposite / Hypotenuse."
+          },
+          {
+            "key": "B",
+            "text": "Adjacent / Hypotenuse."
+          },
+          {
+            "key": "C",
+            "text": "Opposite / Adjacent."
+          },
+          {
+            "key": "D",
+            "text": "Hypotenuse / Opposite."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Công thức: $\\sin \\alpha = \\dfrac{\\text{Cạnh đối (Opposite)}}{\\text{Cạnh huyền (Hypotenuse)}}$.",
+        "prompt_vi": "Tỉ số nào là sin (sine) của góc nhọn $\\alpha$?",
+        "tag_vi": "Choose formula"
+      },
+      {
+        "question_number": 3,
+        "prompt": "Which ratio is cosine?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Opposite / Hypotenuse."
+          },
+          {
+            "key": "B",
+            "text": "Adjacent / Hypotenuse."
+          },
+          {
+            "key": "C",
+            "text": "Opposite / Adjacent."
+          },
+          {
+            "key": "D",
+            "text": "Hypotenuse / Adjacent."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Công thức: $\\cos \\alpha = \\dfrac{\\text{Cạnh kề (Adjacent)}}{\\text{Cạnh huyền (Hypotenuse)}}$.",
+        "prompt_vi": "Tỉ số nào là côsin (cosine) của góc nhọn $\\alpha$?",
+        "tag_vi": "Choose formula"
+      },
+      {
+        "question_number": 4,
+        "prompt": "Which ratio is tangent?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Opposite / Adjacent."
+          },
+          {
+            "key": "B",
+            "text": "Adjacent / Hypotenuse."
+          },
+          {
+            "key": "C",
+            "text": "Opposite / Hypotenuse."
+          },
+          {
+            "key": "D",
+            "text": "Hypotenuse / Opposite."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Công thức: $\\tan \\alpha = \\dfrac{\\text{Cạnh đối (Opposite)}}{\\text{Cạnh kề (Adjacent)}}$.",
+        "prompt_vi": "Tỉ số nào là tang (tangent) của góc nhọn $\\alpha$?",
+        "tag_vi": "Choose formula"
+      },
+      {
+        "question_number": 5,
+        "prompt": "In a right triangle, the opposite side is 3 and the hypotenuse is 5. Find sin α.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "3/5"
+          },
+          {
+            "key": "B",
+            "text": "4/5"
+          },
+          {
+            "key": "C",
+            "text": "3/4"
+          },
+          {
+            "key": "D",
+            "text": "5/3"
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Áp dụng công thức $\\sin \\alpha = \\dfrac{\\text{Đối}}{\\text{Huyền}} = \\dfrac{3}{5}$.",
+        "prompt_vi": "Trong một tam giác vuông, cạnh đối bằng 3 và cạnh huyền bằng 5. Tìm $\\sin \\alpha$.",
+        "tag_vi": "Calculate"
+      },
+      {
+        "question_number": 6,
+        "prompt": "If cos α = 4/5, what is the adjacent side when the hypotenuse is 5?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "3"
+          },
+          {
+            "key": "B",
+            "text": "4"
+          },
+          {
+            "key": "C",
+            "text": "5"
+          },
+          {
+            "key": "D",
+            "text": "6"
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Ta có $\\cos \\alpha = \\dfrac{\\text{Kề}}{\\text{Huyền}} \\Rightarrow \\dfrac{\\text{Kề}}{5} = \\dfrac{4}{5} \\Rightarrow \\text{Cạnh kề} = 4$.",
+        "prompt_vi": "Nếu $\\cos \\alpha = \\dfrac{4}{5}$ và cạnh huyền bằng 5 thì cạnh kề bằng bao nhiêu?",
+        "tag_vi": "Calculate"
+      },
+      {
+        "question_number": 7,
+        "prompt": "Which trigonometric ratio equals 1 when α = 45°?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "sin α only."
+          },
+          {
+            "key": "B",
+            "text": "cos α only."
+          },
+          {
+            "key": "C",
+            "text": "tan α."
+          },
+          {
+            "key": "D",
+            "text": "None."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Khi $\\alpha = 45^\\circ$, tam giác vuông cân nên Cạnh đối $=$ Cạnh kề $\\Rightarrow \\tan 45^\\circ = \\dfrac{\\text{Đối}}{\\text{Kề}} = 1$.",
+        "prompt_vi": "Tỉ số lượng giác nào bằng 1 khi $\\alpha = 45^\\circ$?",
+        "tag_vi": "Identify sides"
+      },
+      {
+        "question_number": 8,
+        "prompt": "If sin α = 1/2 and α is an acute angle, then α equals:",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "30°."
+          },
+          {
+            "key": "B",
+            "text": "45°."
+          },
+          {
+            "key": "C",
+            "text": "60°."
+          },
+          {
+            "key": "D",
+            "text": "90°."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Theo bảng giá trị lượng giác đặc biệt: $\\sin 30^\\circ = \\dfrac{1}{2} \\Rightarrow \\alpha = 30^\\circ$.",
+        "prompt_vi": "Nếu $\\sin \\alpha = \\dfrac{1}{2}$ và $\\alpha$ là góc nhọn, thì $\\alpha$ bằng bao nhiêu độ?",
+        "tag_vi": "Calculate"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Right triangle",
+        "vi": "Tam giác vuông"
+      },
+      {
+        "en": "Hypotenuse",
+        "vi": "Cạnh huyền"
+      },
+      {
+        "en": "Opposite",
+        "vi": "Cạnh đối"
+      },
+      {
+        "en": "Adjacent",
+        "vi": "Cạnh kề"
+      },
+      {
+        "en": "Acute angle (α)",
+        "vi": "Góc nhọn α"
+      }
+    ]
+  },
+  {
+    "lesson_number": 12,
+    "title_en": "THE GEOMETRY EXPLORER",
+    "title_vi": "Nhà Thám Hiểm Hình Học",
+    "mechanic": "geometry_explorer",
+    "badge_name": "GEOMETRY EXPLORER",
+    "instructions_vi": "Bối cảnh: Học sinh trở thành nhà thám hiểm, sử dụng hệ thức lượng trong tam giác vuông để giải quyết tình huống thực tế. Trò chơi gồm 8 thử thách.",
+    "points_per_question": 10,
+    "special_note_vi": "Sử dụng hình minh họa thang dựa vào tường, cây có bóng, tòa nhà và người quan sát. Vẽ đúng các góc và kích thước. Hiển thị công thức và phép tính bằng tiếng Việt sau khi học sinh trả lời.",
+    "questions": [
+      {
+        "question_number": 1,
+        "prompt": "In a right triangle, what does hypotenuse mean?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Cạnh huyền."
+          },
+          {
+            "key": "B",
+            "text": "Cạnh đối."
+          },
+          {
+            "key": "C",
+            "text": "Cạnh kề."
+          },
+          {
+            "key": "D",
+            "text": "Đường cao."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Hypotenuse nghĩa là **cạnh huyền** (cạnh nằm đối diện với góc vuông $90^\\circ$).",
+        "prompt_vi": "Trong tam giác vuông, từ \"hypotenuse\" có nghĩa là gì?",
+        "tag_vi": "Thử thách 1 · Từ vựng"
+      },
+      {
+        "question_number": 2,
+        "prompt": "In a right triangle, sin α equals:",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Opposite / Hypotenuse."
+          },
+          {
+            "key": "B",
+            "text": "Adjacent / Hypotenuse."
+          },
+          {
+            "key": "C",
+            "text": "Opposite / Adjacent."
+          },
+          {
+            "key": "D",
+            "text": "Adjacent / Opposite."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Công thức tỉ số lượng giác: $\\sin \\alpha = \\dfrac{\\text{Cạnh đối (Opposite)}}{\\text{Cạnh huyền (Hypotenuse)}}$.",
+        "prompt_vi": "Trong tam giác vuông, $\\sin \\alpha$ bằng tỉ số nào?",
+        "tag_vi": "Thử thách 2 · Công thức"
+      },
+      {
+        "question_number": 3,
+        "prompt": "A right triangle has hypotenuse 10 cm and an acute angle of 30°. Find the opposite side.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5 cm."
+          },
+          {
+            "key": "B",
+            "text": "10 cm."
+          },
+          {
+            "key": "C",
+            "text": "15 cm."
+          },
+          {
+            "key": "D",
+            "text": "20 cm."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Công thức: $\\text{Cạnh đối} = \\text{Huyền} \\times \\sin 30^\\circ = 10 \\times \\dfrac{1}{2} = 5\\text{ cm}$.",
+        "prompt_vi": "Một tam giác vuông có cạnh huyền dài 10 cm và một góc nhọn bằng $30^\\circ$. Tính cạnh đối.",
+        "tag_vi": "Thử thách 3 · Hệ thức cạnh"
+      },
+      {
+        "question_number": 4,
+        "prompt": "A right triangle has an adjacent side of 6 cm and an angle of 60°. Find the hypotenuse.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "6 cm."
+          },
+          {
+            "key": "B",
+            "text": "8 cm."
+          },
+          {
+            "key": "C",
+            "text": "12 cm."
+          },
+          {
+            "key": "D",
+            "text": "18 cm."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Công thức: $\\cos 60^\\circ = \\dfrac{\\text{Kề}}{\\text{Huyền}} \\Rightarrow \\text{Huyền} = \\dfrac{6}{\\cos 60^\\circ} = \\dfrac{6}{0,5} = 12\\text{ cm}$.",
+        "prompt_vi": "Một tam giác vuông có cạnh kề dài 6 cm và góc nhọn $60^\\circ$. Tính cạnh huyền.",
+        "tag_vi": "Thử thách 4 · Hệ thức cạnh"
+      },
+      {
+        "question_number": 5,
+        "prompt": "A ladder is 5 m long and its foot is 3 m from a wall. How high does it reach?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "2 m."
+          },
+          {
+            "key": "B",
+            "text": "3 m."
+          },
+          {
+            "key": "C",
+            "text": "4 m."
+          },
+          {
+            "key": "D",
+            "text": "5 m."
+          }
+        ],
+        "correct_answer": "C",
+        "explanation_vi": "Áp dụng định lý Pythagore cho tam giác vuông: $h = \\sqrt{5^2 - 3^2} = \\sqrt{25 - 9} = \\sqrt{16} = 4\\text{ m}$.",
+        "prompt_vi": "Một chiếc thang dài 5 m dựa vào tường, chân thang cách tường 3 m. Đầu thang chạm tường ở độ cao bao nhiêu?",
+        "tag_vi": "Thử thách 5 · Thang & Tường"
+      },
+      {
+        "question_number": 6,
+        "prompt": "A tree casts a shadow of 6 m. The angle of elevation of the sun is 45°. Find the tree height.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "3 m."
+          },
+          {
+            "key": "B",
+            "text": "6 m."
+          },
+          {
+            "key": "C",
+            "text": "9 m."
+          },
+          {
+            "key": "D",
+            "text": "12 m."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Công thức: $h = \\text{Bóng} \\times \\tan 45^\\circ = 6 \\times 1 = 6\\text{ m}$.",
+        "prompt_vi": "Một cái cây đổ bóng dài 6 m trên mặt đất. Góc nâng của tia nắng mặt trời là $45^\\circ$. Tính chiều cao của cây.",
+        "tag_vi": "Thử thách 6 · Cây & Bóng"
+      },
+      {
+        "question_number": 7,
+        "prompt": "Which formula can be used to find the opposite side when the hypotenuse and angle are known?",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "Opposite = Hypotenuse × sin α."
+          },
+          {
+            "key": "B",
+            "text": "Opposite = Hypotenuse × cos α."
+          },
+          {
+            "key": "C",
+            "text": "Opposite = Hypotenuse × tan α."
+          },
+          {
+            "key": "D",
+            "text": "Opposite = Hypotenuse + sin α."
+          }
+        ],
+        "correct_answer": "A",
+        "explanation_vi": "Từ $\\sin \\alpha = \\dfrac{\\text{Đối}}{\\text{Huyền}}$ suy ra $\\text{Opposite} = \\text{Hypotenuse} \\times \\sin \\alpha$ (Cạnh đối $=$ Cạnh huyền $\\times \\sin \\alpha$).",
+        "prompt_vi": "Công thức nào dùng để tính cạnh đối khi biết cạnh huyền và góc nhọn $\\alpha$?",
+        "tag_vi": "Thử thách 7 · Công thức"
+      },
+      {
+        "question_number": 8,
+        "prompt": "A building is observed from a point 10 m away. The angle of elevation is 45°. The observer's eye is at ground level. Find the building height.",
+        "question_type": "mcq",
+        "options": [
+          {
+            "key": "A",
+            "text": "5 m."
+          },
+          {
+            "key": "B",
+            "text": "10 m."
+          },
+          {
+            "key": "C",
+            "text": "15 m."
+          },
+          {
+            "key": "D",
+            "text": "20 m."
+          }
+        ],
+        "correct_answer": "B",
+        "explanation_vi": "Công thức: $h = 10 \\times \\tan 45^\\circ = 10 \\times 1 = 10\\text{ m}$.",
+        "prompt_vi": "Một tòa nhà được quan sát từ điểm cách chân tòa nhà 10 m với góc nâng $45^\\circ$ (mắt người quan sát ngang mặt đất). Tính chiều cao tòa nhà.",
+        "tag_vi": "Thử thách 8 · Tòa nhà"
+      }
+    ],
+    "keywords": [
+      {
+        "en": "Hypotenuse",
+        "vi": "Cạnh huyền"
+      },
+      {
+        "en": "Opposite / Adjacent",
+        "vi": "Cạnh đối / Cạnh kề"
+      },
+      {
+        "en": "Angle of elevation",
+        "vi": "Góc nâng"
+      },
+      {
+        "en": "Shadow",
+        "vi": "Bóng (cây)"
+      },
+      {
+        "en": "Height",
+        "vi": "Chiều cao"
+      }
+    ]
+  }
+]

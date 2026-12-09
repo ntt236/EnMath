@@ -1,0 +1,4859 @@
+[
+  {
+    "chapter_number": 1,
+    "lesson_number": 1,
+    "slug": "lesson-01-linear-equations-two-variables",
+    "title_en": "Linear equations and systems in two variables",
+    "title_vi": "PHƯƠNG TRÌNH VÀ HỆ PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+    "cover_image_local": "/assets/lessons/lesson-01.png",
+    "cover_image_storage_path": "lessons/lesson-01.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Linear equations and systems in two variables",
+        "title_vi": "PHƯƠNG TRÌNH VÀ HỆ PHƯƠNG TRÌNH BẬC NHẤT HAI ẨN",
+        "math_objective_vi": "Kiểm tra cặp nghiệm và biểu diễn tập nghiệm bằng đường thẳng.",
+        "english_objective_vi": "Dùng ordered pair và satisfy khi kiểm tra nghiệm.",
+        "theory_content": {
+          "key_ideas_en": "An equation ax + by = c is linear when a and b are not both zero. Its solutions form a line. A solution to a system must satisfy both equations.",
+          "key_ideas_vi": "Phương trình ax + by = c là bậc nhất hai ẩn nếu a, b không đồng thời bằng 0. Tập nghiệm được biểu diễn bởi một đường thẳng. Nghiệm của hệ phải thỏa mãn cả hai phương trình.",
+          "note_vi": "Để vẽ đường thẳng, chọn hai điểm phân biệt và kiểm tra từng điểm bằng cách thế cả x và y.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Does (2, 1) solve both x + y = 3 and 2x − y = 3?",
+            "prompt_vi": "Cặp (2; 1) có thỏa mãn cả x + y = 3 và 2x − y = 3 không?",
+            "solution_vi": "Thế x = 2 và y = 1 được 2 + 1 = 3 và 4 − 1 = 3. Cặp số là nghiệm của hệ.",
+            "sentence_frame_en": "The ordered pair satisfies both equations."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "Coefficient",
+            "ipa_uk": "/ˌkəʊɪˈfɪʃənt/",
+            "meaning_vi": "hệ số",
+            "order_index": 1
+          },
+          {
+            "term_en": "ordered pair",
+            "ipa_uk": "/ˈɔːdəd peə/",
+            "meaning_vi": "cặp số có thứ tự",
+            "order_index": 2
+          },
+          {
+            "term_en": "solution set",
+            "ipa_uk": "/səˈluːʃən set/",
+            "meaning_vi": "tập nghiệm",
+            "order_index": 3
+          },
+          {
+            "term_en": "Satisfy",
+            "ipa_uk": "/ˈsætɪsfaɪ/",
+            "meaning_vi": "thỏa mãn",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Which is a linear equation in two variables?",
+            "prompt_vi": "Phương trình nào bậc nhất hai ẩn?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x² − y = 5"
+                },
+                {
+                  "key": "B",
+                  "text": "0x + 0y = 5"
+                },
+                {
+                  "key": "C",
+                  "text": "3x − y = 5"
+                },
+                {
+                  "key": "D",
+                  "text": "xy = 5"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "3 và −1 không đồng thời bằng 0."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Which pair satisfies 2x + y = 7?",
+            "prompt_vi": "Cặp nào thỏa mãn 2x + y = 7?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "(0; 5)"
+                },
+                {
+                  "key": "B",
+                  "text": "(2; 2)"
+                },
+                {
+                  "key": "C",
+                  "text": "(3; 1)"
+                },
+                {
+                  "key": "D",
+                  "text": "(1; 3)"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "2 × 3 + 1 = 7."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which equation represents the line through (0; 2) and (2; 0)?",
+            "prompt_vi": "Phương trình nào biểu diễn đường thẳng qua (0; 2) và (2; 0)?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x + y = 4"
+                },
+                {
+                  "key": "B",
+                  "text": "x + y = 2"
+                },
+                {
+                  "key": "C",
+                  "text": "x − y = 2"
+                },
+                {
+                  "key": "D",
+                  "text": "2x + y = 2"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Cả hai điểm đều có tổng tọa độ bằng 2."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "Consider x + 2y = 6 and x − y = 0.",
+            "prompt_vi": "Xét hai phương trình x + 2y = 6 và x − y = 0.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "(0; 3) satisfies the first equation.",
+                  "text_vi": "Cặp (0; 3) thỏa mãn phương trình thứ nhất."
+                },
+                {
+                  "key": "b",
+                  "text_en": "(0; 3) solves the system.",
+                  "text_vi": "Cặp (0; 3) là nghiệm của hệ."
+                },
+                {
+                  "key": "c",
+                  "text_en": "Every solution to the second equation has x = y.",
+                  "text_vi": "Mọi nghiệm của phương trình thứ hai đều có x = y."
+                },
+                {
+                  "key": "d",
+                  "text_en": "(2; 2) fails to satisfy at least one equation.",
+                  "text_vi": "Cặp (2; 2) không thỏa mãn ít nhất một phương trình."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": true,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: 0 + 2 × 3 = 6. | b) Sai: 0 − 3 ≠ 0. | c) Đúng: Chuyển y sang vế phải. | d) Sai: 2 + 4 = 6 và 2 − 2 = 0."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "In 3x + y = 10, find y when x = 2.",
+            "prompt_vi": "Trong 3x + y = 10, tìm y khi x = 2.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "4"
+              ]
+            },
+            "explanation_vi": "6 + y = 10."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "Find k so that (1; k) satisfies 4x − y = 1.",
+            "prompt_vi": "Tìm k để (1; k) thỏa mãn 4x − y = 1.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "3"
+              ]
+            },
+            "explanation_vi": "4 − k = 1."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "Find two points on 2x + y = 4 and use them to draw the line.",
+            "prompt_vi": "Tìm hai điểm trên 2x + y = 4 rồi vẽ đường thẳng.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Chọn x = 0 được y = 4, chọn y = 0 được x = 2. Đánh dấu (0; 4), (2; 0) và vẽ đường qua hai điểm.",
+              "sample_english_sentence": "The line passes through (0, 4) and (2, 0)."
+            },
+            "explanation_vi": "Chọn x = 0 được y = 4, chọn y = 0 được x = 2. Đánh dấu (0; 4), (2; 0) và vẽ đường qua hai điểm. | Câu tiếng Anh gợi ý: The line passes through (0, 4) and (2, 0)."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "Check (1; 2) and (3; 1) in the system x + y = 4 and 2x − y = 5.",
+            "prompt_vi": "Kiểm tra (1; 2) và (3; 1) trong hệ x + y = 4 và 2x − y = 5.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Cặp (1; 2) không thỏa phương trình thứ nhất vì 1 + 2 = 3. Cặp (3; 1) thỏa cả hai vì 3 + 1 = 4 và 6 − 1 = 5.",
+              "sample_english_sentence": "Only (3, 1) satisfies both equations."
+            },
+            "explanation_vi": "Cặp (1; 2) không thỏa phương trình thứ nhất vì 1 + 2 = 3. Cặp (3; 1) thỏa cả hai vì 3 + 1 = 4 và 6 − 1 = 5. | Câu tiếng Anh gợi ý: Only (3, 1) satisfies both equations."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 1,
+    "lesson_number": 2,
+    "slug": "lesson-02-solving-systems-linear-equations",
+    "title_en": "Solving systems by substitution and elimination",
+    "title_vi": "GIẢI HỆ BẰNG PHƯƠNG PHÁP THẾ VÀ PHƯƠNG PHÁP CỘNG ĐẠI SỐ",
+    "cover_image_local": "/assets/lessons/lesson-02.png",
+    "cover_image_storage_path": "lessons/lesson-02.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Solving systems by substitution and elimination",
+        "title_vi": "GIẢI HỆ BẰNG PHƯƠNG PHÁP THẾ VÀ PHƯƠNG PHÁP CỘNG ĐẠI SỐ",
+        "math_objective_vi": "Giải hệ bằng thế hoặc cộng đại số và nhận biết số nghiệm.",
+        "english_objective_vi": "Dùng substitution hoặc elimination để nêu phương pháp.",
+        "theory_content": {
+          "key_ideas_en": "Substitution replaces a variable by an equal expression. Elimination adds suitable multiples of the equations to cancel a variable. A system can have one solution, no solution or infinitely many solutions.",
+          "key_ideas_vi": "Phương pháp thế biểu diễn một ẩn theo ẩn kia rồi thay vào phương trình còn lại. Phương pháp cộng đại số nhân hai vế với hệ số thích hợp rồi cộng hoặc trừ để khử ẩn. Hai đường thẳng cắt nhau, song song phân biệt hoặc trùng nhau tương ứng với một nghiệm, vô nghiệm hoặc vô số nghiệm.",
+          "note_vi": "Ưu tiên phương pháp thế khi một ẩn đã được biểu diễn. Khi hai hệ số đối nhau, có thể cộng trực tiếp.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Solve x + y = 8 and x − y = 2 by elimination.",
+            "prompt_vi": "Dùng phương pháp cộng đại số giải hệ x + y = 8 và x − y = 2.",
+            "solution_vi": "Cộng hai phương trình được 2x = 10 nên x = 5. Thế lại được y = 3.",
+            "sentence_frame_en": "Adding the equations eliminates y."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "Substitution",
+            "ipa_uk": "/ˌsʌbstɪˈtjuːʃən/",
+            "meaning_vi": "phương pháp thế",
+            "order_index": 1
+          },
+          {
+            "term_en": "Elimination",
+            "ipa_uk": "/ɪˌlɪmɪˈneɪʃən/",
+            "meaning_vi": "phương pháp cộng đại số",
+            "order_index": 2
+          },
+          {
+            "term_en": "unique solution",
+            "ipa_uk": "/juˈniːk səˈluːʃən/",
+            "meaning_vi": "nghiệm duy nhất",
+            "order_index": 3
+          },
+          {
+            "term_en": "infinitely many solutions",
+            "ipa_uk": "/ˈɪnfɪnətli ˈmeni səˈluːʃənz/",
+            "meaning_vi": "vô số nghiệm",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Solve the system x + y = 7 and x − y = 1.",
+            "prompt_vi": "Giải hệ x + y = 7 và x − y = 1.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "(4; 3)"
+                },
+                {
+                  "key": "B",
+                  "text": "(3; 4)"
+                },
+                {
+                  "key": "C",
+                  "text": "(7; 1)"
+                },
+                {
+                  "key": "D",
+                  "text": "(1; 7)"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Cộng được 2x = 8, rồi y = 3."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "What does the simultaneous pair x + y = 4 and 2x + 2y = 10 tell you?",
+            "prompt_vi": "Hệ x + y = 4 và 2x + 2y = 10 có bao nhiêu nghiệm?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Một nghiệm / One solution"
+                },
+                {
+                  "key": "B",
+                  "text": "Hai nghiệm / Two solutions"
+                },
+                {
+                  "key": "C",
+                  "text": "Vô số nghiệm / Infinitely many"
+                },
+                {
+                  "key": "D",
+                  "text": "Vô nghiệm / No solution"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "Phương trình thứ hai đòi hỏi x + y = 5, mâu thuẫn với x + y = 4."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "If y = 2x − 1, what does x + y = 8 become after substitution?",
+            "prompt_vi": "Nếu y = 2x − 1, thay vào x + y = 8 được gì?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "3x + 1 = 8"
+                },
+                {
+                  "key": "B",
+                  "text": "x − 1 = 8"
+                },
+                {
+                  "key": "C",
+                  "text": "3x − 1 = 8"
+                },
+                {
+                  "key": "D",
+                  "text": "2x − 1 = 8"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Thế y bằng 2x − 1 rồi thu gọn vế trái."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "Consider 2x + y = 9 and x − y = 3.",
+            "prompt_vi": "Xét hệ 2x + y = 9 và x − y = 3.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "Adding the equations eliminates y.",
+                  "text_vi": "Cộng hai phương trình sẽ khử được y."
+                },
+                {
+                  "key": "b",
+                  "text_en": "Addition gives 3x = 12.",
+                  "text_vi": "Cộng hai phương trình được 3x = 12."
+                },
+                {
+                  "key": "c",
+                  "text_en": "Solving gives y = −1.",
+                  "text_vi": "Giải hệ được y = −1."
+                },
+                {
+                  "key": "d",
+                  "text_en": "The system has infinitely many solutions.",
+                  "text_vi": "Hệ có vô số nghiệm."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": true,
+                "c": false,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: Hai hệ số của y đối nhau. | b) Đúng: Vế phải là 9 + 3. | c) Sai: x = 4 nên y = 1. | d) Sai: x và y đều được xác định duy nhất."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "Solve x = y + 2 and x + y = 10. Give y.",
+            "prompt_vi": "Giải hệ x = y + 2, x + y = 10 và ghi giá trị y.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "4"
+              ]
+            },
+            "explanation_vi": "Thế x = y + 2 được 2y + 2 = 10."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "How many solutions has x + y = 5 and 3x + 3y = 15? Write your answer.",
+            "prompt_vi": "Hệ x + y = 5 và 3x + 3y = 15 có bao nhiêu nghiệm?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "Vô số / Infinitely many"
+              ]
+            },
+            "explanation_vi": "Hai phương trình biểu diễn cùng một đường thẳng."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "Use substitution to solve y = 3x − 4 and 2x + y = 11.",
+            "prompt_vi": "Dùng phương pháp thế giải hệ y = 3x − 4 và 2x + y = 11.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Thế y được 2x + 3x − 4 = 11. Từ 5x = 15 suy ra x = 3, y = 5.",
+              "sample_english_sentence": "The solution is (3, 5)."
+            },
+            "explanation_vi": "Thế y được 2x + 3x − 4 = 11. Từ 5x = 15 suy ra x = 3, y = 5. | Câu tiếng Anh gợi ý: The solution is (3, 5)."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "Use elimination to solve 2x + 3y = 13 and 3x − 2y = 0.",
+            "prompt_vi": "Dùng phương pháp cộng đại số giải hệ 2x + 3y = 13 và 3x − 2y = 0.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Nhân phương trình đầu với 2 và phương trình sau với 3 rồi cộng. Ta được 13x = 26, nên x = 2. Thế vào 3x − 2y = 0 được y = 3.",
+              "sample_english_sentence": "Multiplying and adding eliminates y."
+            },
+            "explanation_vi": "Nhân phương trình đầu với 2 và phương trình sau với 3 rồi cộng. Ta được 13x = 26, nên x = 2. Thế vào 3x − 2y = 0 được y = 3. | Câu tiếng Anh gợi ý: Multiplying and adding eliminates y."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 1,
+    "lesson_number": 3,
+    "slug": "lesson-03-word-problems-using-systems",
+    "title_en": "Word problems using systems",
+    "title_vi": "GIẢI BÀI TOÁN BẰNG CÁCH LẬP HỆ PHƯƠNG TRÌNH",
+    "cover_image_local": "/assets/lessons/lesson-03.png",
+    "cover_image_storage_path": "lessons/lesson-03.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Word problems using systems",
+        "title_vi": "GIẢI BÀI TOÁN BẰNG CÁCH LẬP HỆ PHƯƠNG TRÌNH",
+        "math_objective_vi": "Lập hệ từ hai dữ kiện và kiểm tra kết quả theo tình huống.",
+        "english_objective_vi": "Nhận ra đơn giá và tổng qua each, in total.",
+        "theory_content": {
+          "key_ideas_en": "Define two variables with units and conditions. Write one equation for each independent condition. Solve the system and check the answer against the context.",
+          "key_ideas_vi": "Chọn hai ẩn và ghi đơn vị, điều kiện. Dùng hai dữ kiện độc lập để lập hệ, giải hệ rồi đối chiếu nghiệm với tình huống.",
+          "note_vi": "Kiểm tra đơn vị của mỗi phương trình. Phương trình tổng số vé tính bằng vé, phương trình tổng chi phí tính bằng đồng hoặc nghìn đồng.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Six tickets cost 92,000 VND. Adult tickets cost 18,000 VND each and student tickets cost 10,000 VND each. Find each quantity.",
+            "prompt_vi": "Sáu vé có tổng giá 92.000 đồng. Vé người lớn 18.000 đồng, vé học sinh 10.000 đồng. Tìm số vé mỗi loại.",
+            "solution_vi": "Gọi x, y lần lượt là số vé người lớn, học sinh, x, y nguyên không âm. Dùng đơn vị nghìn đồng: x + y = 6, 18x + 10y = 92. Trừ 10 lần phương trình đầu khỏi phương trình sau được 8x = 32, nên x = 4 và y = 2.",
+            "sentence_frame_en": "There are four adult tickets and two student tickets."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "Each",
+            "ipa_uk": "/iːtʃ/",
+            "meaning_vi": "mỗi",
+            "order_index": 1
+          },
+          {
+            "term_en": "in total",
+            "ipa_uk": "/ɪn ˈtəʊtəl/",
+            "meaning_vi": "tổng cộng",
+            "order_index": 2
+          },
+          {
+            "term_en": "unit price",
+            "ipa_uk": "/ˈjuːnɪt praɪs/",
+            "meaning_vi": "đơn giá",
+            "order_index": 3
+          },
+          {
+            "term_en": "Let x be the number of …",
+            "ipa_uk": "/let eks biː ðə ˈnʌmbər əv …/",
+            "meaning_vi": "Gọi x là số …",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "There are 12 tickets in total. Which equation represents this if x and y count the two types?",
+            "prompt_vi": "Có 12 vé. Nếu x, y là số vé hai loại thì phương trình nào biểu diễn tổng số vé?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "12x + 12y = 1"
+                },
+                {
+                  "key": "B",
+                  "text": "x + y = 12"
+                },
+                {
+                  "key": "C",
+                  "text": "xy = 12"
+                },
+                {
+                  "key": "D",
+                  "text": "x − y = 12"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Tổng số vé là phép cộng hai số lượng."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "A rectangle has perimeter 34 m. What equation relates length l and width w?",
+            "prompt_vi": "Hình chữ nhật có chu vi 34 m. Phương trình nào liên hệ chiều dài l và chiều rộng w?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "l + w = 17"
+                },
+                {
+                  "key": "B",
+                  "text": "l + w = 34"
+                },
+                {
+                  "key": "C",
+                  "text": "lw = 17"
+                },
+                {
+                  "key": "D",
+                  "text": "l − w = 17"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Nửa chu vi là 17 m."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Two riders start 45 km apart and cycle toward each other at 12 km/h and 18 km/h. When do they meet?",
+            "prompt_vi": "Hai người cách nhau 45 km, đi xe đạp ngược chiều với vận tốc 12 km/h và 18 km/h. Sau bao lâu gặp nhau?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1,5 giờ / 1.5 hours"
+                },
+                {
+                  "key": "B",
+                  "text": "2 giờ / 2 hours"
+                },
+                {
+                  "key": "C",
+                  "text": "2,5 giờ / 2.5 hours"
+                },
+                {
+                  "key": "D",
+                  "text": "3 giờ / 3 hours"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Tổng quãng đường là (12 + 18)t = 45."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "There are 10 items. Type A costs 6,000 VND and type B costs 4,000 VND. The total cost is 48,000 VND. Let x and y count types A and B.",
+            "prompt_vi": "Có 10 món hàng. Loại A giá 6.000 đồng, loại B giá 4.000 đồng. Tổng tiền 48.000 đồng. Gọi x, y lần lượt là số món hai loại.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "The number equation is x + y = 10.",
+                  "text_vi": "Phương trình về số lượng là x + y = 10."
+                },
+                {
+                  "key": "b",
+                  "text_en": "In thousands of VND, the cost equation is 4x + 6y = 48.",
+                  "text_vi": "Theo đơn vị nghìn đồng, phương trình tổng tiền là 4x + 6y = 48."
+                },
+                {
+                  "key": "c",
+                  "text_en": "There are four Type A items.",
+                  "text_vi": "Có bốn món loại A."
+                },
+                {
+                  "key": "d",
+                  "text_en": "Both variables are measured in VND.",
+                  "text_vi": "Cả hai ẩn đều tính bằng đồng."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": true,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: x và y đếm số món. | b) Sai: Loại A giá 6 nên phải là 6x + 4y = 48. | c) Đúng: Lấy phương trình tiền trừ 4 lần phương trình số lượng được 2x = 8. | d) Sai: Hai ẩn là số món hàng."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "Two integers add to 27 and differ by 5. Give the larger integer.",
+            "prompt_vi": "Hai số nguyên có tổng 27, hiệu 5. Tìm số lớn.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "16"
+              ]
+            },
+            "explanation_vi": "Cộng hai phương trình được 2x = 32."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "A rectangle has perimeter 46 m. Its length is 7 m more than its width. Give its width.",
+            "prompt_vi": "Hình chữ nhật có chu vi 46 m. Chiều dài hơn chiều rộng 7 m. Tìm chiều rộng.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "8 m"
+              ]
+            },
+            "explanation_vi": "l + w = 23, l − w = 7, suy ra 2w = 16."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "A school sells 14 tickets. An adult ticket costs 20,000 VND and a student ticket costs 12,000 VND. The total is 208,000 VND. Find the number of each type.",
+            "prompt_vi": "Trường bán 14 vé. Vé người lớn 20.000 đồng, vé học sinh 12.000 đồng. Tổng tiền là 208.000 đồng. Tìm số vé mỗi loại.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi x, y là hai số vé, nguyên không âm. Lập x + y = 14, 20x + 12y = 208 theo nghìn đồng. Khử y được 8x = 40, nên x = 5, y = 9. Tổng tiền kiểm tra là 100.000 + 108.000 = 208.000 đồng.",
+              "sample_english_sentence": "Five adult tickets and nine student tickets were sold."
+            },
+            "explanation_vi": "Gọi x, y là hai số vé, nguyên không âm. Lập x + y = 14, 20x + 12y = 208 theo nghìn đồng. Khử y được 8x = 40, nên x = 5, y = 9. Tổng tiền kiểm tra là 100.000 + 108.000 = 208.000 đồng. | Câu tiếng Anh gợi ý: Five adult tickets and nine student tickets were sold."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "Two cyclists start at the same point and ride in opposite directions. One rides 4 km/h faster than the other. After 2 hours they are 56 km apart. Find both speeds.",
+            "prompt_vi": "Hai người đi xe đạp xuất phát cùng một điểm, đi ngược hướng. Người thứ nhất nhanh hơn người thứ hai 4 km/h. Sau 2 giờ họ cách nhau 56 km. Tìm hai vận tốc.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi u, v lần lượt là vận tốc hai người, đơn vị km/h, u, v > 0. Có u − v = 4 và 2u + 2v = 56. Suy ra u + v = 28, u = 16, v = 12.",
+              "sample_english_sentence": "Their speeds are 16 km/h and 12 km/h."
+            },
+            "explanation_vi": "Gọi u, v lần lượt là vận tốc hai người, đơn vị km/h, u, v > 0. Có u − v = 4 và 2u + 2v = 56. Suy ra u + v = 28, u = 16, v = 12. | Câu tiếng Anh gợi ý: Their speeds are 16 km/h and 12 km/h."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 2,
+    "lesson_number": 4,
+    "slug": "lesson-04-equations-reducible-linear",
+    "title_en": "Linear equations in one variable",
+    "title_vi": "PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN",
+    "cover_image_local": "/assets/lessons/lesson-04.png",
+    "cover_image_storage_path": "lessons/lesson-04.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Linear equations in one variable",
+        "title_vi": "PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN",
+        "math_objective_vi": "Giải phương trình và thử lại nghiệm.",
+        "english_objective_vi": "Hiểu lệnh solve và nêu nghiệm theo mẫu.",
+        "theory_content": {
+          "key_ideas_en": "A linear equation in one variable has the form ax + b = 0, with a ≠ 0. Expand brackets, collect like terms and isolate x. Check the result in the original equation.",
+          "key_ideas_vi": "Phương trình bậc nhất một ẩn có dạng ax + b = 0, với a ≠ 0. Khi giải, bỏ ngoặc, thu gọn, đưa về ax = −b rồi chia cho a. Có thể thế kết quả vào đề để kiểm tra.",
+          "note_vi": "Khi bỏ ngoặc, nhân hệ số ngoài ngoặc với từng hạng tử bên trong. Giữ các bước biến đổi tương đương.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Solve 3(x − 2) = x + 4.",
+            "prompt_vi": "Giải phương trình 3(x − 2) = x + 4.",
+            "solution_vi": "Khai triển được 3x − 6 = x + 4, suy ra 2x = 10 và x = 5. Hai vế tại x = 5 đều bằng 9.",
+            "sentence_frame_en": "The solution is x = 5."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "variable",
+            "ipa_uk": "/ˈveəriəbəl/",
+            "meaning_vi": "ẩn số",
+            "order_index": 1
+          },
+          {
+            "term_en": "solution",
+            "ipa_uk": "/səˈluːʃən/",
+            "meaning_vi": "nghiệm",
+            "order_index": 2
+          },
+          {
+            "term_en": "expand",
+            "ipa_uk": "/ɪkˈspænd/",
+            "meaning_vi": "bỏ ngoặc",
+            "order_index": 3
+          },
+          {
+            "term_en": "check by substitution",
+            "ipa_uk": "/tʃek baɪ ˌsʌbstɪˈtjuːʃən/",
+            "meaning_vi": "thử lại bằng cách thế",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Which equation is linear in one variable?",
+            "prompt_vi": "Phương trình nào là phương trình bậc nhất một ẩn?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "4x − 9 = 0"
+                },
+                {
+                  "key": "B",
+                  "text": "x² − 9 = 0"
+                },
+                {
+                  "key": "C",
+                  "text": "0x + 9 = 0"
+                },
+                {
+                  "key": "D",
+                  "text": "1/x = 4"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Hệ số của x là 4 khác 0."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Solve 5x − 7 = 18.",
+            "prompt_vi": "Giải phương trình 5x − 7 = 18.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x = 11/5"
+                },
+                {
+                  "key": "B",
+                  "text": "x = −5"
+                },
+                {
+                  "key": "C",
+                  "text": "x = 25"
+                },
+                {
+                  "key": "D",
+                  "text": "x = 5"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "Cộng 7 hai vế được 5x = 25."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which step is correct when expanding 2(x − 3)?",
+            "prompt_vi": "Kết quả nào đúng khi bỏ ngoặc 2(x − 3)?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x − 6"
+                },
+                {
+                  "key": "B",
+                  "text": "2x + 6"
+                },
+                {
+                  "key": "C",
+                  "text": "2x − 6"
+                },
+                {
+                  "key": "D",
+                  "text": "2x – 3"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Nhân 2 với cả x và −3."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "Consider 4(x − 1) = 2x + 6.",
+            "prompt_vi": "Xét phương trình 4(x − 1) = 2x + 6.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "Expanding the left-hand side gives 4x − 4.",
+                  "text_vi": "Khai triển vế trái được 4x − 4."
+                },
+                {
+                  "key": "b",
+                  "text_en": "Collecting like terms gives 2x = 2.",
+                  "text_vi": "Thu gọn đưa về 2x = 2."
+                },
+                {
+                  "key": "c",
+                  "text_en": "The equation has exactly one solution.",
+                  "text_vi": "Phương trình có đúng một nghiệm."
+                },
+                {
+                  "key": "d",
+                  "text_en": "At x = 5, both sides are equal to 14.",
+                  "text_vi": "Tại x = 5, hai vế đều bằng 14."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": true,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: Nhân 4 với cả hai hạng tử. | b) Sai: Phải được 2x = 10. | c) Đúng: Sau thu gọn hệ số của x là 2. | d) Sai: Hai vế đều bằng 16."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "Solve 7 − 3x = 19. Give x.",
+            "prompt_vi": "Giải 7 − 3x = 19 và ghi giá trị x.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "−4"
+              ]
+            },
+            "explanation_vi": "−3x = 12 nên x = −4."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "For which x is 2x + 5 equal to 17?",
+            "prompt_vi": "Với x bằng bao nhiêu thì 2x + 5 bằng 17?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "6"
+              ]
+            },
+            "explanation_vi": "2x = 12 nên x = 6."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "Solve 2(3x − 4) − 5 = 3(x + 1). Check your result.",
+            "prompt_vi": "Giải 2(3x − 4) − 5 = 3(x + 1) và thử lại.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "6x − 13 = 3x + 3 nên 3x = 16 và x = 16/3. Thế vào hai vế đều được 19.",
+              "sample_english_sentence": "The equation has one solution, x = 16/3."
+            },
+            "explanation_vi": "6x − 13 = 3x + 3 nên 3x = 16 và x = 16/3. Thế vào hai vế đều được 19. | Câu tiếng Anh gợi ý: The equation has one solution, x = 16/3."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "A delivery fee is 9,000 VND. Each ruler costs 4,000 VND. The total is 37,000 VND. How many rulers were bought?",
+            "prompt_vi": "Phí giao hàng là 9.000 đồng. Mỗi thước giá 4.000 đồng. Tổng chi phí 37.000 đồng. Hỏi mua bao nhiêu chiếc thước?",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi n là số thước, n nguyên không âm. Ta có 9.000 + 4.000n = 37.000, nên n = 7.",
+              "sample_english_sentence": "Seven rulers were bought."
+            },
+            "explanation_vi": "Gọi n là số thước, n nguyên không âm. Ta có 9.000 + 4.000n = 37.000, nên n = 7. | Câu tiếng Anh gợi ý: Seven rulers were bought."
+          }
+        ]
+      },
+      {
+        "unit_order": 2,
+        "title_en": "Product and rational equations",
+        "title_vi": "PHƯƠNG TRÌNH TÍCH VÀ PHƯƠNG TRÌNH CHỨA ẨN Ở MẪU",
+        "math_objective_vi": "Giải phương trình tích, xác định điều kiện và loại nghiệm không phù hợp.",
+        "english_objective_vi": "Hiểu excluded value và nêu giá trị bị loại.",
+        "theory_content": {
+          "key_ideas_en": "If A × B = 0, then A = 0 or B = 0. For a rational equation, exclude values making any original denominator zero before clearing denominators. Keep only solutions that satisfy these restrictions.",
+          "key_ideas_vi": "Với phương trình tích A × B = 0, giải A = 0 hoặc B = 0. Với phương trình chứa ẩn ở mẫu, đặt điều kiện xác định trước khi quy đồng, khử mẫu. Đối chiếu nghiệm tìm được với điều kiện ban đầu.",
+          "note_vi": "Viết (x − a)/(x − b) khi trình bày phân thức trên web. Dấu ngoặc giúp người đọc nhận ra toàn bộ tử và mẫu.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Solve (x + 2)/(x − 1) = 4.",
+            "prompt_vi": "Giải (x + 2)/(x − 1) = 4.",
+            "solution_vi": "Điều kiện x ≠ 1. Ta có x + 2 = 4(x − 1), suy ra 3x = 6. Nhận x = 2.",
+            "sentence_frame_en": "The solution is 2. The value 1 is excluded."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "zero product",
+            "ipa_uk": "/ˈzɪərəʊ ˈprɒdʌkt/",
+            "meaning_vi": "tích bằng không",
+            "order_index": 1
+          },
+          {
+            "term_en": "denominator",
+            "ipa_uk": "/dɪˈnɒmɪneɪtə/",
+            "meaning_vi": "mẫu thức",
+            "order_index": 2
+          },
+          {
+            "term_en": "excluded value",
+            "ipa_uk": "/ɪkˈskluːdɪd ˈvæljuː/",
+            "meaning_vi": "giá trị bị loại",
+            "order_index": 3
+          },
+          {
+            "term_en": "clear denominators",
+            "ipa_uk": "/klɪə dɪˈnɒmɪneɪtəz/",
+            "meaning_vi": "khử mẫu",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Find all solutions to (x − 4)(2x + 1) = 0.",
+            "prompt_vi": "Tìm tất cả nghiệm của (x − 4)(2x + 1) = 0.",
+            "image_url": null,
+            "points": 3.33,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Chỉ 4"
+                },
+                {
+                  "key": "B",
+                  "text": "4 và −1/2"
+                },
+                {
+                  "key": "C",
+                  "text": "4 và 1/2"
+                },
+                {
+                  "key": "D",
+                  "text": "−4 và −1/2"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Giải riêng từng thừa số bằng 0."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Which value is excluded from (x + 5)/(x + 3) = 2?",
+            "prompt_vi": "Giá trị nào bị loại theo điều kiện xác định của (x + 5)/(x + 3) = 2?",
+            "image_url": null,
+            "points": 3.33,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "−3"
+                },
+                {
+                  "key": "B",
+                  "text": "3"
+                },
+                {
+                  "key": "C",
+                  "text": "−5"
+                },
+                {
+                  "key": "D",
+                  "text": "5"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Mẫu x + 3 bằng 0 khi x = −3."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which equation has no solution?",
+            "prompt_vi": "Phương trình nào vô nghiệm?",
+            "image_url": null,
+            "points": 3.33,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1/(x − 2) = 0"
+                },
+                {
+                  "key": "B",
+                  "text": "(x − 2)(x + 1) = 0"
+                },
+                {
+                  "key": "C",
+                  "text": "x/3 = 2"
+                },
+                {
+                  "key": "D",
+                  "text": "(x − 2)/(x + 1) = 0"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Tử bằng 1 nên phân thức không thể bằng 0."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 2,
+    "lesson_number": 5,
+    "slug": "lesson-05-inequalities-properties",
+    "title_en": "Inequalities and order properties",
+    "title_vi": "BẤT ĐẲNG THỨC VÀ TÍNH CHẤT CỦA THỨ TỰ",
+    "cover_image_local": "/assets/lessons/lesson-05.png",
+    "cover_image_storage_path": "lessons/lesson-05.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Inequalities and order properties",
+        "title_vi": "BẤT ĐẲNG THỨC VÀ TÍNH CHẤT CỦA THỨ TỰ",
+        "math_objective_vi": "Vận dụng tính chất của thứ tự để so sánh.",
+        "english_objective_vi": "Hiểu và dùng cụm reverse the sign.",
+        "theory_content": {
+          "key_ideas_en": "Adding the same number preserves order. Multiplying or dividing both sides by the same positive number preserves order, while a negative number reverses it. Order is transitive.",
+          "key_ideas_vi": "Cộng cùng một số vào hai vế giữ nguyên chiều. Nhân hoặc chia hai vế cho cùng một số dương giữ nguyên chiều, cho cùng một số âm thì đổi chiều. Nếu a < b và b < c thì a < c.",
+          "note_vi": "Dấu chỉ đổi chiều khi nhân hoặc chia cả hai vế cho cùng một số âm.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Given a < b, compare 5 − 2a and 5 − 2b.",
+            "prompt_vi": "Cho a < b. So sánh 5 − 2a và 5 − 2b.",
+            "solution_vi": "Nhân với −2 được −2a > −2b, rồi cộng 5 suy ra 5 − 2a > 5 − 2b.",
+            "sentence_frame_en": "Multiplying by a negative number reverses the inequality sign."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "inequality",
+            "ipa_uk": "/ˌɪnɪˈkwɒləti/",
+            "meaning_vi": "bất đẳng thức",
+            "order_index": 1
+          },
+          {
+            "term_en": "less than",
+            "ipa_uk": "/les ðæn/",
+            "meaning_vi": "nhỏ hơn",
+            "order_index": 2
+          },
+          {
+            "term_en": "reverse the sign",
+            "ipa_uk": "/rɪˈvɜːs ðə saɪn/",
+            "meaning_vi": "đổi chiều dấu",
+            "order_index": 3
+          },
+          {
+            "term_en": "positive/negative",
+            "ipa_uk": "/ˈpɒzətɪv/, /ˈneɡətɪv/",
+            "meaning_vi": "dương/âm",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "If a < b, which statement is always true?",
+            "prompt_vi": "Nếu a < b, mệnh đề nào luôn đúng?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2a > 2b"
+                },
+                {
+                  "key": "B",
+                  "text": "a − 1 > b − 1"
+                },
+                {
+                  "key": "C",
+                  "text": "a + 3 < b + 3"
+                },
+                {
+                  "key": "D",
+                  "text": "−a < −b"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Cộng cùng số 3 giữ nguyên chiều."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "If x > y, compare −3x and −3y.",
+            "prompt_vi": "Nếu x > y, so sánh −3x và −3y.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "−3x = −3y"
+                },
+                {
+                  "key": "B",
+                  "text": "Không đủ dữ kiện / Cannot determine"
+                },
+                {
+                  "key": "C",
+                  "text": "−3x < −3y"
+                },
+                {
+                  "key": "D",
+                  "text": "−3x > −3y"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Nhân với −3 phải đổi chiều."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which symbol means “is at least”?",
+            "prompt_vi": "Kí hiệu nào diễn tả “ít nhất”?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "<"
+                },
+                {
+                  "key": "B",
+                  "text": "≥"
+                },
+                {
+                  "key": "C",
+                  "text": "≤"
+                },
+                {
+                  "key": "D",
+                  "text": ">"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "“Ít nhất” cho phép bằng hoặc lớn hơn mốc."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "Suppose a < b < c.",
+            "prompt_vi": "Biết a < b < c.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "a < c.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "b",
+                  "text_en": "a + 7 < b + 7.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "c",
+                  "text_en": "−a < −c.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "d",
+                  "text_en": "Dividing both sides of b < c by 2 reverses the sign.",
+                  "text_vi": "Chia hai vế của b < c cho 2 sẽ đổi chiều dấu."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": true,
+                "c": false,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: Theo tính bắc cầu. | b) Đúng: Cộng 7 giữ nguyên chiều. | c) Sai: Nhân −1 được −a > −c. | d) Sai: Số 2 dương nên giữ nguyên chiều."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "If 3a < 12, give the upper bound for a in the form a < … .",
+            "prompt_vi": "Nếu 3a < 12, viết kết quả dưới dạng a < … .",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "a < 4"
+              ]
+            },
+            "explanation_vi": "Chia hai vế cho 3."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "If −2m ≥ 10, complete m ≤ … .",
+            "prompt_vi": "Nếu −2m ≥ 10, điền vào m ≤ … .",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "−5"
+              ]
+            },
+            "explanation_vi": "Chia cho −2, dấu ≥ đổi thành ≤."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "Given a ≤ b and c > 0, compare ac − 1 and bc − 1. Explain each step.",
+            "prompt_vi": "Cho a ≤ b và c > 0. So sánh ac − 1 và bc − 1. Giải thích từng bước.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Nhân với c > 0 được ac ≤ bc. Trừ 1 ở hai vế giữ nguyên chiều, nên ac − 1 ≤ bc − 1.",
+              "sample_english_sentence": "The order stays the same because c is positive."
+            },
+            "explanation_vi": "Nhân với c > 0 được ac ≤ bc. Trừ 1 ở hai vế giữ nguyên chiều, nên ac − 1 ≤ bc − 1. | Câu tiếng Anh gợi ý: The order stays the same because c is positive."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "Correct the following argument: “Since p > q, multiplying by −4 gives −4p > −4q.” Then compare 2 − 4p and 2 − 4q.",
+            "prompt_vi": "Sửa lập luận: “Vì p > q nên nhân với −4 được −4p > −4q.” Sau đó so sánh 2 − 4p và 2 − 4q.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Nhân với −4 phải đổi chiều, được −4p < −4q. Cộng 2 vào hai vế suy ra 2 − 4p < 2 − 4q.",
+              "sample_english_sentence": "The sign reverses when we multiply by −4."
+            },
+            "explanation_vi": "Nhân với −4 phải đổi chiều, được −4p < −4q. Cộng 2 vào hai vế suy ra 2 − 4p < 2 − 4q. | Câu tiếng Anh gợi ý: The sign reverses when we multiply by −4."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 2,
+    "lesson_number": 6,
+    "slug": "lesson-06-linear-inequalities-one-variable",
+    "title_en": "Solving linear inequalities",
+    "title_vi": "GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN",
+    "cover_image_local": "/assets/lessons/lesson-06.png",
+    "cover_image_storage_path": "lessons/lesson-06.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Solving linear inequalities",
+        "title_vi": "GIẢI BẤT PHƯƠNG TRÌNH BẬC NHẤT MỘT ẨN",
+        "math_objective_vi": "Giải bất phương trình và xác định điểm biên.",
+        "english_objective_vi": "Đọc endpoint và phân biệt included với excluded.",
+        "theory_content": {
+          "key_ideas_en": "Simplify each side and isolate the variable. Reverse the sign when dividing by a negative number. On a number line, a filled dot includes the endpoint and an open circle excludes it.",
+          "key_ideas_vi": "Thu gọn hai vế rồi đưa bất phương trình về dạng đơn giản để tìm x. Khi chia cho số âm, đổi chiều dấu. Trên trục số, chấm đặc nhận điểm biên, chấm rỗng loại điểm biên.",
+          "note_vi": "Thử một giá trị nằm trong tập nghiệm và kiểm tra riêng điểm biên khi bài có dấu < hoặc >.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Solve 7 − 2x ≤ 15 and state whether the endpoint is included.",
+            "prompt_vi": "Giải 7 − 2x ≤ 15 và cho biết có nhận điểm biên không.",
+            "solution_vi": "−2x ≤ 8. Chia cho −2, được x ≥ −4. Điểm −4 được nhận.",
+            "sentence_frame_en": "The solution is x ≥ −4, including −4."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "linear inequality",
+            "ipa_uk": "/ˈlɪniər ˌɪnɪˈkwɒləti/",
+            "meaning_vi": "bất phương trình bậc nhất",
+            "order_index": 1
+          },
+          {
+            "term_en": "solution set",
+            "ipa_uk": "/səˈluːʃən set/",
+            "meaning_vi": "tập nghiệm",
+            "order_index": 2
+          },
+          {
+            "term_en": "number line",
+            "ipa_uk": "/ˈnʌmbə laɪn/",
+            "meaning_vi": "trục số",
+            "order_index": 3
+          },
+          {
+            "term_en": "endpoint",
+            "ipa_uk": "/ˈendpɔɪnt/",
+            "meaning_vi": "điểm biên",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Solve 2x − 5 < 9.",
+            "prompt_vi": "Giải 2x − 5 < 9.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x < 7"
+                },
+                {
+                  "key": "B",
+                  "text": "x > 7"
+                },
+                {
+                  "key": "C",
+                  "text": "x ≤ 7"
+                },
+                {
+                  "key": "D",
+                  "text": "x < 2"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "2x < 14 nên x < 7."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Solve −3x ≥ 12.",
+            "prompt_vi": "Giải −3x ≥ 12.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x ≥ −4"
+                },
+                {
+                  "key": "B",
+                  "text": "x ≤ 4"
+                },
+                {
+                  "key": "C",
+                  "text": "x ≥ 4"
+                },
+                {
+                  "key": "D",
+                  "text": "x ≤ −4"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "Chia cho −3 đổi chiều dấu."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which graph description matches x > 2?",
+            "prompt_vi": "Mô tả nào đúng với x > 2?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Chấm rỗng tại 2, tô sang trái / Open at 2, left"
+                },
+                {
+                  "key": "B",
+                  "text": "Chấm đặc tại 2, tô sang trái / Filled at 2, left"
+                },
+                {
+                  "key": "C",
+                  "text": "Chấm rỗng tại 2, tô sang phải / Open at 2, right"
+                },
+                {
+                  "key": "D",
+                  "text": "Chấm đặc tại 2, tô sang phải / Filled at 2, right"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Loại 2 và lấy các số lớn hơn 2."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "Consider 3 − 2x > 9.",
+            "prompt_vi": "Xét bất phương trình 3 − 2x > 9.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "Subtracting 3 gives −2x > 6.",
+                  "text_vi": "Trừ 3 được −2x > 6."
+                },
+                {
+                  "key": "b",
+                  "text_en": "The solution is x > −3.",
+                  "text_vi": "Tập nghiệm là x > −3."
+                },
+                {
+                  "key": "c",
+                  "text_en": "The value x = −4 is a solution.",
+                  "text_vi": "x = −4 là một nghiệm."
+                },
+                {
+                  "key": "d",
+                  "text_en": "The endpoint −3 belongs to the solution set.",
+                  "text_vi": "Điểm biên −3 thuộc tập nghiệm."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": true,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: Trừ cùng 3 giữ nguyên chiều. | b) Sai: Chia cho −2 phải đổi chiều thành x < −3. | c) Đúng: Vế trái bằng 11, lớn hơn 9. | d) Sai: Thế −3 được 9, không thỏa dấu >."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "Solve 5 − 4x ≤ 17.",
+            "prompt_vi": "Giải 5 − 4x ≤ 17.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "x ≥ −3"
+              ]
+            },
+            "explanation_vi": "−4x ≤ 12. Chia cho −4 được x ≥ −3."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "Find the greatest integer solution of 3x < 17.",
+            "prompt_vi": "Tìm nghiệm nguyên lớn nhất của 3x < 17.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "5"
+              ]
+            },
+            "explanation_vi": "x < 17/3 nên số nguyên lớn nhất là 5."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "Solve 3(x − 2) + 1 ≤ 2(x + 4). Describe the graph on a number line.",
+            "prompt_vi": "Giải 3(x − 2) + 1 ≤ 2(x + 4) và mô tả cách biểu diễn trên trục số.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "3x − 5 ≤ 2x + 8 nên x ≤ 13. Chấm đặc tại 13 và tô tia về bên trái.",
+              "sample_english_sentence": "The endpoint 13 is included."
+            },
+            "explanation_vi": "3x − 5 ≤ 2x + 8 nên x ≤ 13. Chấm đặc tại 13 và tô tia về bên trái. | Câu tiếng Anh gợi ý: The endpoint 13 is included."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "Solve (x − 1)/2 − (x + 3)/3 > 1. Check x = 15 in the original inequality.",
+            "prompt_vi": "Giải (x − 1)/2 − (x + 3)/3 > 1. Kiểm tra x = 15 trong đề ban đầu.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Nhân cả hai vế với 6 được 3(x − 1) − 2(x + 3) > 6, tức x − 9 > 6. Suy ra x > 15. Khi x = 15, vế trái bằng 7 − 6 = 1 nên không thỏa.",
+              "sample_english_sentence": "The solution is x > 15, so 15 is excluded."
+            },
+            "explanation_vi": "Nhân cả hai vế với 6 được 3(x − 1) − 2(x + 3) > 6, tức x − 9 > 6. Suy ra x > 15. Khi x = 15, vế trái bằng 7 − 6 = 1 nên không thỏa. | Câu tiếng Anh gợi ý: The solution is x > 15, so 15 is excluded."
+          }
+        ]
+      },
+      {
+        "unit_order": 2,
+        "title_en": "Budget, minimum and maximum problems",
+        "title_vi": "BÀI TOÁN GIỚI HẠN, ÍT NHẤT VÀ NHIỀU NHẤT",
+        "math_objective_vi": "Lập bất phương trình và chọn số nguyên theo ngữ cảnh.",
+        "english_objective_vi": "Phân biệt at least, at most và no more than.",
+        "theory_content": {
+          "key_ideas_en": "“No more than” gives an upper bound and “at least” gives a lower bound. A count must be a whole number. Check the boundary and the next candidate in the context.",
+          "key_ideas_vi": "“Không vượt quá” cho cận trên, còn “ít nhất” cho cận dưới. Số đồ vật hoặc số nhóm phải là số nguyên phù hợp. Thử giá trị biên và giá trị nguyên liền kề để kiểm tra.",
+          "note_vi": "Sau khi giải, chọn số nguyên theo yêu cầu của tình huống và thử giá trị liền kề.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "You pay 12,000 VND for pens. Each notebook costs 8,000 VND. You have 100,000 VND in total. Find the maximum number of notebooks.",
+            "prompt_vi": "Chi 12.000 đồng mua bút. Mỗi vở giá 8.000 đồng. Tổng ngân sách là 100.000 đồng. Tìm số vở tối đa.",
+            "solution_vi": "Đặt x nguyên không âm. Từ 12.000 + 8.000x ≤ 100.000 suy ra x ≤ 11. Mua 11 quyển hết đúng 100.000 đồng.",
+            "sentence_frame_en": "You can buy at most 11 notebooks."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "no more than / at most",
+            "ipa_uk": "/nəʊ mɔː ðæn/, /ət məʊst/",
+            "meaning_vi": "không vượt quá / nhiều nhất",
+            "order_index": 1
+          },
+          {
+            "term_en": "at least",
+            "ipa_uk": "/ət liːst/",
+            "meaning_vi": "ít nhất",
+            "order_index": 2
+          },
+          {
+            "term_en": "fixed cost",
+            "ipa_uk": "/fɪkst kɒst/",
+            "meaning_vi": "khoản cố định",
+            "order_index": 3
+          },
+          {
+            "term_en": "budget",
+            "ipa_uk": "/ˈbʌdʒɪt/",
+            "meaning_vi": "ngân sách",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "A bag may weigh no more than 12 kg. If its weight is w, which condition applies?",
+            "prompt_vi": "Túi có khối lượng không quá 12 kg. Nếu khối lượng là w thì điều kiện nào đúng?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "w > 12"
+                },
+                {
+                  "key": "B",
+                  "text": "w ≤ 12"
+                },
+                {
+                  "key": "C",
+                  "text": "w < 12"
+                },
+                {
+                  "key": "D",
+                  "text": "w ≥ 12"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Cụm no more than nhận dấu bằng."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "You need at least 34 chairs. Each stack has six chairs. What is the minimum number of stacks?",
+            "prompt_vi": "Cần ít nhất 34 ghế. Mỗi chồng có 6 ghế. Cần ít nhất bao nhiêu chồng?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "6"
+                },
+                {
+                  "key": "B",
+                  "text": "5"
+                },
+                {
+                  "key": "C",
+                  "text": "7"
+                },
+                {
+                  "key": "D",
+                  "text": "4"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "5 chồng chỉ có 30 ghế, 6 chồng có 36 ghế."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "After paying a 7,000 VND fee, you buy pens at 4,000 VND each. The budget is 30,000 VND. What is the maximum number of pens?",
+            "prompt_vi": "Trả phí 7.000 đồng rồi mua bút 4.000 đồng/chiếc. Ngân sách 30.000 đồng. Mua nhiều nhất mấy bút?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "5"
+                },
+                {
+                  "key": "B",
+                  "text": "6"
+                },
+                {
+                  "key": "C",
+                  "text": "7"
+                },
+                {
+                  "key": "D",
+                  "text": "4"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "5 bút hết 27.000 đồng, 6 bút hết 31.000 đồng."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "A group has 75,000 VND. Labels cost 15,000 VND and each notebook costs 9,000 VND. Let x be the number of notebooks.",
+            "prompt_vi": "Nhóm có 75.000 đồng. Nhãn dán giá 15.000 đồng, mỗi vở giá 9.000 đồng. Gọi x là số vở.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "The total cost is 15,000 + 9,000x VND.",
+                  "text_vi": "Tổng tiền là 15.000 + 9.000x đồng."
+                },
+                {
+                  "key": "b",
+                  "text_en": "The budget condition is 15,000 + 9,000x ≥ 75,000.",
+                  "text_vi": "Điều kiện ngân sách là 15.000 + 9.000x ≥ 75.000."
+                },
+                {
+                  "key": "c",
+                  "text_en": "Buying six notebooks is possible.",
+                  "text_vi": "Có thể mua sáu quyển vở."
+                },
+                {
+                  "key": "d",
+                  "text_en": "Buying seven notebooks is still within budget.",
+                  "text_vi": "Mua bảy quyển vở vẫn trong ngân sách."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": true,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: Cộng khoản cố định với tiền vở. | b) Sai: Tổng chi phí không được vượt ngân sách. | c) Đúng: Hết 69.000 đồng. | d) Sai: Hết 78.000 đồng."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "A team has 52,000 VND and spends 10,000 VND on tape. Each folder costs 7,000 VND. Find the maximum number of folders.",
+            "prompt_vi": "Nhóm có 52.000 đồng và chi 10.000 đồng mua băng dính. Mỗi bìa hồ sơ giá 7.000 đồng. Mua tối đa bao nhiêu bìa?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "6"
+              ]
+            },
+            "explanation_vi": "7.000x ≤ 42.000, nhận x = 6."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "Each box holds eight books. At least 51 books need to be packed. Find the minimum number of boxes.",
+            "prompt_vi": "Mỗi hộp chứa tối đa 8 sách. Cần đóng gói ít nhất 51 sách. Cần tối thiểu bao nhiêu hộp?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "7"
+              ]
+            },
+            "explanation_vi": "6 hộp chứa tối đa 48 sách, 7 hộp chứa được 56 sách."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "A club already has 28 plants. It adds four plants each week. After how many weeks will it first have at least 61 plants?",
+            "prompt_vi": "Câu lạc bộ có 28 cây và bổ sung 4 cây mỗi tuần. Sau ít nhất bao nhiêu tuần thì có ít nhất 61 cây?",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi n là số tuần nguyên không âm. 28 + 4n ≥ 61 nên n ≥ 33/4. Sau 8 tuần có 60 cây, sau 9 tuần có 64 cây. Cần 9 tuần.",
+              "sample_english_sentence": "It takes at least nine weeks."
+            },
+            "explanation_vi": "Gọi n là số tuần nguyên không âm. 28 + 4n ≥ 61 nên n ≥ 33/4. Sau 8 tuần có 60 cây, sau 9 tuần có 64 cây. Cần 9 tuần. | Câu tiếng Anh gợi ý: It takes at least nine weeks."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "Plan A costs 20,000 VND plus 3,000 VND per ride. Plan B costs 5,000 VND per ride. From what number of rides is A no more expensive than B?",
+            "prompt_vi": "Gói A thu 20.000 đồng và 3.000 đồng mỗi lượt. Gói B thu 5.000 đồng mỗi lượt. Từ bao nhiêu lượt thì A không đắt hơn B?",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi n là số lượt, n nguyên không âm. 20.000 + 3.000n ≤ 5.000n, suy ra n ≥ 10. Hai gói bằng nhau tại 10 lượt.",
+              "sample_english_sentence": "Plan A costs no more than Plan B from ten rides onward."
+            },
+            "explanation_vi": "Gọi n là số lượt, n nguyên không âm. 20.000 + 3.000n ≤ 5.000n, suy ra n ≥ 10. Hai gói bằng nhau tại 10 lượt. | Câu tiếng Anh gợi ý: Plan A costs no more than Plan B from ten rides onward."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 3,
+    "lesson_number": 7,
+    "slug": "lesson-07-square-roots-expressions",
+    "title_en": "Square Roots and Square Root Expressions",
+    "title_vi": "BÀI 7. CĂN BẬC HAI VÀ CĂN THỨC BẬC HAI",
+    "cover_image_local": "/assets/lessons/lesson-07.png",
+    "cover_image_storage_path": "lessons/lesson-07.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Square Roots and Square Root Expressions",
+        "title_vi": "BÀI 7. CĂN BẬC HAI VÀ CĂN THỨC BẬC HAI",
+        "math_objective_vi": "Phân biệt căn bậc hai với căn bậc hai số học, tìm điều kiện xác định và rút gọn √(A²).",
+        "english_objective_vi": "Dùng square root, defined và absolute value khi giải thích một kết quả.",
+        "theory_content": {
+          "key_ideas_en": "A square root of a is a real number whose square is a. If a > 0, the two roots are √a and −√a. Zero has one square root. A negative number has no real square root.\nFor a ≥ 0, √a denotes the principal square root of a. The condition for √A to be defined is A ≥ 0. For 1/√A, the condition is A > 0. Whenever A is defined, √(A²) = |A|.\nSquare roots preserve order for non-negative numbers. To compare √a and a non-negative number b, compare a and b².",
+          "key_ideas_vi": "Căn bậc hai của a là số thực có bình phương bằng a. Với a > 0, hai căn là √a và −√a. Số 0 có một căn bậc hai. Số âm không có căn bậc hai trong tập số thực.\nVới a ≥ 0, √a là căn bậc hai số học của a. Điều kiện xác định của căn thức √A là A ≥ 0. Với 1/√A, điều kiện xác định là A > 0. Tại mọi giá trị mà A xác định, ta có √(A²) = |A|.\nThứ tự được giữ khi khai căn bậc hai các số không âm. Muốn so sánh √a và số không âm b, có thể so sánh a và b².",
+          "note_vi": "",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [
+            "The radicand must be non-negative. / Biểu thức lấy căn phải không âm.",
+            "The principal square root of … is … . / Căn bậc hai số học của … là … ."
+          ],
+          "worked_example": {
+            "prompt_en": "Find the values of x for which √(9 − 3x) is defined. For those values, simplify √((x − 4)²).",
+            "prompt_vi": "Tìm điều kiện xác định của căn thức √(9 − 3x). Với x thỏa mãn điều kiện vừa tìm, rút gọn √((x − 4)²).",
+            "solution_vi": "9 − 3x ≥ 0 nên x ≤ 3. Khi đó x − 4 < 0, do đó √((x − 4)²) = |x − 4| = 4 − x.",
+            "sentence_frame_en": "The expression is defined when x is less than or equal to three."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "square root",
+            "ipa_uk": "/ˌskweə ˈruːt/",
+            "meaning_vi": "căn bậc hai",
+            "order_index": 1
+          },
+          {
+            "term_en": "principal square root",
+            "ipa_uk": "/ˈprɪnsəpəl ˌskweə ˈruːt/",
+            "meaning_vi": "căn bậc hai số học",
+            "order_index": 2
+          },
+          {
+            "term_en": "radicand",
+            "ipa_uk": "/ˈrædɪkænd/",
+            "meaning_vi": "biểu thức lấy căn",
+            "order_index": 3
+          },
+          {
+            "term_en": "non-negative",
+            "ipa_uk": "/ˌnɒn ˈneɡətɪv/",
+            "meaning_vi": "không âm",
+            "order_index": 4
+          },
+          {
+            "term_en": "absolute value",
+            "ipa_uk": "/ˌæbsəluːt ˈvæljuː/",
+            "meaning_vi": "giá trị tuyệt đối",
+            "order_index": 5
+          },
+          {
+            "term_en": "defined",
+            "ipa_uk": "/dɪˈfaɪnd/",
+            "meaning_vi": "có nghĩa, xác định",
+            "order_index": 6
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "What is the principal square root of 0.81?",
+            "prompt_vi": "Căn bậc hai số học của 0,81 là bao nhiêu?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "−0,9"
+                },
+                {
+                  "key": "B",
+                  "text": "0,9"
+                },
+                {
+                  "key": "C",
+                  "text": "0,09"
+                },
+                {
+                  "key": "D",
+                  "text": "±0,9"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "0,9 ≥ 0 và (0,9)² = 0,81."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Which list gives all real square roots of 25?",
+            "prompt_vi": "Danh sách nào gồm tất cả các căn bậc hai của 25?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "chỉ 5"
+                },
+                {
+                  "key": "B",
+                  "text": "chỉ −5"
+                },
+                {
+                  "key": "C",
+                  "text": "−5 và 5"
+                },
+                {
+                  "key": "D",
+                  "text": "−25 và 25"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Hai số −5 và 5 đều có bình phương bằng 25."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "When is √(2x − 8) defined?",
+            "prompt_vi": "√(2x − 8) xác định khi nào?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x ≥ 4"
+                },
+                {
+                  "key": "B",
+                  "text": "x > 4"
+                },
+                {
+                  "key": "C",
+                  "text": "x ≤ 4"
+                },
+                {
+                  "key": "D",
+                  "text": "x ≥ 8"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Giải 2x − 8 ≥ 0."
+          },
+          {
+            "part_number": 1,
+            "question_number": 4,
+            "question_type": "mcq",
+            "prompt_en": "Which condition makes 1/√(x + 3) well-defined?",
+            "prompt_vi": "Điều kiện xác định của 1/√(x + 3) là gì?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x ≥ −3"
+                },
+                {
+                  "key": "B",
+                  "text": "x < −3"
+                },
+                {
+                  "key": "C",
+                  "text": "x ≠ −3"
+                },
+                {
+                  "key": "D",
+                  "text": "x > −3"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "Căn thức ở mẫu phải xác định và khác 0, nên x + 3 > 0."
+          },
+          {
+            "part_number": 1,
+            "question_number": 5,
+            "question_type": "mcq",
+            "prompt_en": "Simplify √((x + 2)²) if x < −2.",
+            "prompt_vi": "Rút gọn √((x + 2)²) nếu x < −2.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x + 2"
+                },
+                {
+                  "key": "B",
+                  "text": "−x − 2"
+                },
+                {
+                  "key": "C",
+                  "text": "x − 2"
+                },
+                {
+                  "key": "D",
+                  "text": "2 − x"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "|x + 2| = −(x + 2) với x + 2 < 0."
+          },
+          {
+            "part_number": 1,
+            "question_number": 6,
+            "question_type": "mcq",
+            "prompt_en": "Which comparison is correct?",
+            "prompt_vi": "Khẳng định nào sau đây đúng?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "4 < √19 < 5"
+                },
+                {
+                  "key": "B",
+                  "text": "3 < √19 < 4"
+                },
+                {
+                  "key": "C",
+                  "text": "√19 > 5"
+                },
+                {
+                  "key": "D",
+                  "text": "√19 = 4"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Vì 16 < 19 < 25."
+          },
+          {
+            "part_number": 2,
+            "question_number": 7,
+            "question_type": "true_false",
+            "prompt_en": "Decide whether each statement is true or false.",
+            "prompt_vi": "Xác định mỗi khẳng định sau đúng hay sai.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "The number −7 is a square root of 49.",
+                  "text_vi": "Số −7 là một căn bậc hai của 49."
+                },
+                {
+                  "key": "b",
+                  "text_en": "√49 = ±7.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "c",
+                  "text_en": "√(x²) = x for every real x.",
+                  "text_vi": "√(x²) = x với mọi x thực."
+                },
+                {
+                  "key": "d",
+                  "text_en": "√(7 − x) is defined at x = 7.",
+                  "text_vi": "√(7 − x) xác định tại x = 7."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": false,
+                "d": true
+              }
+            },
+            "explanation_vi": "a) Đúng: (−7)² = 49. | b) Sai: Kí hiệu √49 chỉ giá trị không âm là 7. | c) Sai: Chẳng hạn x = −2 thì √(x²) = 2. | d) Đúng: Biểu thức lấy căn bằng 0, thỏa điều kiện."
+          },
+          {
+            "part_number": 3,
+            "question_number": 8,
+            "question_type": "short_answer",
+            "prompt_en": "Compute √(121/144).",
+            "prompt_vi": "Tính √(121/144).",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "11/12"
+              ]
+            },
+            "explanation_vi": "11/12 không âm và có bình phương bằng 121/144."
+          },
+          {
+            "part_number": 3,
+            "question_number": 9,
+            "question_type": "short_answer",
+            "prompt_en": "Give all integers x satisfying x ≥ −2 for which √(5 − 2x) is defined.",
+            "prompt_vi": "Liệt kê các số nguyên x ≥ −2 để √(5 − 2x) xác định.",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "−2, −1, 0, 1, 2"
+              ]
+            },
+            "explanation_vi": "Điều kiện là x ≤ 5/2, kết hợp x ≥ −2."
+          },
+          {
+            "part_number": 3,
+            "question_number": 10,
+            "question_type": "short_answer",
+            "prompt_en": "Find x if √(x + 7) = 4.",
+            "prompt_vi": "Tìm x nếu √(x + 7) = 4.",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "9"
+              ]
+            },
+            "explanation_vi": "Bình phương hai vế để được x + 7 = 16, rồi thử lại."
+          },
+          {
+            "part_number": 4,
+            "question_number": 11,
+            "question_type": "written",
+            "prompt_en": "Find the values of x for which both √(2x − 1) and √(7 − x) are defined. For those values, simplify √((x − 8)²).",
+            "prompt_vi": "Tìm điều kiện để hai căn thức √(2x − 1) và √(7 − x) cùng xác định. Với x thỏa mãn điều kiện vừa tìm, rút gọn √((x − 8)²).",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Hai căn thức cùng xác định khi 2x − 1 ≥ 0 và 7 − x ≥ 0, tức là 1/2 ≤ x ≤ 7. Vì x − 8 < 0 nên √((x − 8)²) = 8 − x.",
+              "sample_english_sentence": "Both square roots are defined for x between one half and seven, inclusive."
+            },
+            "explanation_vi": "Hai căn thức cùng xác định khi 2x − 1 ≥ 0 và 7 − x ≥ 0, tức là 1/2 ≤ x ≤ 7. Vì x − 8 < 0 nên √((x − 8)²) = 8 − x. | Câu tiếng Anh gợi ý: Both square roots are defined for x between one half and seven, inclusive."
+          },
+          {
+            "part_number": 4,
+            "question_number": 12,
+            "question_type": "written",
+            "prompt_en": "A square garden has area 72 m². Give its side length exactly. Is the side longer than 8 m and shorter than 9 m? Explain.",
+            "prompt_vi": "Một khu vườn hình vuông có diện tích 72 m². Viết độ dài cạnh dưới dạng chính xác. Cạnh có dài hơn 8 m và ngắn hơn 9 m không? Giải thích.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi s > 0 là độ dài cạnh tính bằng mét. Từ s² = 72 có s = √72. Vì 64 < 72 < 81 nên 8 < √72 < 9.",
+              "sample_english_sentence": "The side length is between eight and nine metres."
+            },
+            "explanation_vi": "Gọi s > 0 là độ dài cạnh tính bằng mét. Từ s² = 72 có s = √72. Vì 64 < 72 < 81 nên 8 < √72 < 9. | Câu tiếng Anh gợi ý: The side length is between eight and nine metres."
+          },
+          {
+            "part_number": 4,
+            "question_number": 13,
+            "question_type": "written",
+            "prompt_en": "A student writes √((x − 3)²) = x − 3 for all real x. Test x = 1 and give the correct formula for x < 3 and for x ≥ 3.",
+            "prompt_vi": "Một bạn viết √((x − 3)²) = x − 3 với mọi x thực. Hãy thử x = 1 và viết công thức đúng khi x < 3, khi x ≥ 3.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Tại x = 1, vế trái bằng 2, vế phải bằng −2. Biểu thức bằng 3 − x khi x < 3 và bằng x − 3 khi x ≥ 3.",
+              "sample_english_sentence": "The square root is always non-negative."
+            },
+            "explanation_vi": "Tại x = 1, vế trái bằng 2, vế phải bằng −2. Biểu thức bằng 3 − x khi x < 3 và bằng x − 3 khi x ≥ 3. | Câu tiếng Anh gợi ý: The square root is always non-negative."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 3,
+    "lesson_number": 8,
+    "slug": "lesson-08-square-roots-products-quotients",
+    "title_en": "Square Roots of Products and Quotients",
+    "title_vi": "BÀI 8. KHAI CĂN BẬC HAI VỚI PHÉP NHÂN VÀ PHÉP CHIA",
+    "cover_image_local": "/assets/lessons/lesson-08.png",
+    "cover_image_storage_path": "lessons/lesson-08.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Square Roots of Products and Quotients",
+        "title_vi": "BÀI 8. KHAI CĂN BẬC HAI VỚI PHÉP NHÂN VÀ PHÉP CHIA",
+        "math_objective_vi": "Áp dụng đúng điều kiện của quy tắc khai căn một tích, một thương và chọn thứ tự tính hợp lí.",
+        "english_objective_vi": "Dùng product, quotient, numerator, denominator để gọi tên phép tính và thành phần.",
+        "theory_content": {
+          "key_ideas_en": "If a ≥ 0 and b ≥ 0, then √(ab) = √a × √b. Apply the rule in either direction.\nIf a ≥ 0 and b > 0, then √(a/b) = √a/√b. The denominator must be positive under this rule.\nCheck the conditions before splitting a radical. For example, √((−4) × (−9)) = 6, but √(−4) and √(−9) are not real.",
+          "key_ideas_vi": "Nếu a ≥ 0 và b ≥ 0 thì √(ab) = √a × √b. Có thể áp dụng theo cả hai chiều.\nNếu a ≥ 0 và b > 0 thì √(a/b) = √a/√b. Mẫu số b phải dương khi dùng quy tắc này.\nKiểm tra điều kiện trước khi tách căn. Chẳng hạn √((−4) × (−9)) = 6, còn √(−4) và √(−9) không xác định trong tập số thực.",
+          "note_vi": "",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [
+            "First, multiply the numbers under the square roots. / Trước hết, nhân các số dưới dấu căn.",
+            "The denominator is positive. / Mẫu số dương."
+          ],
+          "worked_example": {
+            "prompt_en": "Evaluate (√18 × √8)/√9 efficiently.",
+            "prompt_vi": "Tính (√18 × √8)/√9 theo cách thuận tiện.",
+            "solution_vi": "Gộp tích ở tử: √(18 × 8) = √144 = 12. Mẫu bằng 3, nên kết quả là 4.",
+            "sentence_frame_en": "Combine the square roots in the numerator first."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "product",
+            "ipa_uk": "/ˈprɒdʌkt/",
+            "meaning_vi": "tích",
+            "order_index": 1
+          },
+          {
+            "term_en": "quotient",
+            "ipa_uk": "/ˈkwəʊʃənt/",
+            "meaning_vi": "thương",
+            "order_index": 2
+          },
+          {
+            "term_en": "multiply",
+            "ipa_uk": "/ˈmʌltɪplaɪ/",
+            "meaning_vi": "nhân",
+            "order_index": 3
+          },
+          {
+            "term_en": "divide",
+            "ipa_uk": "/dɪˈvaɪd/",
+            "meaning_vi": "chia",
+            "order_index": 4
+          },
+          {
+            "term_en": "numerator",
+            "ipa_uk": "/ˈnjuːməreɪtə/",
+            "meaning_vi": "tử số",
+            "order_index": 5
+          },
+          {
+            "term_en": "denominator",
+            "ipa_uk": "/dɪˈnɒmɪneɪtə/",
+            "meaning_vi": "mẫu số hoặc mẫu thức",
+            "order_index": 6
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Evaluate √12 × √3.",
+            "prompt_vi": "Tính √12 × √3.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "3"
+                },
+                {
+                  "key": "B",
+                  "text": "√15"
+                },
+                {
+                  "key": "C",
+                  "text": "36"
+                },
+                {
+                  "key": "D",
+                  "text": "6"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "√(12 × 3) = √36 = 6."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Evaluate √98/√2.",
+            "prompt_vi": "Tính √98/√2.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "7"
+                },
+                {
+                  "key": "B",
+                  "text": "49"
+                },
+                {
+                  "key": "C",
+                  "text": "14"
+                },
+                {
+                  "key": "D",
+                  "text": "√96"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "√(98/2) = √49 = 7."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which condition allows √(a/b) = √a/√b?",
+            "prompt_vi": "Điều kiện nào cho phép dùng √(a/b) = √a/√b?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "a ≥ 0 và b ≥ 0"
+                },
+                {
+                  "key": "B",
+                  "text": "a ≥ 0 và b > 0"
+                },
+                {
+                  "key": "C",
+                  "text": "a > 0 và b < 0"
+                },
+                {
+                  "key": "D",
+                  "text": "chỉ cần b ≠ 0"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Cần a ≥ 0 và b > 0 để áp dụng quy tắc khai căn bậc hai của một thương."
+          },
+          {
+            "part_number": 1,
+            "question_number": 4,
+            "question_type": "mcq",
+            "prompt_en": "What is √((−16) × (−25))?",
+            "prompt_vi": "√((−16) × (−25)) bằng bao nhiêu?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "−20"
+                },
+                {
+                  "key": "B",
+                  "text": "400"
+                },
+                {
+                  "key": "C",
+                  "text": "20"
+                },
+                {
+                  "key": "D",
+                  "text": "không xác định"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Tích dưới căn là 400, nên căn số học bằng 20."
+          },
+          {
+            "part_number": 1,
+            "question_number": 5,
+            "question_type": "mcq",
+            "prompt_en": "Evaluate √(0.49/0.04).",
+            "prompt_vi": "Tính √(0,49/0,04).",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "0,35"
+                },
+                {
+                  "key": "B",
+                  "text": "12,25"
+                },
+                {
+                  "key": "C",
+                  "text": "3,5"
+                },
+                {
+                  "key": "D",
+                  "text": "7"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "√0,49/√0,04 = 0,7/0,2 = 3,5."
+          },
+          {
+            "part_number": 1,
+            "question_number": 6,
+            "question_type": "mcq",
+            "prompt_en": "Simplify √(36x²) for x ≤ 0.",
+            "prompt_vi": "Rút gọn √(36x²) với x ≤ 0.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "6x"
+                },
+                {
+                  "key": "B",
+                  "text": "36x"
+                },
+                {
+                  "key": "C",
+                  "text": "−36x"
+                },
+                {
+                  "key": "D",
+                  "text": "−6x"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "√(36x²) = 6|x| = −6x."
+          },
+          {
+            "part_number": 2,
+            "question_number": 7,
+            "question_type": "true_false",
+            "prompt_en": "Check each statement before using a rule.",
+            "prompt_vi": "Xác định mỗi khẳng định sau đúng hay sai.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "√(4 × 49) = 14.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "b",
+                  "text_en": "√(36/9) = 4.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "c",
+                  "text_en": "√(25/0) is defined.",
+                  "text_vi": "√(25/0) có nghĩa."
+                },
+                {
+                  "key": "d",
+                  "text_en": "For any real x, √(9x²) = 3|x|.",
+                  "text_vi": "Với mọi x thực, √(9x²) = 3|x|."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": false,
+                "d": true
+              }
+            },
+            "explanation_vi": "a) Đúng: Tích 196 có căn bậc hai số học bằng 14. | b) Sai: 36/9 = 4, nên căn bậc hai số học là 2. | c) Sai: Phép chia cho 0 không xác định. | d) Đúng: Cả 9 và x² đều không âm."
+          },
+          {
+            "part_number": 3,
+            "question_number": 8,
+            "question_type": "short_answer",
+            "prompt_en": "Calculate √45 × √5.",
+            "prompt_vi": "Tính √45 × √5.",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "15"
+              ]
+            },
+            "explanation_vi": "Gộp tích được √225."
+          },
+          {
+            "part_number": 3,
+            "question_number": 9,
+            "question_type": "short_answer",
+            "prompt_en": "Calculate √(0.64/0.25).",
+            "prompt_vi": "Tính √(0,64/0,25).",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "1,6"
+              ]
+            },
+            "explanation_vi": "Tách căn được 0,8/0,5."
+          },
+          {
+            "part_number": 3,
+            "question_number": 10,
+            "question_type": "short_answer",
+            "prompt_en": "Solve √(25x²) = 15.",
+            "prompt_vi": "Giải phương trình √(25x²) = 15.",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "x = −3 hoặc x = 3"
+              ]
+            },
+            "explanation_vi": "5|x| = 15, suy ra |x| = 3."
+          },
+          {
+            "part_number": 4,
+            "question_number": 11,
+            "question_type": "written",
+            "prompt_en": "Evaluate (√28 × √63)/√9 and explain why you may combine the radicals.",
+            "prompt_vi": "Tính (√28 × √63)/√9 và giải thích vì sao có thể gộp các căn.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Hai thừa số dưới căn ở tử đều dương, biểu thức lấy căn ở mẫu dương. Gộp được √((28 × 63)/9) = √196 = 14.",
+              "sample_english_sentence": "The radicands are positive, so I can use the product and quotient rules."
+            },
+            "explanation_vi": "Hai thừa số dưới căn ở tử đều dương, biểu thức lấy căn ở mẫu dương. Gộp được √((28 × 63)/9) = √196 = 14. | Câu tiếng Anh gợi ý: The radicands are positive, so I can use the product and quotient rules."
+          },
+          {
+            "part_number": 4,
+            "question_number": 12,
+            "question_type": "written",
+            "prompt_en": "Two square tiles have areas 150 cm² and 24 cm². Find the ratio of the larger side length to the smaller side length.",
+            "prompt_vi": "Hai viên gạch hình vuông có diện tích 150 cm² và 24 cm². Tính tỉ số độ dài cạnh viên lớn so với viên nhỏ.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Tỉ số cần tìm là √150/√24 = √(150/24) = √(25/4) = 5/2.",
+              "sample_english_sentence": "The larger side is two and a half times as long as the smaller side."
+            },
+            "explanation_vi": "Tỉ số cần tìm là √150/√24 = √(150/24) = √(25/4) = 5/2. | Câu tiếng Anh gợi ý: The larger side is two and a half times as long as the smaller side."
+          },
+          {
+            "part_number": 4,
+            "question_number": 13,
+            "question_type": "written",
+            "prompt_en": "A student writes √((−36)/(−4)) = √(−36)/√(−4). Explain the error and calculate the original expression.",
+            "prompt_vi": "Một bạn viết √((−36)/(−4)) = √(−36)/√(−4). Giải thích lỗi sai và tính biểu thức ban đầu.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Quy tắc khai căn một thương không áp dụng cho tử và mẫu âm. Tính thương trong dấu căn trước: (−36)/(−4) = 9, nên kết quả là 3.",
+              "sample_english_sentence": "Divide inside the square root first."
+            },
+            "explanation_vi": "Quy tắc khai căn một thương không áp dụng cho tử và mẫu âm. Tính thương trong dấu căn trước: (−36)/(−4) = 9, nên kết quả là 3. | Câu tiếng Anh gợi ý: Divide inside the square root first."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 3,
+    "lesson_number": 9,
+    "slug": "lesson-09-simplifying-square-roots",
+    "title_en": "Simplifying Square Root Expressions",
+    "title_vi": "BIẾN ĐỔI ĐƠN GIẢN VÀ RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI",
+    "cover_image_local": "/assets/lessons/lesson-09.png",
+    "cover_image_storage_path": "lessons/lesson-09.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Simplifying Square Root Expressions",
+        "title_vi": "BIẾN ĐỔI ĐƠN GIẢN VÀ RÚT GỌN BIỂU THỨC CHỨA CĂN THỨC BẬC HAI",
+        "math_objective_vi": "Đưa thừa số ra ngoài hoặc vào trong dấu căn, thu gọn các hạng tử có cùng căn thức, khử mẫu của biểu thức lấy căn và trục căn thức ở mẫu.",
+        "english_objective_vi": "Dùng simplify, like radicals và conjugate để giải thích phép biến đổi.",
+        "theory_content": {
+          "key_ideas_en": "Take out a perfect-square factor: √(k²a) = |k|√a for a ≥ 0. Conversely, k√a = √(k²a) if k ≥ 0. If k < 0, keep the minus sign outside.\nAfter simplifying, combine terms with the same square root. To remove a denominator inside a square root, use √(a/b) = √(ab)/b for a ≥ 0 and b > 0.\nTo rationalise 1/√a for a > 0, multiply the numerator and denominator by √a. For a denominator such as √a + b, multiply by its conjugate √a − b when the conjugate is non-zero.",
+          "key_ideas_vi": "Đưa thừa số chính phương ra ngoài dấu căn: √(k²a) = |k|√a với a ≥ 0. Ngược lại, k√a = √(k²a) nếu k ≥ 0. Nếu k < 0, giữ dấu trừ ở ngoài.\nRút gọn từng căn rồi cộng, trừ các hạng tử có cùng căn. Để khử mẫu của biểu thức lấy căn, dùng √(a/b) = √(ab)/b với a ≥ 0, b > 0.\nVới 1/√a và a > 0, nhân cả tử và mẫu với √a để trục căn thức ở mẫu. Với mẫu √a + b, có thể nhân cả tử và mẫu với biểu thức liên hợp √a − b nếu biểu thức liên hợp khác 0.",
+          "note_vi": "",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [
+            "Take out the perfect-square factor. / Đưa thừa số chính phương ra ngoài dấu căn.",
+            "Multiply by the conjugate. / Nhân với biểu thức liên hợp."
+          ],
+          "worked_example": {
+            "prompt_en": "Simplify √72 − √8 + 2/√2.",
+            "prompt_vi": "Rút gọn √72 − √8 + 2/√2.",
+            "solution_vi": "√72 = 6√2 và √8 = 2√2. Nhân cả tử và mẫu của 2/√2 với √2 được √2. Vậy kết quả là 5√2.",
+            "sentence_frame_en": "These are like radicals, so I can combine their coefficients."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "simplify",
+            "ipa_uk": "/ˈsɪmplɪfaɪ/",
+            "meaning_vi": "rút gọn",
+            "order_index": 1
+          },
+          {
+            "term_en": "perfect square",
+            "ipa_uk": "/ˌpɜːfɪkt ˈskweə/",
+            "meaning_vi": "số chính phương",
+            "order_index": 2
+          },
+          {
+            "term_en": "like radicals",
+            "ipa_uk": "/laɪk ˈrædɪkəlz/",
+            "meaning_vi": "các căn thức đồng dạng",
+            "order_index": 3
+          },
+          {
+            "term_en": "factor",
+            "ipa_uk": "/ˈfæktə/",
+            "meaning_vi": "thừa số, nhân tử",
+            "order_index": 4
+          },
+          {
+            "term_en": "rationalise",
+            "ipa_uk": "/ˈræʃənəlaɪz/",
+            "meaning_vi": "trục căn thức ở mẫu",
+            "order_index": 5
+          },
+          {
+            "term_en": "conjugate",
+            "ipa_uk": "/ˈkɒndʒəɡət/",
+            "meaning_vi": "biểu thức liên hợp",
+            "order_index": 6
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Simplify √75.",
+            "prompt_vi": "Rút gọn √75.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "3√5"
+                },
+                {
+                  "key": "B",
+                  "text": "25√3"
+                },
+                {
+                  "key": "C",
+                  "text": "5√3"
+                },
+                {
+                  "key": "D",
+                  "text": "15"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "75 = 25 × 3."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Write 3√2 as a single square root.",
+            "prompt_vi": "Viết 3√2 dưới dạng một căn bậc hai.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "√18"
+                },
+                {
+                  "key": "B",
+                  "text": "√6"
+                },
+                {
+                  "key": "C",
+                  "text": "√12"
+                },
+                {
+                  "key": "D",
+                  "text": "√9"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "3 không âm, 3√2 = √(3² × 2)."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Simplify 2√27 − √12.",
+            "prompt_vi": "Rút gọn 2√27 − √12.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "4√3"
+                },
+                {
+                  "key": "B",
+                  "text": "2√3"
+                },
+                {
+                  "key": "C",
+                  "text": "6√3"
+                },
+                {
+                  "key": "D",
+                  "text": "√15"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "2 × 3√3 − 2√3 = 4√3."
+          },
+          {
+            "part_number": 1,
+            "question_number": 4,
+            "question_type": "mcq",
+            "prompt_en": "Rewrite √(5/8) with no denominator under the radical sign.",
+            "prompt_vi": "Khử mẫu của biểu thức lấy căn trong √(5/8).",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "√10/8"
+                },
+                {
+                  "key": "B",
+                  "text": "√10/4"
+                },
+                {
+                  "key": "C",
+                  "text": "√5/8"
+                },
+                {
+                  "key": "D",
+                  "text": "5√2/8"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "√(5/8) = √40/8 = √10/4."
+          },
+          {
+            "part_number": 1,
+            "question_number": 5,
+            "question_type": "mcq",
+            "prompt_en": "Rationalise 3/√5.",
+            "prompt_vi": "Trục căn thức ở mẫu của 3/√5.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "√5/3"
+                },
+                {
+                  "key": "B",
+                  "text": "3√5"
+                },
+                {
+                  "key": "C",
+                  "text": "15√5"
+                },
+                {
+                  "key": "D",
+                  "text": "3√5/5"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "Nhân cả tử và mẫu với √5."
+          },
+          {
+            "part_number": 1,
+            "question_number": 6,
+            "question_type": "mcq",
+            "prompt_en": "Rationalise 2/(√3 + 1).",
+            "prompt_vi": "Trục căn thức ở mẫu của 2/(√3 + 1).",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "√3 + 1"
+                },
+                {
+                  "key": "B",
+                  "text": "2√3 − 2"
+                },
+                {
+                  "key": "C",
+                  "text": "√3 − 1"
+                },
+                {
+                  "key": "D",
+                  "text": "1 − √3"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Nhân với liên hợp √3 − 1. Mẫu mới bằng 3 − 1 = 2."
+          },
+          {
+            "part_number": 2,
+            "question_number": 7,
+            "question_type": "true_false",
+            "prompt_en": "A student is simplifying radicals. Check each line.",
+            "prompt_vi": "Một bạn đang biến đổi căn thức. Xác định từng dòng đúng hay sai.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "√(18 + 32) = √18 + √32.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "b",
+                  "text_en": "−2√5 = −√20.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "c",
+                  "text_en": "√(x²) = x for every real number x.",
+                  "text_vi": "√(x²) = x với mọi số thực x."
+                },
+                {
+                  "key": "d",
+                  "text_en": "For x > 0, 1/√x = √x/x.",
+                  "text_vi": "Với x > 0, 1/√x = √x/x."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": false,
+                "b": true,
+                "c": false,
+                "d": true
+              }
+            },
+            "explanation_vi": "a) Sai: Vế trái là 5√2, vế phải là 7√2. | b) Đúng: Đưa 2 vào trong căn và giữ dấu trừ bên ngoài. | c) Sai: √(x²) = |x|. | d) Đúng: Nhân tử và mẫu với √x."
+          },
+          {
+            "part_number": 3,
+            "question_number": 8,
+            "question_type": "short_answer",
+            "prompt_en": "Simplify √48 + √27 − √3.",
+            "prompt_vi": "Rút gọn √48 + √27 − √3.",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "6√3"
+              ]
+            },
+            "explanation_vi": "Các hệ số sau khi đưa thừa số ra ngoài là 4, 3 và −1."
+          },
+          {
+            "part_number": 3,
+            "question_number": 9,
+            "question_type": "short_answer",
+            "prompt_en": "Rewrite √(7/12) with no denominator under the radical sign.",
+            "prompt_vi": "Khử mẫu của biểu thức lấy căn trong √(7/12).",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "√21/6"
+              ]
+            },
+            "explanation_vi": "√(7/12) = √84/12 = √21/6."
+          },
+          {
+            "part_number": 3,
+            "question_number": 10,
+            "question_type": "short_answer",
+            "prompt_en": "Rationalise 1/(√7 − 2).",
+            "prompt_vi": "Trục căn thức ở mẫu của 1/(√7 − 2).",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "(√7 + 2)/3"
+              ]
+            },
+            "explanation_vi": "Dùng liên hợp √7 + 2. Mẫu mới là 7 − 4 = 3."
+          },
+          {
+            "part_number": 4,
+            "question_number": 11,
+            "question_type": "written",
+            "prompt_en": "For x ≥ 0, simplify A = √(45x) − √(5x) + √(20x). Evaluate A when x = 5.",
+            "prompt_vi": "Với x ≥ 0, rút gọn A = √(45x) − √(5x) + √(20x). Tính A khi x = 5.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "A = 3√(5x) − √(5x) + 2√(5x) = 4√(5x). Tại x = 5, A = 4√25 = 20.",
+              "sample_english_sentence": "The three terms have the same radical after simplification."
+            },
+            "explanation_vi": "A = 3√(5x) − √(5x) + 2√(5x) = 4√(5x). Tại x = 5, A = 4√25 = 20. | Câu tiếng Anh gợi ý: The three terms have the same radical after simplification."
+          },
+          {
+            "part_number": 4,
+            "question_number": 12,
+            "question_type": "written",
+            "prompt_en": "Find the values of x for which P = (x − 1)/(√x − 1) is defined. Simplify P and explain whether x = 1 can be substituted into the original expression.",
+            "prompt_vi": "Tìm điều kiện xác định của P = (x − 1)/(√x − 1). Rút gọn P và giải thích có thể thay x = 1 vào biểu thức ban đầu hay không.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Điều kiện xác định là x ≥ 0 và x ≠ 1. Phân tích x − 1 = (√x − 1)(√x + 1). Suy ra P = √x + 1 với x ≥ 0 và x ≠ 1. Tại x = 1, mẫu ban đầu bằng 0 nên P không xác định.",
+              "sample_english_sentence": "The simplification is valid for non-negative x other than one."
+            },
+            "explanation_vi": "Điều kiện xác định là x ≥ 0 và x ≠ 1. Phân tích x − 1 = (√x − 1)(√x + 1). Suy ra P = √x + 1 với x ≥ 0 và x ≠ 1. Tại x = 1, mẫu ban đầu bằng 0 nên P không xác định. | Câu tiếng Anh gợi ý: The simplification is valid for non-negative x other than one."
+          },
+          {
+            "part_number": 4,
+            "question_number": 13,
+            "question_type": "written",
+            "prompt_en": "A rectangle has sides √75 m and √12 m. Give its perimeter in simplest radical form and its area.",
+            "prompt_vi": "Một hình chữ nhật có hai cạnh √75 m và √12 m. Viết chu vi dưới dạng căn thức rút gọn và tính diện tích.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Hai cạnh lần lượt là 5√3 m và 2√3 m. Chu vi là 2(5√3 + 2√3) = 14√3 m. Diện tích là 5√3 × 2√3 = 30 m².",
+              "sample_english_sentence": "The perimeter, in metres, is fourteen times the square root of three."
+            },
+            "explanation_vi": "Hai cạnh lần lượt là 5√3 m và 2√3 m. Chu vi là 2(5√3 + 2√3) = 14√3 m. Diện tích là 5√3 × 2√3 = 30 m². | Câu tiếng Anh gợi ý: The perimeter, in metres, is fourteen times the square root of three."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 3,
+    "lesson_number": 10,
+    "slug": "lesson-10-cube-roots-expressions",
+    "title_en": "CUBE ROOTS AND CUBE ROOT EXPRESSIONS",
+    "title_vi": "CĂN BẬC BA VÀ CĂN THỨC BẬC BA",
+    "cover_image_local": "/assets/lessons/lesson-10.png",
+    "cover_image_storage_path": "lessons/lesson-10.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "CUBE ROOTS AND CUBE ROOT EXPRESSIONS",
+        "title_vi": "CĂN BẬC BA VÀ CĂN THỨC BẬC BA",
+        "math_objective_vi": "Tính và so sánh căn bậc ba, vận dụng tính chất để rút gọn, giải phương trình và tìm cạnh hình lập phương.",
+        "english_objective_vi": "Phân biệt square root với cube root và dùng cube both sides để giải thích một bước.",
+        "theory_content": {
+          "key_ideas_en": "Every real number a has exactly one real cube root. ∛a = b means b³ = a. In particular, ∛(a³) = a even when a is negative.\nFor real a and b, ∛(ab) = ∛a × ∛b. If b ≠ 0, then ∛(a/b) = ∛a/∛b. If a < b, then ∛a < ∛b.\nA cube root expression ∛A is defined wherever A itself is defined. Cube both sides of ∛A = k to obtain the equivalent equation A = k³.",
+          "key_ideas_vi": "Mọi số thực a đều có duy nhất một căn bậc ba. ∛a = b nghĩa là b³ = a. Đặc biệt, ∛(a³) = a kể cả khi a âm.\nVới a, b thực, ∛(ab) = ∛a × ∛b. Nếu b ≠ 0 thì ∛(a/b) = ∛a/∛b. Nếu a < b thì ∛a < ∛b.\nCăn thức bậc ba ∛A xác định ở mọi giá trị mà A xác định. Lập phương hai vế của ∛A = k được phương trình tương đương A = k³.",
+          "note_vi": "",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [
+            "The cube root of a negative number is negative. / Căn bậc ba của một số âm là số âm.",
+            "The edge length is the cube root of the volume. / Độ dài cạnh bằng căn bậc ba của thể tích."
+          ],
+          "worked_example": {
+            "prompt_en": "Solve ∛(2x − 5) = −3.",
+            "prompt_vi": "Giải phương trình ∛(2x − 5) = −3.",
+            "solution_vi": "Lập phương hai vế: 2x − 5 = (−3)³ = −27. Suy ra x = −11. Thay lại được ∛(−27) = −3.",
+            "sentence_frame_en": "I cube both sides and get two x minus five equals minus twenty-seven."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "cube root",
+            "ipa_uk": "/ˈkjuːb ruːt/",
+            "meaning_vi": "căn bậc ba",
+            "order_index": 1
+          },
+          {
+            "term_en": "perfect cube",
+            "ipa_uk": "/ˌpɜːfɪkt ˈkjuːb/",
+            "meaning_vi": "lập phương của một số nguyên",
+            "order_index": 2
+          },
+          {
+            "term_en": "cube both sides",
+            "ipa_uk": "/kjuːb bəʊθ saɪdz/",
+            "meaning_vi": "lập phương hai vế",
+            "order_index": 3
+          },
+          {
+            "term_en": "volume",
+            "ipa_uk": "/ˈvɒljuːm/",
+            "meaning_vi": "thể tích",
+            "order_index": 4
+          },
+          {
+            "term_en": "edge length",
+            "ipa_uk": "/edʒ leŋθ/",
+            "meaning_vi": "độ dài cạnh",
+            "order_index": 5
+          },
+          {
+            "term_en": "negative number",
+            "ipa_uk": "/ˌneɡətɪv ˈnʌmbə/",
+            "meaning_vi": "số âm",
+            "order_index": 6
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Find ∛(−216).",
+            "prompt_vi": "Tính ∛(−216).",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "6"
+                },
+                {
+                  "key": "B",
+                  "text": "−6"
+                },
+                {
+                  "key": "C",
+                  "text": "−36"
+                },
+                {
+                  "key": "D",
+                  "text": "không xác định"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "(−6)³ = −216."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "Evaluate ∛(8/27).",
+            "prompt_vi": "Tính ∛(8/27).",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "2/3"
+                },
+                {
+                  "key": "B",
+                  "text": "4/9"
+                },
+                {
+                  "key": "C",
+                  "text": "8/3"
+                },
+                {
+                  "key": "D",
+                  "text": "3/2"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "(2/3)³ = 8/27."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which comparison is correct?",
+            "prompt_vi": "Khẳng định nào sau đây đúng?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "−3 < ∛(−40) < −2"
+                },
+                {
+                  "key": "B",
+                  "text": "∛(−40) > 0"
+                },
+                {
+                  "key": "C",
+                  "text": "∛(−40) < −4"
+                },
+                {
+                  "key": "D",
+                  "text": "−4 < ∛(−40) < −3"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "−64 < −40 < −27. Khai căn bậc ba giữ thứ tự."
+          },
+          {
+            "part_number": 1,
+            "question_number": 4,
+            "question_type": "mcq",
+            "prompt_en": "Simplify ∛((x − 5)³) for real x.",
+            "prompt_vi": "Rút gọn ∛((x − 5)³) với x thực.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "|x − 5|"
+                },
+                {
+                  "key": "B",
+                  "text": "5 − x"
+                },
+                {
+                  "key": "C",
+                  "text": "x − 5"
+                },
+                {
+                  "key": "D",
+                  "text": "(x − 5)²"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Căn bậc ba của lập phương bằng chính biểu thức đó."
+          },
+          {
+            "part_number": 1,
+            "question_number": 5,
+            "question_type": "mcq",
+            "prompt_en": "Solve ∛(x + 10) = 4.",
+            "prompt_vi": "Giải phương trình ∛(x + 10) = 4.",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "x = 6"
+                },
+                {
+                  "key": "B",
+                  "text": "x = 54"
+                },
+                {
+                  "key": "C",
+                  "text": "x = 74"
+                },
+                {
+                  "key": "D",
+                  "text": "x = −6"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Lập phương được x + 10 = 64."
+          },
+          {
+            "part_number": 1,
+            "question_number": 6,
+            "question_type": "mcq",
+            "prompt_en": "A cube has volume 343 cm³. How long is each edge?",
+            "prompt_vi": "Hình lập phương có thể tích 343 cm³. Mỗi cạnh dài bao nhiêu?",
+            "image_url": null,
+            "points": 0.5,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "49 cm"
+                },
+                {
+                  "key": "B",
+                  "text": "7 cm²"
+                },
+                {
+                  "key": "C",
+                  "text": "21 cm"
+                },
+                {
+                  "key": "D",
+                  "text": "7 cm"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "∛343 = 7. Đơn vị độ dài là cm."
+          },
+          {
+            "part_number": 2,
+            "question_number": 7,
+            "question_type": "true_false",
+            "prompt_en": "Decide whether each statement is true or false.",
+            "prompt_vi": "Xác định mỗi khẳng định sau đúng hay sai.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "∛(−64) = 4.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "b",
+                  "text_en": "∛(x³) = x for every real x.",
+                  "text_vi": "∛(x³) = x với mọi x thực."
+                },
+                {
+                  "key": "c",
+                  "text_en": "∛(8 + 27) = 5.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "d",
+                  "text_en": "∛(−8) × ∛27 = −6.",
+                  "text_vi": ""
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": false,
+                "b": true,
+                "c": false,
+                "d": true
+              }
+            },
+            "explanation_vi": "a) Sai: Căn bậc ba đúng là −4. | b) Đúng: Căn bậc ba là phép ngược của phép lập phương trên tập số thực. | c) Sai: 8 + 27 = 35, trong khi 5³ = 125. | d) Đúng: (−2) × 3 = −6."
+          },
+          {
+            "part_number": 3,
+            "question_number": 8,
+            "question_type": "short_answer",
+            "prompt_en": "Evaluate ∛(−0.125).",
+            "prompt_vi": "Tính ∛(−0,125).",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "−0,5"
+              ]
+            },
+            "explanation_vi": "(−0,5)³ = −0,125."
+          },
+          {
+            "part_number": 3,
+            "question_number": 9,
+            "question_type": "short_answer",
+            "prompt_en": "Evaluate ∛54/∛2.",
+            "prompt_vi": "Tính ∛54/∛2.",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "3"
+              ]
+            },
+            "explanation_vi": "Dùng quy tắc thương, được ∛27 = 3."
+          },
+          {
+            "part_number": 3,
+            "question_number": 10,
+            "question_type": "short_answer",
+            "prompt_en": "Solve ∛(3x + 2) = −2.",
+            "prompt_vi": "Giải phương trình ∛(3x + 2) = −2.",
+            "image_url": null,
+            "points": 0.67,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "x = −10/3"
+              ]
+            },
+            "explanation_vi": "3x + 2 = −8 nên 3x = −10."
+          },
+          {
+            "part_number": 4,
+            "question_number": 11,
+            "question_type": "written",
+            "prompt_en": "Simplify ∛(−54) + 2∛16. Give the exact answer.",
+            "prompt_vi": "Rút gọn ∛(−54) + 2∛16. Viết kết quả chính xác.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "∛(−54) = −3∛2 và ∛16 = 2∛2. Vậy tổng là −3∛2 + 4∛2 = ∛2.",
+              "sample_english_sentence": "I take out the perfect-cube factors and combine the like radicals."
+            },
+            "explanation_vi": "∛(−54) = −3∛2 và ∛16 = 2∛2. Vậy tổng là −3∛2 + 4∛2 = ∛2. | Câu tiếng Anh gợi ý: I take out the perfect-cube factors and combine the like radicals."
+          },
+          {
+            "part_number": 4,
+            "question_number": 12,
+            "question_type": "written",
+            "prompt_en": "A cubical storage box has an internal volume of 27,000 cm³. Find the inside edge length. Then find the total area of its six inside faces.",
+            "prompt_vi": "Lòng một hộp kín có dạng hình lập phương với thể tích 27 000 cm³. Tính độ dài cạnh và tổng diện tích sáu mặt của lòng hộp.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Cạnh là ∛27000 = 30 cm. Diện tích sáu mặt bằng 6 × 30² = 5 400 cm².",
+              "sample_english_sentence": "Each edge is thirty centimetres long."
+            },
+            "explanation_vi": "Cạnh là ∛27000 = 30 cm. Diện tích sáu mặt bằng 6 × 30² = 5 400 cm². | Câu tiếng Anh gợi ý: Each edge is thirty centimetres long."
+          },
+          {
+            "part_number": 4,
+            "question_number": 13,
+            "question_type": "written",
+            "prompt_en": "State and compare the conditions under which √(x − 2) and ∛(x − 2) are defined. Evaluate both expressions at x = 1 if defined, and explain the difference.",
+            "prompt_vi": "So sánh điều kiện xác định của √(x − 2) và ∛(x − 2). Tính từng biểu thức tại x = 1 nếu xác định và giải thích sự khác nhau.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Căn thức √(x − 2) xác định khi x ≥ 2. Căn thức ∛(x − 2) xác định với mọi x thực. Khi x = 1, căn bậc hai không xác định trong tập số thực, còn ∛(−1) = −1.",
+              "sample_english_sentence": "A negative number has a real cube root."
+            },
+            "explanation_vi": "Căn thức √(x − 2) xác định khi x ≥ 2. Căn thức ∛(x − 2) xác định với mọi x thực. Khi x = 1, căn bậc hai không xác định trong tập số thực, còn ∛(−1) = −1. | Câu tiếng Anh gợi ý: A negative number has a real cube root."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 4,
+    "lesson_number": 11,
+    "slug": "lesson-11-trigonometric-ratios",
+    "title_en": "The four trigonometric ratios",
+    "title_vi": "BỐN TỈ SỐ LƯỢNG GIÁC CỦA GÓC NHỌN",
+    "cover_image_local": "/assets/lessons/lesson-11.png",
+    "cover_image_storage_path": "lessons/lesson-11.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "The four trigonometric ratios",
+        "title_vi": "BỐN TỈ SỐ LƯỢNG GIÁC CỦA GÓC NHỌN",
+        "math_objective_vi": "Xác định cạnh theo góc đang xét và tính bốn tỉ số.",
+        "english_objective_vi": "Dùng đúng thuật ngữ chỉ các cạnh.",
+        "theory_content": {
+          "key_ideas_en": "For an acute angle,\nsin = opposite/hypotenuse,\ncos = adjacent/hypotenuse,\ntan = opposite/adjacent\ncot = adjacent/opposite.\nThe opposite and adjacent legs depend on the angle.",
+          "key_ideas_vi": "Với góc nhọn đang xét, sin = đối/huyền, cos = kề/huyền, tan = đối/kề, cot = kề/đối. Hai cạnh góc vuông đổi vai trò khi chuyển sang xét góc nhọn còn lại.",
+          "note_vi": "Cạnh huyền đối diện góc vuông. Để tìm cạnh kề của một góc nhọn, chỉ xét hai cạnh góc vuông.",
+          "tables": [],
+          "images": [
+            {
+              "url": "/assets/diagrams/lesson-11-diagram.png",
+              "caption_vi": "Hình minh họa tam giác vuông",
+              "caption_en": "Right triangle diagram"
+            }
+          ],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "In ABC, the right angle is at A. AB = 12 and AC = 9. Find sin B and tan B.",
+            "prompt_vi": "Tam giác ABC vuông tại A, AB = 12 và AC = 9. Tính sin B và tan B.",
+            "solution_vi": "BC =  = 15. Xét góc B, AC là cạnh đối. Do đó sin B = 9/15 = 3/5 và tan B = 9/12 = 3/4.",
+            "sentence_frame_en": "AC is opposite angle B."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "opposite leg",
+            "ipa_uk": "/ˈɒpəzɪt leɡ/",
+            "meaning_vi": "cạnh góc vuông đối",
+            "order_index": 1
+          },
+          {
+            "term_en": "adjacent leg",
+            "ipa_uk": "/əˈdʒeɪsənt leɡ/",
+            "meaning_vi": "cạnh góc vuông kề",
+            "order_index": 2
+          },
+          {
+            "term_en": "hypotenuse",
+            "ipa_uk": "/haɪˈpɒtənjuːz/",
+            "meaning_vi": "cạnh huyền",
+            "order_index": 3
+          },
+          {
+            "term_en": "ratio",
+            "ipa_uk": "/ˈreɪʃiəʊ/",
+            "meaning_vi": "tỉ số",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "In ABC right-angled at A, which side is opposite angle C?",
+            "prompt_vi": "Trong tam giác ABC vuông tại A, cạnh nào đối với góc C?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Cạnh AC và BC / Sides AC and BC"
+                },
+                {
+                  "key": "B",
+                  "text": "AB"
+                },
+                {
+                  "key": "C",
+                  "text": "AC"
+                },
+                {
+                  "key": "D",
+                  "text": "BC"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Cạnh AB không đi qua đỉnh C."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "The opposite leg is 5 and the adjacent leg is 12. Find tan θ.",
+            "prompt_vi": "Cạnh đối bằng 5, cạnh kề bằng 12. Tính tan θ.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "5/12"
+                },
+                {
+                  "key": "B",
+                  "text": "12/5"
+                },
+                {
+                  "key": "C",
+                  "text": "5/13"
+                },
+                {
+                  "key": "D",
+                  "text": "12/13"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Tang bằng cạnh đối chia cho cạnh kề."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "What is the hypotenuse in MNP right-angled at N?",
+            "prompt_vi": "Trong tam giác MNP vuông tại N, cạnh huyền là cạnh nào?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "MP"
+                },
+                {
+                  "key": "B",
+                  "text": "MN"
+                },
+                {
+                  "key": "C",
+                  "text": "NP"
+                },
+                {
+                  "key": "D",
+                  "text": "Cạnh MN và NP / Sides MN and NP"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Cạnh huyền đối diện góc vuông tại N."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "ABC is right-angled at A, AB = 8, AC = 6 and BC = 10.",
+            "prompt_vi": "Tam giác ABC vuông tại A, AB = 8, AC = 6 và BC = 10.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "For angle B, AB is the adjacent leg.",
+                  "text_vi": "Xét góc B, AB là cạnh kề."
+                },
+                {
+                  "key": "b",
+                  "text_en": "sin B = 8/10.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "c",
+                  "text_en": "cos C = 6/10.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "d",
+                  "text_en": "cot B = 6/8.",
+                  "text_vi": ""
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": true,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: AB là cạnh góc vuông đi qua B. | b) Sai: Cạnh đối là AC nên sin B = 6/10. | c) Đúng: Xét góc C, cạnh kề là AC. | d) Sai: Cotang bằng kề chia đối nên cot B = 8/6."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "The opposite leg is 7 and the hypotenuse is 25. Find sin θ.",
+            "prompt_vi": "Cạnh đối bằng 7 và cạnh huyền bằng 25. Tính sin θ.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "7/25"
+              ]
+            },
+            "explanation_vi": "Sin bằng đối chia huyền."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "If tan θ = 2/5, find cot θ.",
+            "prompt_vi": "Nếu tan θ = 2/5, tính cot θ.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "5/2"
+              ]
+            },
+            "explanation_vi": "Tang và cotang của cùng góc nhọn là hai số nghịch đảo."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "Triangle DEF is right-angled at D. DE = 15 cm and DF = 20 cm. Find all four ratios of angle E.",
+            "prompt_vi": "Tam giác DEF vuông tại D, DE = 15 cm và DF = 20 cm. Tính bốn tỉ số lượng giác của góc E.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "EF = √(15² + 20²) = 25 cm. Xét E, cạnh đối là DF, cạnh kề là DE. Ta có sin E = 4/5, cos E = 3/5, tan E = 4/3 và cot E = 3/4.",
+              "sample_english_sentence": "DF is opposite angle E and EF is the hypotenuse."
+            },
+            "explanation_vi": "EF = √(15² + 20²) = 25 cm. Xét E, cạnh đối là DF, cạnh kề là DE. Ta có sin E = 4/5, cos E = 3/5, tan E = 4/3 và cot E = 3/4. | Câu tiếng Anh gợi ý: DF is opposite angle E and EF is the hypotenuse."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "A student says “AB is always the adjacent leg in a triangle ABC right-angled at A.” Correct the statement using angles B and C.",
+            "prompt_vi": "Một bạn nói “AB luôn là cạnh kề trong tam giác ABC vuông tại A.” Hãy sửa phát biểu bằng cách xét góc B và góc C.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "AB là cạnh góc vuông đi qua B nên kề với B. AB không đi qua C nên đối với C. Phải nêu rõ góc đang xét.",
+              "sample_english_sentence": "AB is adjacent to angle B and opposite angle C."
+            },
+            "explanation_vi": "AB là cạnh góc vuông đi qua B nên kề với B. AB không đi qua C nên đối với C. Phải nêu rõ góc đang xét. | Câu tiếng Anh gợi ý: AB is adjacent to angle B and opposite angle C."
+          }
+        ]
+      },
+      {
+        "unit_order": 2,
+        "title_en": "Complementary angles and exact values",
+        "title_vi": "HAI GÓC PHỤ NHAU VÀ GIÁ TRỊ LƯỢNG GIÁC ĐẶC BIỆT",
+        "math_objective_vi": "Vận dụng hệ thức góc phụ và các giá trị đặc biệt.",
+        "english_objective_vi": "Hiểu complementary angles và exact value.",
+        "theory_content": {
+          "key_ideas_en": "If α + β = 90°, sin α = cos β and tan α = cot β. Standard exact values follow from right triangles with angles 30°–60° and 45°–45°.",
+          "key_ideas_vi": "Nếu α + β = 90° thì sin α = cos β và tan α = cot β, đồng thời cos α = sin β và cot α = tan β. Có thể nhớ các giá trị đặc biệt từ tam giác vuông 30°–60° hoặc tam giác vuông cân.",
+          "note_vi": "Khi so sánh, đưa các biểu thức về cùng một tỉ số. Trên khoảng góc nhọn, sin và tan tăng, cos và cot giảm.",
+          "tables": [
+            {
+              "headers": [
+                "Góc / Angle",
+                "30°",
+                "45°",
+                "60°"
+              ],
+              "rows": [
+                [
+                  "sin",
+                  "1/2",
+                  "√2/2",
+                  "√3/2"
+                ],
+                [
+                  "cos",
+                  "√3/2",
+                  "√2/2",
+                  "1/2"
+                ],
+                [
+                  "tan",
+                  "√3/3",
+                  "1",
+                  "√3"
+                ],
+                [
+                  "cot",
+                  "√3",
+                  "1",
+                  "√3/3"
+                ]
+              ]
+            }
+          ],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "Rewrite cos 70° using sine and calculate sin 30° + cos 60°.",
+            "prompt_vi": "Viết cos 70° dưới dạng sin rồi tính sin 30° + cos 60°.",
+            "solution_vi": "cos 70° = sin 20°. Vì cos 60° = sin 30° = 1/2, tổng bằng 1.",
+            "sentence_frame_en": "Sine and cosine switch when the angles are complementary."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "complementary angles",
+            "ipa_uk": "/ˌkɒmplɪˈmentəri ˈæŋɡəlz/",
+            "meaning_vi": "hai góc phụ nhau",
+            "order_index": 1
+          },
+          {
+            "term_en": "exact value",
+            "ipa_uk": "/ɪɡˈzækt ˈvæljuː/",
+            "meaning_vi": "giá trị chính xác",
+            "order_index": 2
+          },
+          {
+            "term_en": "compare",
+            "ipa_uk": "/kəmˈpeə/",
+            "meaning_vi": "so sánh",
+            "order_index": 3
+          },
+          {
+            "term_en": "without a calculator",
+            "ipa_uk": "/wɪˈðaʊt ə ˈkælkjəleɪtə/",
+            "meaning_vi": "không dùng máy tính",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "Which expression equals sin 35°?",
+            "prompt_vi": "Biểu thức nào bằng sin 35°?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "sin 55°"
+                },
+                {
+                  "key": "B",
+                  "text": "tan 55°"
+                },
+                {
+                  "key": "C",
+                  "text": "cos 55°"
+                },
+                {
+                  "key": "D",
+                  "text": "cos 35°"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "35° + 55° = 90°."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "What is the exact value of tan 60°?",
+            "prompt_vi": "Giá trị chính xác của tan 60° là gì?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "1"
+                },
+                {
+                  "key": "B",
+                  "text": "√2/2"
+                },
+                {
+                  "key": "C",
+                  "text": "√3"
+                },
+                {
+                  "key": "D",
+                  "text": "√3/3"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Từ tam giác vuông 30°–60°: tan 60° = √3."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which order is correct?",
+            "prompt_vi": "Thứ tự nào đúng?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "sin 20° = tan 50°"
+                },
+                {
+                  "key": "B",
+                  "text": "sin 20° < cos 50°"
+                },
+                {
+                  "key": "C",
+                  "text": "sin 20° = cos 50°"
+                },
+                {
+                  "key": "D",
+                  "text": "sin 20° > cos 50°"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "cos 50° = sin 40°, lớn hơn sin 20°."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "Angles α and β are acute and α + β = 90°.",
+            "prompt_vi": "Hai góc α, β nhọn và α + β = 90°.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "sin α = cos β.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "b",
+                  "text_en": "tan α = tan β for all such pairs.",
+                  "text_vi": "tan α = tan β với mọi cặp như vậy."
+                },
+                {
+                  "key": "c",
+                  "text_en": "tan α × tan β = 1.",
+                  "text_vi": ""
+                },
+                {
+                  "key": "d",
+                  "text_en": "If α = 30°, then cos β = √3/2.",
+                  "text_vi": "Nếu α = 30° thì cos β = √3/2."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": false,
+                "c": true,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: Đây là hệ thức của hai góc phụ nhau. | b) Sai: Chẳng hạn tan 30° khác tan 60°. | c) Đúng: tan β = cot α = 1/tan α. | d) Sai: β = 60°, cos β = 1/2."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "Complete sin 23° = cos … .",
+            "prompt_vi": "Điền vào sin 23° = cos … .",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "67°"
+              ]
+            },
+            "explanation_vi": "90° − 23° = 67°."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "Find the exact value of tan 45° + cot 45°.",
+            "prompt_vi": "Tính chính xác tan 45° + cot 45°.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "2"
+              ]
+            },
+            "explanation_vi": "Cả hai tỉ số đều bằng 1."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "Arrange sin 25°, cos 50° and sin 65° in ascending order. Give a reason.",
+            "prompt_vi": "Sắp xếp sin 25°, cos 50° và sin 65° theo thứ tự tăng dần. Giải thích.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "cos 50° = sin 40°. Hàm sin tăng theo góc nhọn nên sin 25° < sin 40° < sin 65°.",
+              "sample_english_sentence": "Cosine of 50 degrees equals sine of 40 degrees."
+            },
+            "explanation_vi": "cos 50° = sin 40°. Hàm sin tăng theo góc nhọn nên sin 25° < sin 40° < sin 65°. | Câu tiếng Anh gợi ý: Cosine of 50 degrees equals sine of 40 degrees."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "Calculate 2 sin 30° + tan 45° − cos 60° without a calculator.",
+            "prompt_vi": "Tính 2 sin 30° + tan 45° − cos 60° không dùng máy tính.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Thay các giá trị đặc biệt: 2 × 1/2 + 1 − 1/2 = 3/2.",
+              "sample_english_sentence": "The exact value is three halves."
+            },
+            "explanation_vi": "Thay các giá trị đặc biệt: 2 × 1/2 + 1 − 1/2 = 3/2. | Câu tiếng Anh gợi ý: The exact value is three halves."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "chapter_number": 4,
+    "lesson_number": 12,
+    "slug": "lesson-12-relationships-sides-angles",
+    "title_en": "Finding sides and angles",
+    "title_vi": "TÍNH CẠNH VÀ GÓC TRONG TAM GIÁC VUÔNG",
+    "cover_image_local": "/assets/lessons/lesson-12.png",
+    "cover_image_storage_path": "lessons/lesson-12.png",
+    "units": [
+      {
+        "unit_order": 1,
+        "title_en": "Finding sides and angles",
+        "title_vi": "TÍNH CẠNH VÀ GÓC TRONG TAM GIÁC VUÔNG",
+        "math_objective_vi": "Tìm cạnh, tìm góc và làm tròn đúng yêu cầu.",
+        "english_objective_vi": "Đọc đúng yêu cầu round to the nearest tenth.",
+        "theory_content": {
+          "key_ideas_en": "Choose the ratio containing the known side and the side to find. For an angle, use inverse sine, cosine or tangent in degree mode. Keep intermediate values unrounded.",
+          "key_ideas_vi": "Chọn tỉ số chứa cạnh đã biết và cạnh cần tìm. Muốn tìm góc, dùng phím lượng giác ngược tương ứng ở chế độ độ. Giữ kết quả trung gian, làm tròn ở bước cuối theo yêu cầu.",
+          "note_vi": "Trong lời giải, ghi tỉ số đã chọn trước khi tính. Đừng làm tròn góc hoặc độ dài ở giữa bài.",
+          "tables": [],
+          "images": [
+            {
+              "url": "/assets/diagrams/lesson-12-diagram.png",
+              "caption_vi": "Hình minh họa tam giác vuông",
+              "caption_en": "Right triangle diagram"
+            }
+          ],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "The adjacent leg is 10 cm and θ = 35°. Find the opposite leg to the nearest tenth.",
+            "prompt_vi": "Cạnh kề dài 10 cm, θ = 35°. Tính cạnh đối đến hàng phần mười.",
+            "solution_vi": "Gọi h là cạnh đối. tan 35° = h/10 nên h = 10 tan 35° ≈ 7,0 cm.",
+            "sentence_frame_en": "The opposite leg is approximately 7.0 cm long."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "length",
+            "ipa_uk": "/leŋθ/",
+            "meaning_vi": "độ dài",
+            "order_index": 1
+          },
+          {
+            "term_en": "angle measure",
+            "ipa_uk": "/ˈæŋɡəl ˈmeʒə/",
+            "meaning_vi": "số đo góc",
+            "order_index": 2
+          },
+          {
+            "term_en": "calculator in degree mode",
+            "ipa_uk": "/ˈkælkjəleɪtər ɪn dɪˈɡriː məʊd/",
+            "meaning_vi": "máy tính ở chế độ độ",
+            "order_index": 3
+          },
+          {
+            "term_en": "round to the nearest tenth",
+            "ipa_uk": "/raʊnd tə ðə ˈnɪərɪst tenθ/",
+            "meaning_vi": "làm tròn đến hàng phần mười",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "The hypotenuse is 14 and θ = 30°. Find the opposite leg.",
+            "prompt_vi": "Cạnh huyền dài 14, θ = 30°. Tìm cạnh đối.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "7"
+                },
+                {
+                  "key": "B",
+                  "text": "14√3/2"
+                },
+                {
+                  "key": "C",
+                  "text": "28"
+                },
+                {
+                  "key": "D",
+                  "text": "14√3"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Cạnh đối bằng 14 sin 30° = 7."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "You know the adjacent leg and the hypotenuse. Which ratio gives the angle directly?",
+            "prompt_vi": "Biết cạnh kề và cạnh huyền. Dùng tỉ số nào để xác định góc trực tiếp?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "sin"
+                },
+                {
+                  "key": "B",
+                  "text": "tan"
+                },
+                {
+                  "key": "C",
+                  "text": "cot"
+                },
+                {
+                  "key": "D",
+                  "text": "cos"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "D"
+            },
+            "explanation_vi": "Cos bằng cạnh kề chia cạnh huyền."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "If the opposite and adjacent legs are equal, what is the acute angle?",
+            "prompt_vi": "Nếu cạnh đối và cạnh kề bằng nhau thì góc nhọn bằng bao nhiêu?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "60°"
+                },
+                {
+                  "key": "B",
+                  "text": "90°"
+                },
+                {
+                  "key": "C",
+                  "text": "45°"
+                },
+                {
+                  "key": "D",
+                  "text": "30°"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "C"
+            },
+            "explanation_vi": "Tang bằng 1 khi góc nhọn bằng 45°."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "A right triangle has angle θ = 30° and hypotenuse 10 cm.",
+            "prompt_vi": "Một tam giác vuông có góc θ = 30° và cạnh huyền 10 cm.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "The opposite leg is 5 cm.",
+                  "text_vi": "Cạnh đối dài 5 cm."
+                },
+                {
+                  "key": "b",
+                  "text_en": "The adjacent leg is 10 cos 30° cm.",
+                  "text_vi": "Cạnh kề dài 10 cos 30° cm."
+                },
+                {
+                  "key": "c",
+                  "text_en": "The other acute angle is 70°.",
+                  "text_vi": "Góc nhọn còn lại là 70°."
+                },
+                {
+                  "key": "d",
+                  "text_en": "The adjacent leg is shorter than the opposite leg.",
+                  "text_vi": "Cạnh kề ngắn hơn cạnh đối."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": true,
+                "c": false,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: 10 sin 30° = 5. | b) Đúng: Cos bằng kề chia huyền. | c) Sai: 90° − 30° = 60°. | d) Sai: 5√3 > 5."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "The adjacent leg is 9 m and θ = 45°. Find the opposite leg.",
+            "prompt_vi": "Cạnh kề dài 9 m, θ = 45°. Tìm cạnh đối.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "9 m"
+              ]
+            },
+            "explanation_vi": "Độ dài cần tìm bằng 9 tan 45° = 9."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "The opposite leg is 6 cm and the hypotenuse is 10 cm. Find θ to the nearest degree.",
+            "prompt_vi": "Cạnh đối dài 6 cm, cạnh huyền dài 10 cm. Tính θ đến độ gần nhất.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "37°"
+              ]
+            },
+            "explanation_vi": "θ = arcsin(0,6) ≈ 36,87°."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "ABC is right-angled at A. AB = 12 cm and angle B is 40°. Find AC and BC to the nearest tenth of a centimetre.",
+            "prompt_vi": "Tam giác ABC vuông tại A. AB = 12 cm, góc B bằng 40°. Tính AC, BC đến hàng phần mười của centimét.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "AC = 12 tan 40° ≈ 10,1 cm. BC = 12/cos 40° ≈ 15,7 cm.",
+              "sample_english_sentence": "AC is about 10.1 cm and BC is about 15.7 cm."
+            },
+            "explanation_vi": "AC = 12 tan 40° ≈ 10,1 cm. BC = 12/cos 40° ≈ 15,7 cm. | Câu tiếng Anh gợi ý: AC is about 10.1 cm and BC is about 15.7 cm."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "The legs of a right triangle are 5 cm and 12 cm. Find both acute angles to the nearest degree.",
+            "prompt_vi": "Hai cạnh góc vuông dài 5 cm và 12 cm. Tính hai góc nhọn đến độ gần nhất.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi θ là góc đối diện cạnh 5 cm. tan θ = 5/12 nên θ ≈ 22,62°. Góc còn lại bằng 90° − θ ≈ 67,38°. Kết quả 23° và 67°.",
+              "sample_english_sentence": "The two angles are approximately 23 and 67 degrees."
+            },
+            "explanation_vi": "Gọi θ là góc đối diện cạnh 5 cm. tan θ = 5/12 nên θ ≈ 22,62°. Góc còn lại bằng 90° − θ ≈ 67,38°. Kết quả 23° và 67°. | Câu tiếng Anh gợi ý: The two angles are approximately 23 and 67 degrees."
+          }
+        ]
+      },
+      {
+        "unit_order": 2,
+        "title_en": "Heights, distances and inclined paths",
+        "title_vi": "ĐO CHIỀU CAO, KHOẢNG CÁCH VÀ ĐỘ DÀI ĐƯỜNG NGHIÊNG",
+        "math_objective_vi": "Lập mô hình tam giác vuông trong tình huống đo đạc.",
+        "english_objective_vi": "Xác định angle of elevation và nêu độ dài có đơn vị.",
+        "theory_content": {
+          "key_ideas_en": "The angle of elevation is measured from the horizontal line up to the line of sight. The tangent connects vertical rise and horizontal distance. If measured at eye level, add eye height to the vertical rise when the base is on the same level ground.",
+          "key_ideas_vi": "Góc nâng là góc từ phương ngang lên đường ngắm. Tỉ số tang liên hệ độ chênh cao với khoảng cách ngang. Nếu đo từ tầm mắt và chân vật ở cùng mặt đất nằm ngang, cộng thêm chiều cao tầm mắt để được chiều cao vật.",
+          "note_vi": "Vẽ phương ngang qua điểm quan sát trước khi đánh dấu góc nâng. Xác định rõ điểm đo trên mặt đất hay ở tầm mắt.",
+          "tables": [],
+          "images": [],
+          "speaking_frames": [],
+          "worked_example": {
+            "prompt_en": "At eye level 1.5 m, you stand 10 m from a tree. The angle of elevation to its top is 45°. Find the height.",
+            "prompt_vi": "Tầm mắt cao 1,5 m. Em đứng cách gốc cây 10 m. Góc nâng lên ngọn cây là 45°. Tính chiều cao cây.",
+            "solution_vi": "Độ chênh giữa ngọn cây và tầm mắt là 10 tan 45° = 10 m. Cây cao 10 + 1,5 = 11,5 m.",
+            "sentence_frame_en": "The tree is 11.5 metres tall."
+          }
+        },
+        "vocabulary": [
+          {
+            "term_en": "angle of elevation",
+            "ipa_uk": "/ˈæŋɡəl əv ˌelɪˈveɪʃən/",
+            "meaning_vi": "góc nâng",
+            "order_index": 1
+          },
+          {
+            "term_en": "eye level",
+            "ipa_uk": "/aɪ ˈlevəl/",
+            "meaning_vi": "tầm mắt",
+            "order_index": 2
+          },
+          {
+            "term_en": "horizontal distance",
+            "ipa_uk": "/ˌhɒrɪˈzɒntəl ˈdɪstəns/",
+            "meaning_vi": "khoảng cách theo phương ngang",
+            "order_index": 3
+          },
+          {
+            "term_en": "inclined path",
+            "ipa_uk": "/ɪnˈklaɪnd pɑːθ/",
+            "meaning_vi": "đường nghiêng",
+            "order_index": 4
+          }
+        ],
+        "questions": [
+          {
+            "part_number": 1,
+            "question_number": 1,
+            "question_type": "mcq",
+            "prompt_en": "From a point on level ground 8 m from a vertical pole, the angle of elevation is 45°. Find the pole's height.",
+            "prompt_vi": "Từ điểm trên mặt đất ngang cách chân cột thẳng đứng 8 m, góc nâng là 45°. Tính chiều cao cột.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "16 m"
+                },
+                {
+                  "key": "B",
+                  "text": "8 m"
+                },
+                {
+                  "key": "C",
+                  "text": "4 m"
+                },
+                {
+                  "key": "D",
+                  "text": "8√2 m"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "B"
+            },
+            "explanation_vi": "Độ cao bằng 8 tan 45° = 8 m."
+          },
+          {
+            "part_number": 1,
+            "question_number": 2,
+            "question_type": "mcq",
+            "prompt_en": "An inclined cable is 20 m long and makes an angle of 30° with the horizontal. What is its vertical rise?",
+            "prompt_vi": "Dây cáp nghiêng dài 20 m, tạo với phương ngang góc 30°. Độ chênh cao là bao nhiêu?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "10 m"
+                },
+                {
+                  "key": "B",
+                  "text": "20 m"
+                },
+                {
+                  "key": "C",
+                  "text": "10√3 m"
+                },
+                {
+                  "key": "D",
+                  "text": "40 m"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Dây là cạnh huyền nên độ chênh cao bằng 20 sin 30°."
+          },
+          {
+            "part_number": 1,
+            "question_number": 3,
+            "question_type": "mcq",
+            "prompt_en": "Which segment is the adjacent leg for the angle of elevation at eye level?",
+            "prompt_vi": "Khi đo góc nâng từ tầm mắt, cạnh kề là đoạn nào?",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "options": [
+                {
+                  "key": "A",
+                  "text": "Khoảng ngang / Horizontal"
+                },
+                {
+                  "key": "B",
+                  "text": "Chiều cao / Height"
+                },
+                {
+                  "key": "C",
+                  "text": "Đường ngắm / Line of sight"
+                },
+                {
+                  "key": "D",
+                  "text": "Chênh cao / Vertical rise"
+                }
+              ]
+            },
+            "answer_key": {
+              "correct_key": "A"
+            },
+            "explanation_vi": "Cạnh kề trong mô hình nằm theo phương ngang."
+          },
+          {
+            "part_number": 2,
+            "question_number": 4,
+            "question_type": "true_false",
+            "prompt_en": "A straight ladder 10 m long makes an angle of 60° with level ground and rests against a vertical wall.",
+            "prompt_vi": "Thang thẳng dài 10 m tạo với mặt đất ngang góc 60° và dựa vào tường thẳng đứng.",
+            "image_url": null,
+            "points": 2.0,
+            "question_payload": {
+              "sub_items": [
+                {
+                  "key": "a",
+                  "text_en": "The ladder is the hypotenuse.",
+                  "text_vi": "Thang là cạnh huyền."
+                },
+                {
+                  "key": "b",
+                  "text_en": "The foot of the ladder is 5 m from the wall.",
+                  "text_vi": "Chân thang cách tường 5 m."
+                },
+                {
+                  "key": "c",
+                  "text_en": "The top reaches exactly 5 m above the ground.",
+                  "text_vi": "Đỉnh thang cao đúng 5 m."
+                },
+                {
+                  "key": "d",
+                  "text_en": "The height-to-distance ratio equals tan 30°.",
+                  "text_vi": "Tỉ số độ cao trên khoảng cách ngang bằng tan 30°."
+                }
+              ]
+            },
+            "answer_key": {
+              "sub_answers": {
+                "a": true,
+                "b": true,
+                "c": false,
+                "d": false
+              }
+            },
+            "explanation_vi": "a) Đúng: Thang đối diện góc vuông giữa tường và mặt đất. | b) Đúng: Khoảng cách bằng 10 cos 60° = 5 m. | c) Sai: Độ cao là 10 sin 60° = 5√3 m. | d) Sai: Góc ở chân thang là 60° nên tỉ số bằng tan 60°."
+          },
+          {
+            "part_number": 3,
+            "question_number": 5,
+            "question_type": "short_answer",
+            "prompt_en": "From level ground, a line of sight rises at 30° over a horizontal distance of 12 m. Give the vertical rise to the nearest tenth.",
+            "prompt_vi": "Từ mặt đất ngang, đường ngắm tạo góc nâng 30° với khoảng cách ngang 12 m. Tính độ chênh cao đến hàng phần mười.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "6,9 m"
+              ]
+            },
+            "explanation_vi": "12 tan 30° = 4√3 ≈ 6,9 m."
+          },
+          {
+            "part_number": 3,
+            "question_number": 6,
+            "question_type": "short_answer",
+            "prompt_en": "A ramp is 6 m long and forms an angle of 30° with the horizontal. Find its vertical rise.",
+            "prompt_vi": "Dốc nghiêng dài 6 m và tạo với phương ngang góc 30°. Tính độ chênh cao.",
+            "image_url": null,
+            "points": 1.0,
+            "question_payload": {
+              "input_placeholder": "Nhập đáp án ngắn..."
+            },
+            "answer_key": {
+              "accepted_answers": [
+                "3 m"
+              ]
+            },
+            "explanation_vi": "6 sin 30° = 3 m."
+          },
+          {
+            "part_number": 4,
+            "question_number": 7,
+            "question_type": "written",
+            "prompt_en": "At eye level 1.6 m, a student stands 12 m from a vertical school flagpole on level ground. The angle of elevation to the top is 35°. Calculate the height to the nearest tenth.",
+            "prompt_vi": "Tầm mắt học sinh cao 1,6 m. Em đứng trên mặt đất ngang, cách chân cột cờ 12 m. Góc nâng lên đỉnh cột là 35°. Tính chiều cao đến hàng phần mười.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Độ chênh từ tầm mắt đến đỉnh là 12 tan 35° ≈ 8,402 m. Chiều cao là 1,6 + 12 tan 35° ≈ 10,0 m.",
+              "sample_english_sentence": "The flagpole is approximately 10.0 metres tall."
+            },
+            "explanation_vi": "Độ chênh từ tầm mắt đến đỉnh là 12 tan 35° ≈ 8,402 m. Chiều cao là 1,6 + 12 tan 35° ≈ 10,0 m. | Câu tiếng Anh gợi ý: The flagpole is approximately 10.0 metres tall."
+          },
+          {
+            "part_number": 4,
+            "question_number": 8,
+            "question_type": "written",
+            "prompt_en": "A straight cable-car segment makes a 30° angle with the horizontal. The vertical rise is 60 m. Find the cable length and the horizontal distance to the nearest tenth.",
+            "prompt_vi": "Một đoạn cáp treo thẳng tạo với phương ngang góc 30°. Độ chênh cao là 60 m. Tính chiều dài cáp và khoảng cách ngang, làm tròn đến hàng phần mười.",
+            "image_url": null,
+            "points": 1.5,
+            "question_payload": {
+              "require_english_sentence": true,
+              "allow_max_images": 3
+            },
+            "answer_key": {
+              "reference_solution_vi": "Gọi L là chiều dài cáp, d là khoảng cách ngang. Sin 30° = 60/L nên L = 120 m. Tang 30° = 60/d nên d = 60√3 ≈ 103,9 m.",
+              "sample_english_sentence": "The cable is 120 metres long. The horizontal distance is about 103.9 metres."
+            },
+            "explanation_vi": "Gọi L là chiều dài cáp, d là khoảng cách ngang. Sin 30° = 60/L nên L = 120 m. Tang 30° = 60/d nên d = 60√3 ≈ 103,9 m. | Câu tiếng Anh gợi ý: The cable is 120 metres long. The horizontal distance is about 103.9 metres."
+          }
+        ]
+      }
+    ]
+  }
+]

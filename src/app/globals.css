@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 1. Surface & Elevation Tokens — RGB Channels for Full Tailwind v3 Opacity Support */
+  --bg-canvas: 244 246 249;           /* #F4F6F9 */
+  --bg-surface: 255 255 255;          /* #FFFFFF */
+  --bg-surface-subtle: 238 242 247;   /* #EEF2F7 */
+  --bg-surface-hover: 226 232 240;    /* #E2E8F0 */
+  --shadow-card: 0 1px 2px 0 rgba(36, 48, 65, 0.05);
+
+  /* 2. Brand & Interactive State Tokens — Soft Academic Blue */
+  --color-primary: 59 110 194;        /* #3B6EC2 */
+  --color-primary-hover: 47 92 168;   /* #2F5CA8 */
+  --color-primary-active: 38 76 140;  /* #264C8C */
+  --color-primary-foreground: 255 255 255;
+  --color-primary-soft: 237 243 252;  /* #EDF3FC */
+  --color-accent-teal: 42 140 130;    /* #2A8C82 */
+
+  /* 3. Typography & Contrast Tokens */
+  --text-primary: 36 48 65;           /* #243041 */
+  --text-secondary: 82 96 117;        /* #526075 */
+  --text-muted: 115 130 150;          /* #738296 */
+  --text-disabled: 154 166 184;       /* #9AA6B8 */
+
+  /* 4. Border, Divider & Focus Ring Tokens */
+  --border-default: 226 231 240;      /* #E2E7F0 */
+  --border-strong: 203 212 225;       /* #CBD4E1 */
+  --border-active: 59 110 194;        /* #3B6EC2 */
+  --ring-focus: rgba(59, 110, 194, 0.22);
+
+  /* 5. Semantic Feedback Tokens — Gentle Pastel */
+  --status-success-bg: 238 248 244;       /* #EEF8F4 */
+  --status-success-border: 185 226 212;   /* #B9E2D4 */
+  --status-success-text: 31 107 86;       /* #1F6B56 */
+
+  --status-error-bg: 253 242 242;         /* #FDF2F2 */
+  --status-error-border: 245 202 202;     /* #F5CACA */
+  --status-error-text: 158 51 51;         /* #9E3333 */
+
+  --status-warning-bg: 253 248 236;       /* #FDF8EC */
+  --status-warning-border: 243 223 176;   /* #F3DFB0 */
+  --status-warning-text: 138 90 22;       /* #8A5A16 */
+
+  --status-info-bg: 239 245 252;          /* #EFF5FC */
+  --status-info-border: 197 218 243;      /* #C5DAF3 */
+  --status-info-text: 39 83 140;          /* #27538C */
+}
+
+@layer base {
+  html,
+  body {
+    background-color: rgb(var(--bg-canvas));
+    color: rgb(var(--text-primary));
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ring-focus);
+  }
+}
+
+/* Tiện ích cho Flashcard 3D */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Căn chỉnh KaTeX hài hòa với văn bản học thuật */
+.katex {
+  font-size: 1.05em;
+  color: rgb(var(--text-primary));
+}
+
+/* Hiển thị phiên âm IPA chuẩn Unicode (tắt cv11 single-story 'a' để phân biệt rõ a / ɑ / ɒ) */
+.font-ipa {
+  font-feature-settings: normal;
+  letter-spacing: 0.015em;
+}

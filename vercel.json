@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["sin1"],
+  "functions": {
+    "src/app/api/student/exercises/submit/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/teacher/ai-evaluate/route.ts": {
+      "maxDuration": 60
+    },
+    "src/app/api/teacher/curriculum/import-docx/route.ts": {
+      "maxDuration": 60
+    }
+  }
+}

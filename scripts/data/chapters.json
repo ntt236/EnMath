@@ -1,0 +1,34 @@
+[
+  {
+    "chapter_number": 1,
+    "slug": "chapter-1-linear-equations-systems",
+    "title_en": "Linear Equations and Systems of Linear Equations in Two Variables",
+    "title_vi": "Phương trình và hệ phương trình bậc nhất hai ẩn",
+    "cover_image_local": "/assets/chapters/chapter-1.png",
+    "cover_image_storage_path": "chapters/chapter-1.png"
+  },
+  {
+    "chapter_number": 2,
+    "slug": "chapter-2-linear-equations-inequalities",
+    "title_en": "Linear Equations and Linear Inequalities in One Variable",
+    "title_vi": "Phương trình và bất phương trình bậc nhất một ẩn",
+    "cover_image_local": "/assets/chapters/chapter-2.png",
+    "cover_image_storage_path": "chapters/chapter-2.png"
+  },
+  {
+    "chapter_number": 3,
+    "slug": "chapter-3-square-and-cube-roots",
+    "title_en": "Square Roots and Cube Roots",
+    "title_vi": "Căn bậc hai và căn bậc ba",
+    "cover_image_local": "/assets/chapters/chapter-3.png",
+    "cover_image_storage_path": "chapters/chapter-3.png"
+  },
+  {
+    "chapter_number": 4,
+    "slug": "chapter-4-right-triangle-trigonometry",
+    "title_en": "Right Triangle Trigonometry",
+    "title_vi": "Hệ thức lượng trong tam giác vuông",
+    "cover_image_local": "/assets/chapters/chapter-4.png",
+    "cover_image_storage_path": "chapters/chapter-4.png"
+  }
+]

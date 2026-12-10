@@ -3,6 +3,7 @@
 import * as React from "react";
 import { AlertCircle, ArrowUpDown, CheckCircle2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { gameSound } from "@/lib/audio/game-sound";
 import { cn } from "@/lib/utils";
 
 interface EquationPuzzleWidgetProps {
@@ -50,6 +51,7 @@ function StepOrderPuzzle({ disabled }: { disabled: boolean }) {
 
   const handlePick = (id: string) => {
     if (disabled || feedback === "ok") return;
+    gameSound.playClick();
     const next = [...pickedIds, id];
     setPickedIds(next);
     setFeedback("idle");
@@ -58,6 +60,11 @@ function StepOrderPuzzle({ disabled }: { disabled: boolean }) {
       const isCorrectOrder = next.every(
         (stepId, idx) => Q2_STEPS.find((s) => s.id === stepId)?.order === idx + 1
       );
+      if (isCorrectOrder) {
+        gameSound.playMatch();
+      } else {
+        gameSound.playWrong();
+      }
       setFeedback(isCorrectOrder ? "ok" : "wrong");
     }
   };
@@ -183,7 +190,14 @@ function SpotMistakePuzzle({ disabled }: { disabled: boolean }) {
               key={tok.id}
               type="button"
               disabled={disabled || foundBug}
-              onClick={() => setClickedId(tok.id)}
+              onClick={() => {
+                setClickedId(tok.id);
+                if (tok.isBug) {
+                  gameSound.playMatch();
+                } else {
+                  gameSound.playWrong();
+                }
+              }}
               className={cn(
                 "rounded-lg border px-3.5 py-2 font-mono text-base font-bold transition-all",
                 foundBug && tok.isBug

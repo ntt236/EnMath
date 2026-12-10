@@ -11,11 +11,15 @@ import {
   Gamepad2,
   HelpCircle,
   Lock,
+  Music,
   Play,
   Sparkles,
   Trophy,
+  Volume2,
+  VolumeX,
   XCircle,
 } from "lucide-react";
+import { gameSound } from "@/lib/audio/game-sound";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -108,6 +112,40 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
   >({});
   const [startedAtMs, setStartedAtMs] = React.useState<number>(Date.now());
   const [savingScore, setSavingScore] = React.useState(false);
+  const [streak, setStreak] = React.useState(0);
+  const [sfxOn, setSfxOn] = React.useState(true);
+  const [bgmOn, setBgmOn] = React.useState(true);
+
+  React.useEffect(() => {
+    const prefs = gameSound.getPrefs();
+    setSfxOn(prefs.sfx);
+    setBgmOn(prefs.bgm);
+    return () => {
+      gameSound.stopBgm();
+      gameSound.clearWheelTimers();
+    };
+  }, []);
+
+  // Automatically play/stop dramatic BGM loop based on active game screen
+  React.useEffect(() => {
+    if ((screen === "warmup" || screen === "play") && bgmOn) {
+      gameSound.startBgm();
+    } else {
+      gameSound.stopBgm();
+    }
+  }, [screen, bgmOn]);
+
+  const toggleSfx = () => {
+    const next = !sfxOn;
+    setSfxOn(next);
+    gameSound.setSfxEnabled(next);
+  };
+
+  const toggleBgm = () => {
+    const next = !bgmOn;
+    setBgmOn(next);
+    gameSound.setBgmEnabled(next, screen === "warmup" || screen === "play");
+  };
 
   const answeredCount = Object.keys(answers).length;
   const correctCount = Object.values(answers).filter((a) => a.isCorrect).length;
@@ -131,7 +169,12 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
     setRemainingWheelIndices(questions.map((_, i) => i));
     setActiveWheelQuestionIdx(null);
     setAnswers({});
+    setStreak(0);
     setStartedAtMs(Date.now());
+    gameSound.playStart();
+    if (bgmOn) {
+      gameSound.startBgm();
+    }
 
     if (hasWarmup) {
       setScreen("warmup");
@@ -150,6 +193,12 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
       ).length;
       const finalScore = finalCorrect * ptsPerQ + bonusScore;
       const earned = finalCorrect >= badgeThreshold;
+      gameSound.stopBgm();
+      if (earned) {
+        gameSound.playVictory();
+      } else {
+        gameSound.playComplete();
+      }
       const durationSec = Math.max(
         1,
         Math.round((Date.now() - startedAtMs) / 1000)
@@ -213,6 +262,14 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
     if (activeQuestionIndex === null || !activeQuestion || activeAnswer) return;
     const isCorrect =
       selectedKey.toUpperCase() === activeQuestion.correct_answer.toUpperCase();
+    if (isCorrect) {
+      const nextStreak = streak + 1;
+      setStreak(nextStreak);
+      gameSound.playCorrect(nextStreak);
+    } else {
+      setStreak(0);
+      gameSound.playWrong();
+    }
     setAnswers((prev) => ({
       ...prev,
       [activeQuestionIndex]: { selected: selectedKey, isCorrect },
@@ -221,6 +278,9 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
 
   const handleMatchComplete = () => {
     if (activeQuestionIndex === null || activeAnswer) return;
+    const nextStreak = streak + 1;
+    setStreak(nextStreak);
+    gameSound.playCorrect(nextStreak);
     setAnswers((prev) => ({
       ...prev,
       [activeQuestionIndex]: {
@@ -231,6 +291,7 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
   };
 
   const handleNext = () => {
+    gameSound.playClick();
     if (isWheelGame) {
       if (activeQuestionIndex !== null) {
         const nextRemaining = remainingWheelIndices.filter(
@@ -525,19 +586,63 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
   if (screen === "warmup") {
     return (
       <div className="mx-auto max-w-2xl space-y-4">
+        <div className="flex items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={toggleBgm}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+              bgmOn
+                ? "border-primary/40 bg-primary-soft text-primary"
+                : "border-line bg-surface text-ink-muted"
+            )}
+          >
+            <Music className="h-3.5 w-3.5" />
+            <span>{bgmOn ? "Nhạc nền: Bật" : "Nhạc nền: Tắt"}</span>
+          </button>
+          <button
+            type="button"
+            onClick={toggleSfx}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors",
+              sfxOn
+                ? "border-primary/40 bg-primary-soft text-primary"
+                : "border-line bg-surface text-ink-muted"
+            )}
+          >
+            {sfxOn ? (
+              <Volume2 className="h-3.5 w-3.5" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" />
+            )}
+            <span>{sfxOn ? "Âm thanh: Bật" : "Âm thanh: Tắt"}</span>
+          </button>
+        </div>
+
         {game.mechanic === "memory_flip" && (
           <MemoryFlipWarmup
             onComplete={(pts) => {
+              gameSound.playStart();
               setBonusScore(pts);
               setScreen("play");
             }}
           />
         )}
         {game.mechanic === "drag_classify" && (
-          <DragClassifyWarmup onComplete={() => setScreen("play")} />
+          <DragClassifyWarmup
+            onComplete={() => {
+              gameSound.playStart();
+              setScreen("play");
+            }}
+          />
         )}
         {game.mechanic === "spin_wheel_trig" && (
-          <TrigSideMatchWarmup onComplete={() => setScreen("play")} />
+          <TrigSideMatchWarmup
+            onComplete={() => {
+              gameSound.playStart();
+              setScreen("play");
+            }}
+          />
         )}
       </div>
     );
@@ -563,7 +668,46 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
               {game.title_en}
             </span>
           </div>
-          <div className="flex items-center gap-3 font-mono tabular-nums">
+          <div className="flex flex-wrap items-center gap-2 font-mono tabular-nums">
+            <button
+              type="button"
+              onClick={toggleBgm}
+              title={bgmOn ? "Tắt nhạc nền" : "Bật nhạc nền kịch tính"}
+              aria-label={bgmOn ? "Tắt nhạc nền" : "Bật nhạc nền"}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-sans text-[11px] font-semibold transition-colors",
+                bgmOn
+                  ? "border-primary/40 bg-primary-soft text-primary"
+                  : "border-line bg-surface-subtle text-ink-muted"
+              )}
+            >
+              <Music className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden sm:inline">{bgmOn ? "Nhạc" : "Tắt nhạc"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleSfx}
+              title={sfxOn ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh"}
+              aria-label={sfxOn ? "Tắt hiệu ứng âm thanh" : "Bật hiệu ứng âm thanh"}
+              className={cn(
+                "inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-sans text-[11px] font-semibold transition-colors",
+                sfxOn
+                  ? "border-primary/40 bg-primary-soft text-primary"
+                  : "border-line bg-surface-subtle text-ink-muted"
+              )}
+            >
+              {sfxOn ? (
+                <Volume2 className="h-3.5 w-3.5 shrink-0" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5 shrink-0" />
+              )}
+              <span className="hidden sm:inline">{sfxOn ? "SFX" : "Tắt SFX"}</span>
+            </button>
+            {streak >= 2 && (
+              <span className="rounded-lg border border-amber-300 bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700">
+                🔥 x{streak}
+              </span>
+            )}
             <span className="text-status-success-text">
               Đúng: {correctCount}
             </span>

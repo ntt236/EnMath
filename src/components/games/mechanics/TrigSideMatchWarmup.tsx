@@ -3,6 +3,7 @@
 import * as React from "react";
 import { CheckCircle2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { gameSound } from "@/lib/audio/game-sound";
 import { cn } from "@/lib/utils";
 
 type SideKey = "hypotenuse" | "opposite" | "adjacent";
@@ -42,12 +43,14 @@ export function TrigSideMatchWarmup({ onComplete }: TrigSideMatchWarmupProps) {
   const handleAssignSlot = (slot: SideKey) => {
     if (!selectedTerm || matched[slot]) return;
     if (selectedTerm === slot) {
+      gameSound.playMatch();
       const next = { ...matched, [slot]: true };
       setMatched(next);
       setWrongMsg(null);
       const nextUnmatched = SIDE_TERMS.find((t) => !next[t.key]);
       setSelectedTerm(nextUnmatched?.key ?? null);
     } else {
+      gameSound.playWrong();
       const term = SIDE_TERMS.find((t) => t.key === selectedTerm);
       setWrongMsg(
         `Chưa đúng vị trí của ${term?.en} (${term?.vi})! Hãy quan sát góc vuông và góc nhọn α trên hình.`

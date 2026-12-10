@@ -4,6 +4,7 @@ import * as React from "react";
 import { BookOpen, CheckCircle2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { MathText } from "@/components/math/MathText";
+import { gameSound } from "@/lib/audio/game-sound";
 import { cn } from "@/lib/utils";
 
 interface ClassifyItem {
@@ -43,12 +44,14 @@ export function DragClassifyWarmup({ onComplete }: DragClassifyWarmupProps) {
     if (!item) return;
 
     if (item.group === targetGroup) {
+      gameSound.playMatch();
       const next = { ...placed, [itemId]: targetGroup };
       setPlaced(next);
       setWrongMsg(null);
       const nextRem = ITEMS.find((i) => !next[i.id]);
       setSelectedId(nextRem?.id ?? null);
     } else {
+      gameSound.playWrong();
       setWrongMsg(
         targetGroup === "simplified"
           ? `${item.label} vẫn còn chứa thừa số chính phương trong dấu căn — chưa rút gọn tối giản!`

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { CheckCircle2 } from "lucide-react";
+import { gameSound } from "@/lib/audio/game-sound";
 import { cn } from "@/lib/utils";
 
 interface MatchPairsWidgetProps {
@@ -33,6 +34,7 @@ export function MatchPairsWidget({
     if (!selectedLeft || disabled) return;
     const expected = pairs.find((p) => p.left === selectedLeft)?.right;
     if (expected === rightText) {
+      gameSound.playMatch();
       const next = [...matchedLefts, selectedLeft];
       setMatchedLefts(next);
       setSelectedLeft(null);
@@ -40,6 +42,7 @@ export function MatchPairsWidget({
         onComplete(!hadMistake);
       }
     } else {
+      gameSound.playWrong();
       setHadMistake(true);
       setWrongFlash(rightText);
       window.setTimeout(() => setWrongFlash(null), 500);
@@ -61,7 +64,10 @@ export function MatchPairsWidget({
                 key={p.left}
                 type="button"
                 disabled={disabled || isMatched}
-                onClick={() => setSelectedLeft(p.left)}
+                onClick={() => {
+                  gameSound.playClick();
+                  setSelectedLeft(p.left);
+                }}
                 className={cn(
                   "flex w-full items-center justify-between rounded-xl border px-2.5 py-2.5 text-left text-xs font-medium transition-all sm:px-3.5 sm:py-3 sm:text-sm",
                   isMatched

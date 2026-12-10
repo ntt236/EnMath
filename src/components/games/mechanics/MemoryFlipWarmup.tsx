@@ -3,6 +3,7 @@
 import * as React from "react";
 import { CheckCircle2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { gameSound } from "@/lib/audio/game-sound";
 import { cn } from "@/lib/utils";
 
 interface MemoryCard {
@@ -60,6 +61,7 @@ export function MemoryFlipWarmup({ onComplete }: MemoryFlipWarmupProps) {
       return;
     }
 
+    gameSound.playFlip();
     const nextFlipped = [...flippedIds, card.id];
     setFlippedIds(nextFlipped);
 
@@ -71,6 +73,7 @@ export function MemoryFlipWarmup({ onComplete }: MemoryFlipWarmupProps) {
 
       if (c1 && c2 && c1.pairId === c2.pairId) {
         window.setTimeout(() => {
+          gameSound.playMatch();
           setMatchedPairs((prev) => [...prev, c1.pairId]);
           setLastMatchedMsg(
             `Chúc mừng! Khớp cặp ${c1.label} ↔ ${c2.label} (+10 điểm)`
@@ -80,6 +83,7 @@ export function MemoryFlipWarmup({ onComplete }: MemoryFlipWarmupProps) {
         }, 420);
       } else {
         window.setTimeout(() => {
+          gameSound.playWrong();
           setFlippedIds([]);
           setLocking(false);
         }, 780);

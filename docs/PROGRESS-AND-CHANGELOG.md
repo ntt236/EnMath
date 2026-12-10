@@ -586,6 +586,14 @@
   - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx): Đổi 4 nút `Chương 1..4` sang `grid-cols-4 gap-1.5` (nằm trọn 1 hàng trên mobile) và 3 pill thống kê (`72 từ IPA`, `X/16 bài tập`, `X/12 huy hiệu`) sang `grid-cols-3 gap-1.5` (nằm trọn 1 hàng cân đối trên mobile).
   - [StudentHeader.tsx](file:///d:/Study-math/src/components/layout/StudentHeader.tsx) & [page.tsx](file:///d:/Study-math/src/app/page.tsx): Hiển thị nhãn **`Math 9 Bilingual`** cạnh logo trường trên màn hình mobile (`< sm`).
 
+### [LOG-086] Tích hợp hệ thống âm thanh kịch tính Web Audio API (Nhạc nền BGM + Bộ SFX Combo) cho toàn bộ 12 Mini-Games
+- **Thay đổi:**
+  - Tạo engine âm thanh thuần Web Audio API (`0 KB` tải mạng, độ trễ `0ms`, không phụ thuộc file ngoài) tại [game-sound.ts](file:///d:/Study-math/src/lib/audio/game-sound.ts):
+    - **Nhạc nền kịch tính 124 BPM (`startBgm`/`stopBgm`):** Vòng lặp hòa âm kiểu Kahoot/Quizizz (bass + synth nhẹ + hi-hat giữ nhịp), tự bật khi bấm `START`, tự tắt khi kết thúc/rời màn chơi hoặc ẩn tab trình duyệt.
+    - **Bộ SFX đầy đủ:** Khởi động (`playStart`), chọn đúng tăng tông theo chuỗi combo (`playCorrect(streak)` kèm hiệu ứng overtone khi chuỗi ≥ 3 + badge `🔥 xN`), chọn sai (`playWrong`), lật thẻ (`playFlip`), ghép cặp/kéo thả đúng (`playMatch`), vòng quay chậm dần theo gia tốc (`playWheelSpin`), kèn chiến thắng khi đạt huy hiệu (`playVictory`) và giai điệu động viên (`playComplete`).
+    - Lưu tùy chọn bật/tắt riêng cho **Nhạc nền** và **SFX** trong `localStorage`.
+  - Tích hợp toàn diện vào [GameShell.tsx](file:///d:/Study-math/src/components/games/GameShell.tsx) (thêm 2 nút bật/tắt `Nhạc` & `SFX` trên thanh HUD + hiển thị chuỗi `🔥 x2+`) cùng đủ 6 cơ chế tương tác: [SpinWheelSvg.tsx](file:///d:/Study-math/src/components/games/mechanics/SpinWheelSvg.tsx), [MemoryFlipWarmup.tsx](file:///d:/Study-math/src/components/games/mechanics/MemoryFlipWarmup.tsx), [MatchPairsWidget.tsx](file:///d:/Study-math/src/components/games/mechanics/MatchPairsWidget.tsx), [DragClassifyWarmup.tsx](file:///d:/Study-math/src/components/games/mechanics/DragClassifyWarmup.tsx), [TrigSideMatchWarmup.tsx](file:///d:/Study-math/src/components/games/mechanics/TrigSideMatchWarmup.tsx) và [EquationPuzzleWidget.tsx](file:///d:/Study-math/src/components/games/mechanics/EquationPuzzleWidget.tsx).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

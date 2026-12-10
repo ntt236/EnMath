@@ -3,6 +3,7 @@
 import * as React from "react";
 import { RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { gameSound } from "@/lib/audio/game-sound";
 
 interface SpinWheelSvgProps {
   mode: "cube" | "trig";
@@ -66,6 +67,7 @@ export function SpinWheelSvg({
 
     setSpinning(true);
     setRotation(nextRotation);
+    gameSound.playWheelSpin(1220);
 
     window.setTimeout(() => {
       setSpinning(false);

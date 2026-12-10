@@ -132,12 +132,12 @@ export function GamifiedLandingClient({
   };
 
   return (
-    <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-4 pb-12 pt-5 xl:max-w-6xl">
+    <main className="relative z-10 mx-auto w-full max-w-4xl flex-1 px-3 pb-10 pt-3.5 sm:px-4 sm:pb-12 sm:pt-5 xl:max-w-6xl">
       {/* ================================================================
           POP-EDTECH HERO BANNER (CUSTOM ILLUSTRATED BACKDROP + 4-TRACK GRID)
       ================================================================ */}
       <section
-        className="relative overflow-hidden rounded-3xl border-2 border-slate-900 px-5 pb-0 pt-4 shadow-[6px_6px_0px_#1E1B4B] lg:pt-0"
+        className="relative overflow-hidden rounded-2xl border-2 border-slate-900 px-3.5 pb-3 pt-3.5 shadow-[4px_4px_0px_#1E1B4B] sm:rounded-3xl sm:px-5 sm:pb-0 sm:pt-4 sm:shadow-[6px_6px_0px_#1E1B4B] lg:pt-0"
         style={{
           backgroundColor: "#7C3AED",
           backgroundImage: 'url("/images/banner-bg.webp?v=1")',
@@ -147,20 +147,20 @@ export function GamifiedLandingClient({
         }}
       >
         {/* Strict 3-track (lg 1024px max-w-4xl) / 4-track (xl max-w-6xl) CSS Grid: guaranteed ZERO overlapping columns */}
-        <div className="relative z-10 grid grid-cols-1 items-center gap-4 lg:grid-cols-[198px_minmax(0,1fr)_268px] lg:gap-4 xl:grid-cols-[262px_minmax(0,1fr)_94px_282px] xl:gap-3.5">
-          {/* Track 1: Large Hero Students + Rocket filling full Banner height (top & flush bottom) */}
+        <div className="relative z-10 grid grid-cols-1 items-center gap-2.5 sm:gap-4 lg:grid-cols-[198px_minmax(0,1fr)_268px] lg:gap-4 xl:grid-cols-[262px_minmax(0,1fr)_94px_282px] xl:gap-3.5">
+          {/* Track 1: Compact on mobile so login card stays above fold; full Banner height on desktop */}
           <div className="order-2 flex items-end justify-center self-stretch lg:order-1 lg:justify-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/hero-students.png?v=4"
               alt="Học sinh THCS Nguyễn Phú Hường học Toán 9 Song Ngữ"
-              className="-mb-1 h-auto w-64 object-contain mix-blend-normal drop-shadow-md sm:w-72 lg:-ml-2 lg:w-[206px] lg:max-w-none xl:-ml-2 xl:w-[270px]"
+              className="h-auto w-36 object-contain mix-blend-normal drop-shadow-md sm:w-48 lg:-mb-1 lg:-ml-2 lg:w-[206px] lg:max-w-none xl:-ml-2 xl:w-[270px]"
             />
           </div>
 
           {/* Track 2: High-Contrast Bilingual Headline + Subtitle + 3 Balanced Feature Pills */}
-          <div className="order-1 min-w-0 space-y-3 py-2 text-center lg:order-2 lg:py-6 lg:text-left">
-            <h1 className="text-[26px] font-black leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_0_rgba(15,23,42,0.92)] sm:text-[28px] lg:text-[26px] xl:text-[30px]">
+          <div className="order-1 min-w-0 space-y-2 py-0.5 text-center sm:space-y-3 sm:py-2 lg:order-2 lg:py-6 lg:text-left">
+            <h1 className="text-[22px] font-black leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_0_rgba(15,23,42,0.92)] sm:text-[28px] lg:text-[26px] xl:text-[30px]">
               <span className="xl:whitespace-nowrap">
                 Chinh phục Toán 9 bằng
               </span>
@@ -173,22 +173,22 @@ export function GamifiedLandingClient({
               </span>
             </h1>
 
-            <p className="mx-auto max-w-[390px] text-xs font-medium leading-relaxed text-white/95 drop-shadow-[0_1px_2px_rgba(15,23,42,0.45)] sm:text-sm lg:mx-0">
+            <p className="mx-auto max-w-[390px] text-[12px] font-medium leading-snug text-white/95 drop-shadow-[0_1px_2px_rgba(15,23,42,0.45)] sm:text-sm sm:leading-relaxed lg:mx-0">
               Luyện từ vựng IPA, lý thuyết song ngữ, làm bài tập &amp; mini-game củng cố
             </p>
 
             {/* 3 Pop-EdTech Feature Pills with crisp WCAG dark-stroke Lucide icons */}
             <div className="flex flex-wrap items-center justify-center gap-1.5 pt-0.5 lg:justify-start xl:flex-nowrap">
-              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#93C5FD] px-2 py-1 text-[11px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A]">
-                <Volume2 className="h-3.5 w-3.5 shrink-0 stroke-[2.4] text-slate-900" aria-hidden="true" />
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#93C5FD] px-2 py-0.5 text-[10.5px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:py-1 sm:text-[11px]">
+                <Volume2 className="h-3 w-3 shrink-0 stroke-[2.4] text-slate-900 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 Phát âm IPA
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#FDE047] px-2 py-1 text-[11px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A]">
-                <Ruler className="h-3.5 w-3.5 shrink-0 stroke-[2.4] text-slate-900" aria-hidden="true" />
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#FDE047] px-2 py-0.5 text-[10.5px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:py-1 sm:text-[11px]">
+                <Ruler className="h-3 w-3 shrink-0 stroke-[2.4] text-slate-900 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 Lý thuyết Song ngữ
               </span>
-              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#F0ABFC] px-2 py-1 text-[11px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A]">
-                <Gamepad2 className="h-3.5 w-3.5 shrink-0 stroke-[2.4] text-slate-900" aria-hidden="true" />
+              <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#F0ABFC] px-2 py-0.5 text-[10.5px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:py-1 sm:text-[11px]">
+                <Gamepad2 className="h-3 w-3 shrink-0 stroke-[2.4] text-slate-900 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                 Mini-Game Toán
               </span>
             </div>
@@ -206,7 +206,7 @@ export function GamifiedLandingClient({
           </div>
 
           {/* Track 4: Coral-Header Neo-Brutalist "Vào lớp học" Card (2-Step, No PIN) */}
-          <div className="order-3 mx-auto w-full max-w-[340px] py-4 lg:order-3 lg:mx-0 lg:max-w-none lg:py-5 xl:order-4">
+          <div className="order-3 mx-auto w-full max-w-[340px] pb-1 pt-0.5 sm:py-4 lg:order-3 lg:mx-0 lg:max-w-none lg:py-5 xl:order-4">
             <div
               ref={gateRef}
               className={cn(
@@ -289,19 +289,19 @@ export function GamifiedLandingClient({
                   <img
                     src={`/images/chapters/chapter-${ch.chapter_number}.png?v=3`}
                     alt={`Chương ${roman}: ${ch.title_vi}`}
-                    className="mx-auto mb-3.5 h-28 w-28 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+                    className="mx-auto mb-3 h-20 w-20 object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105 sm:mb-3.5 sm:h-28 sm:w-28"
                   />
 
-                  <h3 className="min-h-[52px] text-[13px] font-extrabold uppercase leading-snug tracking-tight text-slate-900">
+                  <h3 className="text-[13px] font-extrabold uppercase leading-snug tracking-tight text-slate-900 sm:min-h-[52px]">
                     CHƯƠNG {roman}: {ch.title_vi}
                   </h3>
-                  <p className="mt-1 line-clamp-2 min-h-[32px] text-xs font-medium text-slate-600">
+                  <p className="mt-1 line-clamp-2 text-xs font-medium text-slate-600 sm:min-h-[32px]">
                     {ch.title_en}
                   </p>
                 </div>
 
                 {/* Bottom: Bold Full-Width Action Button */}
-                <div className="mt-5">
+                <div className="mt-4 sm:mt-5">
                   <div
                     className={cn(
                       "flex items-center justify-center gap-1.5 px-3 text-xs shadow-sm transition-all",

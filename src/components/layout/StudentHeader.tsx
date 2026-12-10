@@ -38,14 +38,14 @@ export function StudentHeader({
 
   return (
     <header
-      className="sticky top-0 z-30 h-16 w-full border-b-2 border-slate-900 text-white"
+      className="sticky top-0 z-30 h-14 w-full border-b-2 border-slate-900 text-white sm:h-16"
       style={{
         backgroundImage:
           "linear-gradient(90deg, #1D4ED8 0%, #4338CA 50%, #7E22CE 100%)",
       }}
     >
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
-        <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
+      <div className="mx-auto flex h-full max-w-4xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-4 xl:max-w-6xl">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
           {focusLocked ? (
             <div
               title="Đang làm bài tập — Nộp bài để rời khỏi trang"
@@ -74,9 +74,9 @@ export function StudentHeader({
           ) : (
             <Link
               href="/courses"
-              className="flex min-w-0 items-center gap-2.5 py-0.5 transition-opacity hover:opacity-95 sm:gap-3"
+              className="flex min-w-0 items-center gap-2 py-0.5 transition-opacity hover:opacity-95 sm:gap-3"
             >
-              <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border-2 border-slate-900 bg-white p-0.5 sm:h-10 sm:w-10">
+              <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-slate-900 bg-white p-0.5 sm:h-10 sm:w-10">
                 <Image
                   src="/assets/logos/school-logo.jpg"
                   alt="Logo Trường THCS Nguyễn Phú Hường"
@@ -87,8 +87,9 @@ export function StudentHeader({
                 />
               </div>
               <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
-                <span className="truncate text-sm font-extrabold tracking-tight text-white sm:text-base">
-                  Toán 9 Song Ngữ
+                <span className="truncate text-[13px] font-extrabold tracking-tight text-white sm:text-base">
+                  <span className="sm:hidden">Math 9 Bilingual</span>
+                  <span className="hidden sm:inline">Toán 9 Song Ngữ</span>
                   <span className="hidden md:inline">
                     {" "}
                     • THCS Nguyễn Phú Hường
@@ -126,11 +127,11 @@ export function StudentHeader({
           )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <div className="flex items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-white px-2.5 py-1 text-[11px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:px-3 sm:text-xs">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 rounded-xl border-2 border-slate-900 bg-white px-2 py-1 text-[11px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:gap-1.5 sm:px-3 sm:text-xs">
             <span className="shrink-0 text-[#1D4ED8]">Lớp {className}</span>
             <span className="text-slate-300">•</span>
-            <span className="max-w-[90px] truncate text-slate-900 sm:max-w-[180px]">
+            <span className="max-w-[74px] truncate text-slate-900 sm:max-w-[180px]">
               {studentName}
             </span>
           </div>

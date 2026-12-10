@@ -574,6 +574,18 @@
   - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx): Lược bỏ hoàn toàn nhãn số bài học (`X bài học`), dòng `0/X bài hoàn thành` và thanh progress trên 4 thẻ Chương ở màn hình chưa đăng nhập (`/`), chỉ giữ huy hiệu tròn chương, tên chương song ngữ và nút **`Vào học ngay →`**.
 - **Kiểm chứng Chrome DevTools thực tế (`1440×900`):** PASS 100% — trên `/`, cả 4 thẻ Chương thẳng hàng tuyệt đối (`height: 315.6px`, `0` nhãn số bài/tiến độ, vừa khít `1440×900`); trên `/courses`, ảnh bài học phủ trọn `354.8×353.6px` đúng bằng bề ngang thẻ (`allFullBleed = true`, tỷ lệ `1:1` không méo), `0` lỗi Console/404.
 
+### [LOG-084] Tối ưu hóa toàn diện giao diện Mobile (`375×812` & `390×844`) cho Trang chủ `/` và `/courses`
+- **Thay đổi:**
+  - [page.tsx](file:///d:/Study-math/src/app/page.tsx) & [StudentHeader.tsx](file:///d:/Study-math/src/components/layout/StudentHeader.tsx): Thu gọn Topbar mobile xuống `h-14`, logo `32×32px`, tiêu đề `13px` không bị cắt và rút gọn nút bên phải trên mobile thành `Giáo viên →` (`sm:` giữ nguyên `Giáo viên đăng nhập →`), chừa khoảng thoáng `> 110px` trên màn hình `375px`.
+  - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx): Thu nhỏ ảnh 2 học sinh trên mobile từ `256px` xuống `144px` (`w-36 sm:w-48`), gọn nhịp chữ/pill (`22px`) và icon 4 thẻ Chương (`w-20 h-20`) để toàn bộ Hero Banner cùng nút **`Bắt đầu học ngay 🚀`** hiển thị trọn ngay màn hình đầu tiên không cần cuộn (`bottom: 642.5px <= 812px`).
+  - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx): Thu gọn logo tròn Chương trong Banner xuống `68×68px` trên mobile (`sm:h-28 sm:w-28`) để tiêu đề Chương thoáng rộng hơn, giữ ảnh bài học tràn viền `1:1`.
+- **Kiểm chứng Chrome DevTools thực tế (`375×812` & `390×844`):** PASS 100% — `"Toán 9 Song Ngữ"` không bị tràn/cắt (`truncated = false`, cách nút `110px–125px`), nút `Bắt đầu học ngay` nằm trọn trên màn hình đầu tiên, `scrollWidth === innerWidth` (`0` tràn ngang), `0` lỗi Console/404.
+
+### [LOG-085] Gộp 4 nút Chương & 3 pill thống kê thành 2 hàng gọn trên mobile + đổi nhãn logo mobile sang `Math 9 Bilingual`
+- **Thay đổi:**
+  - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx): Đổi 4 nút `Chương 1..4` sang `grid-cols-4 gap-1.5` (nằm trọn 1 hàng trên mobile) và 3 pill thống kê (`72 từ IPA`, `X/16 bài tập`, `X/12 huy hiệu`) sang `grid-cols-3 gap-1.5` (nằm trọn 1 hàng cân đối trên mobile).
+  - [StudentHeader.tsx](file:///d:/Study-math/src/components/layout/StudentHeader.tsx) & [page.tsx](file:///d:/Study-math/src/app/page.tsx): Hiển thị nhãn **`Math 9 Bilingual`** cạnh logo trường trên màn hình mobile (`< sm`).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

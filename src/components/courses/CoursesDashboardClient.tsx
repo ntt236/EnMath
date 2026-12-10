@@ -202,13 +202,13 @@ export function CoursesDashboardClient({
 
       <main className="relative z-10 mx-auto w-full max-w-4xl px-4 pb-16 pt-5 xl:max-w-6xl">
         {/* ================================================================
-            1. SEPARATED TOP UTILITY ROW: 4 CHAPTER TABS + 3 STAT PILLS
+            1. SEPARATED TOP UTILITY ROW: 4 CHAPTER TABS (1 ROW) + 3 STAT PILLS (1 ROW)
         ================================================================ */}
-        <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
+        <div className="flex flex-col justify-between gap-2 sm:gap-3 lg:flex-row lg:items-center">
           <div
             role="tablist"
             aria-label="Chọn chương học"
-            className="flex flex-wrap items-center gap-2"
+            className="grid grid-cols-4 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2"
           >
             {chapters.map((ch) => {
               const isSelected =
@@ -221,7 +221,7 @@ export function CoursesDashboardClient({
                   aria-selected={isSelected}
                   onClick={() => setSelectedChapterNum(ch.chapter_number)}
                   className={cn(
-                    "rounded-xl border-2 border-slate-900 px-4 py-1.5 text-xs font-extrabold transition-all sm:text-sm",
+                    "whitespace-nowrap rounded-xl border-2 border-slate-900 px-1.5 py-1.5 text-center text-[11px] font-extrabold transition-all sm:px-4 sm:text-sm",
                     isSelected
                       ? "bg-[#FCD34D] text-slate-950 shadow-[2px_2px_0px_#0F172A]"
                       : "bg-white/95 text-slate-800 hover:-translate-y-0.5 hover:bg-white"
@@ -233,22 +233,22 @@ export function CoursesDashboardClient({
             })}
           </div>
 
-          {/* 3 Compact Pastel Stat Pills */}
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-900 bg-[#EAF2FF] px-3 py-1 text-xs font-extrabold text-slate-900 shadow-[2px_2px_0px_#0F172A]">
-              <BookOpen className="h-3.5 w-3.5 text-[#356CE0]" />
+          {/* 3 Compact Pastel Stat Pills on 1 clean row */}
+          <div className="grid grid-cols-3 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:gap-2">
+            <span className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#EAF2FF] px-1.5 py-1 text-[10.5px] font-extrabold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:gap-1.5 sm:px-3 sm:text-xs">
+              <BookOpen className="h-3 w-3 shrink-0 text-[#356CE0] sm:h-3.5 sm:w-3.5" />
               <span className="font-mono tabular-nums">{totalVocab}</span>
               <span>từ IPA</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-900 bg-[#FEF6D6] px-3 py-1 text-xs font-extrabold text-slate-900 shadow-[2px_2px_0px_#0F172A]">
-              <ClipboardCheck className="h-3.5 w-3.5 text-[#C87F24]" />
+            <span className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#FEF6D6] px-1.5 py-1 text-[10.5px] font-extrabold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:gap-1.5 sm:px-3 sm:text-xs">
+              <ClipboardCheck className="h-3 w-3 shrink-0 text-[#C87F24] sm:h-3.5 sm:w-3.5" />
               <span className="font-mono tabular-nums">
                 {completedUnits}/{totalUnits}
               </span>
               <span>bài tập</span>
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-slate-900 bg-[#F3E8FF] px-3 py-1 text-xs font-extrabold text-slate-900 shadow-[2px_2px_0px_#0F172A]">
-              <Award className="h-3.5 w-3.5 text-[#844BD2]" />
+            <span className="inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-full border-2 border-slate-900 bg-[#F3E8FF] px-1.5 py-1 text-[10.5px] font-extrabold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:gap-1.5 sm:px-3 sm:text-xs">
+              <Award className="h-3 w-3 shrink-0 text-[#844BD2] sm:h-3.5 sm:w-3.5" />
               <span className="font-mono tabular-nums">
                 {totalBadges}/{Math.max(12, totalGames)}
               </span>
@@ -266,9 +266,9 @@ export function CoursesDashboardClient({
             className="mt-4 flex flex-col items-start justify-between gap-5 rounded-3xl border-2 border-slate-900 px-5 py-5 text-white shadow-[5px_5px_0px_#0F172A] sm:px-7 md:flex-row md:items-center"
             style={{ backgroundImage: activeTheme.bannerGradient }}
           >
-            {/* Left: Large Round Chapter Logo (112x112) + Bilingual Chapter Title */}
-            <div className="flex items-center gap-4 sm:gap-5">
-              <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full border-[3px] border-slate-900 bg-white p-1 shadow-[3px_3px_0px_#0F172A] sm:h-28 sm:w-28">
+            {/* Left: Large Round Chapter Logo (112x112 on sm+, compact 68px on mobile) + Bilingual Chapter Title */}
+            <div className="flex items-center gap-3.5 sm:gap-5">
+              <div className="relative flex h-[68px] w-[68px] shrink-0 items-center justify-center rounded-full border-[3px] border-slate-900 bg-white p-1 shadow-[3px_3px_0px_#0F172A] sm:h-28 sm:w-28">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={`/images/chapters/chapter-${activeChapter.chapter_number}.png?v=4`}

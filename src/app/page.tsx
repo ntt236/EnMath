@@ -121,15 +121,15 @@ export default async function HomePage() {
 
       {/* Pop-EdTech Gradient Topbar */}
       <header
-        className="relative z-20 h-16 w-full border-b-2 border-slate-900 text-white"
+        className="relative z-20 h-14 w-full border-b-2 border-slate-900 text-white sm:h-16"
         style={{
           backgroundImage:
             "linear-gradient(90deg, #1D4ED8 0%, #4338CA 50%, #7E22CE 100%)",
         }}
       >
-        <div className="mx-auto flex h-full max-w-4xl items-center justify-between gap-3 px-4 xl:max-w-6xl">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-slate-900 bg-white p-0.5">
+        <div className="mx-auto flex h-full max-w-4xl items-center justify-between gap-2 px-3 sm:gap-3 sm:px-4 xl:max-w-6xl">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            <div className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full border-2 border-slate-900 bg-white p-0.5 sm:h-10 sm:w-10">
               <Image
                 src="/assets/logos/school-logo.jpg"
                 alt="Logo Trường THCS Nguyễn Phú Hường"
@@ -140,8 +140,9 @@ export default async function HomePage() {
               />
             </div>
             <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
-              <span className="truncate text-sm font-extrabold tracking-tight text-white sm:text-base">
-                Toán 9 Song Ngữ
+              <span className="truncate text-[13px] font-extrabold tracking-tight text-white sm:text-base">
+                <span className="sm:hidden">Math 9 Bilingual</span>
+                <span className="hidden sm:inline">Toán 9 Song Ngữ</span>
                 <span className="hidden md:inline">
                   {" "}
                   • THCS Nguyễn Phú Hường
@@ -155,10 +156,11 @@ export default async function HomePage() {
 
           <Link
             href="/teacher/login"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#9333EA] px-3.5 py-1.5 text-xs font-bold text-white shadow-[3px_3px_0px_#0F172A] transition-all hover:bg-[#7E22CE] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:px-4 sm:text-sm"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl border-2 border-slate-900 bg-[#9333EA] px-2.5 py-1 text-xs font-bold text-white shadow-[2px_2px_0px_#0F172A] transition-all hover:bg-[#7E22CE] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:gap-1.5 sm:px-4 sm:py-1.5 sm:text-sm sm:shadow-[3px_3px_0px_#0F172A]"
           >
-            <span>Giáo viên đăng nhập</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <span className="sm:hidden">Giáo viên</span>
+            <span className="hidden sm:inline">Giáo viên đăng nhập</span>
+            <ArrowRight className="h-3.5 w-3.5 shrink-0" />
           </Link>
         </div>
       </header>

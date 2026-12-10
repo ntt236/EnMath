@@ -11,6 +11,7 @@ import {
   ClipboardCheck,
   FileText,
   Gamepad2,
+  Lock,
   Zap,
 } from "lucide-react";
 import { StudentHeader } from "@/components/layout/StudentHeader";
@@ -29,6 +30,9 @@ export interface DashboardLessonItem {
   exerciseStatus: "done" | "in_progress" | "not_started";
   gamePlayed: boolean;
   hasBadge: boolean;
+  isUnlocked: boolean;
+  prerequisiteLessonNumber: number | null;
+  prerequisiteChapterNumber: number | null;
 }
 
 export interface DashboardChapterItem {
@@ -37,6 +41,8 @@ export interface DashboardChapterItem {
   title_vi: string;
   title_en: string;
   cover_image_url: string;
+  isUnlocked: boolean;
+  prerequisiteChapterNumber: number | null;
   lessons: DashboardLessonItem[];
 }
 
@@ -50,6 +56,13 @@ interface CoursesDashboardClientProps {
   totalGames: number;
   chapters: DashboardChapterItem[];
   initialChapterNumber?: number;
+  activeUnlockedLesson?: {
+    slug: string;
+    lesson_number: number;
+    title_vi: string;
+    chapter_number: number;
+  } | null;
+  lockedLessonNumber?: number;
 }
 
 const ROMAN_CHAPTER: Record<number, string> = {
@@ -138,6 +151,8 @@ export function CoursesDashboardClient({
   totalGames,
   chapters,
   initialChapterNumber,
+  activeUnlockedLesson = null,
+  lockedLessonNumber,
 }: CoursesDashboardClientProps) {
   const [selectedChapterNum, setSelectedChapterNum] = React.useState<number>(
     () => {
@@ -172,13 +187,15 @@ export function CoursesDashboardClient({
       ? Math.round((chapterLessonsDone / chapterLessonsTotal) * 100)
       : 0;
 
-  // Smart quick-resume lesson button: prioritize in-progress lesson, then first not-started, else first lesson
+  // Smart quick-resume lesson button: prioritize unlocked in-progress lesson, then first unlocked not-started, else first unlocked
   const nextLesson = React.useMemo(() => {
     if (!activeChapter || activeChapter.lessons.length === 0) return null;
+    const unlockedLessons = activeChapter.lessons.filter((l) => l.isUnlocked);
+    if (unlockedLessons.length === 0) return null;
     return (
-      activeChapter.lessons.find((l) => l.exerciseStatus === "in_progress") ??
-      activeChapter.lessons.find((l) => l.exerciseStatus === "not_started") ??
-      activeChapter.lessons[0]
+      unlockedLessons.find((l) => l.exerciseStatus === "in_progress") ??
+      unlockedLessons.find((l) => l.exerciseStatus === "not_started") ??
+      unlockedLessons[0]
     );
   }, [activeChapter]);
 
@@ -201,6 +218,27 @@ export function CoursesDashboardClient({
       <StudentHeader studentName={studentName} className={className} />
 
       <main className="relative z-10 mx-auto w-full max-w-4xl px-4 pb-16 pt-5 xl:max-w-6xl">
+        {/* Redirect Lock Notice if student tried to jump ahead via URL */}
+        {lockedLessonNumber && activeUnlockedLesson && (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-slate-900 bg-[#FEF9C3] px-4 py-2.5 text-xs font-bold text-slate-900 shadow-[3px_3px_0px_#0F172A] sm:text-sm">
+            <span className="inline-flex items-center gap-2">
+              <Lock className="h-4 w-4 shrink-0 text-amber-700" />
+              <span>
+                Bài {lockedLessonNumber} hiện đang khóa. Em hãy hoàn thành{" "}
+                <strong>Bài {activeUnlockedLesson.lesson_number}</strong> theo
+                đúng thứ tự để mở khóa nhé!
+              </span>
+            </span>
+            <Link
+              href={`/lessons/${activeUnlockedLesson.slug}`}
+              className="inline-flex items-center gap-1 rounded-lg border-2 border-slate-900 bg-white px-3 py-1 text-xs font-extrabold text-slate-900 hover:bg-slate-50"
+            >
+              <span>Vào Bài {activeUnlockedLesson.lesson_number}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        )}
+
         {/* ================================================================
             1. SEPARATED TOP UTILITY ROW: 4 CHAPTER TABS (1 ROW) + 3 STAT PILLS (1 ROW)
         ================================================================ */}
@@ -213,6 +251,7 @@ export function CoursesDashboardClient({
             {chapters.map((ch) => {
               const isSelected =
                 ch.chapter_number === activeChapter?.chapter_number;
+              const isChLocked = !ch.isUnlocked;
               return (
                 <button
                   key={ch.id}
@@ -221,13 +260,20 @@ export function CoursesDashboardClient({
                   aria-selected={isSelected}
                   onClick={() => setSelectedChapterNum(ch.chapter_number)}
                   className={cn(
-                    "whitespace-nowrap rounded-xl border-2 border-slate-900 px-1.5 py-1.5 text-center text-[11px] font-extrabold transition-all sm:px-4 sm:text-sm",
+                    "inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-xl border-2 border-slate-900 px-1.5 py-1.5 text-center text-[11px] font-extrabold transition-all sm:px-4 sm:text-sm",
                     isSelected
-                      ? "bg-[#FCD34D] text-slate-950 shadow-[2px_2px_0px_#0F172A]"
-                      : "bg-white/95 text-slate-800 hover:-translate-y-0.5 hover:bg-white"
+                      ? isChLocked
+                        ? "bg-slate-200 text-slate-800 shadow-[2px_2px_0px_#0F172A]"
+                        : "bg-[#FCD34D] text-slate-950 shadow-[2px_2px_0px_#0F172A]"
+                      : isChLocked
+                        ? "bg-slate-100/90 text-slate-500 hover:bg-slate-200/80"
+                        : "bg-white/95 text-slate-800 hover:-translate-y-0.5 hover:bg-white"
                   )}
                 >
-                  Chương {ch.chapter_number}
+                  {isChLocked && (
+                    <Lock className="h-3 w-3 shrink-0 text-slate-500 sm:h-3.5 sm:w-3.5" />
+                  )}
+                  <span>Chương {ch.chapter_number}</span>
                 </button>
               );
             })}
@@ -293,9 +339,24 @@ export function CoursesDashboardClient({
               </div>
             </div>
 
-            {/* Right: Soft Yellow Quick-Continue CTA + Chapter Progress Card */}
+            {/* Right: Soft Yellow Quick-Continue CTA (or Jump-to-Active if Chapter Locked) + Chapter Progress Card */}
             <div className="flex w-full shrink-0 flex-col gap-2.5 md:w-64">
-              {nextLesson && (
+              {!activeChapter.isUnlocked && activeUnlockedLesson ? (
+                <Link
+                  href={`/lessons/${activeUnlockedLesson.slug}`}
+                  className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#FCD34D] px-4 text-xs font-extrabold text-slate-950 shadow-[3px_3px_0px_#0F172A] transition-all hover:bg-[#FDE047] sm:text-sm"
+                >
+                  <Lock className="h-3.5 w-3.5 shrink-0" />
+                  <span>
+                    Làm tiếp Bài{" "}
+                    {String(activeUnlockedLesson.lesson_number).padStart(
+                      2,
+                      "0"
+                    )}
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0" />
+                </Link>
+              ) : nextLesson ? (
                 <Link
                   href={`/lessons/${nextLesson.slug}`}
                   className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#FCD34D] px-4 text-sm font-extrabold text-slate-950 shadow-[3px_3px_0px_#0F172A] transition-all hover:bg-[#FDE047] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
@@ -309,11 +370,15 @@ export function CoursesDashboardClient({
                   </span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-              )}
+              ) : null}
 
               <div className="rounded-xl border-2 border-slate-900/80 bg-slate-950/20 px-3.5 py-2.5 backdrop-blur-sm">
                 <div className="flex items-center justify-between text-xs font-bold text-white">
-                  <span>Tiến độ chương này:</span>
+                  <span>
+                    {activeChapter.isUnlocked
+                      ? "Tiến độ chương này:"
+                      : `Khóa · Xong Chương ${activeChapter.prerequisiteChapterNumber ?? activeChapter.chapter_number - 1}`}
+                  </span>
                   <span className="font-mono text-[#FEF08A] tabular-nums">
                     {chapterLessonsDone}/{chapterLessonsTotal} bài
                   </span>
@@ -329,6 +394,39 @@ export function CoursesDashboardClient({
           </section>
         )}
 
+        {/* Explicit Lock Explanation Banner when previewing a locked Chapter */}
+        {activeChapter && !activeChapter.isUnlocked && (
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-slate-900 bg-white/95 px-4 py-3 text-xs font-bold text-slate-800 shadow-[3px_3px_0px_#0F172A] sm:text-sm">
+            <span className="inline-flex items-center gap-2">
+              <Lock className="h-4 w-4 shrink-0 text-slate-600" />
+              <span>
+                Chương {activeChapter.chapter_number} chưa mở khóa — Em cần hoàn
+                thành toàn bộ các bài học ở{" "}
+                <strong>
+                  Chương{" "}
+                  {activeChapter.prerequisiteChapterNumber ??
+                    activeChapter.chapter_number - 1}
+                </strong>{" "}
+                trước khi sang chương mới.
+              </span>
+            </span>
+            {activeUnlockedLesson && (
+              <button
+                type="button"
+                onClick={() =>
+                  setSelectedChapterNum(activeUnlockedLesson.chapter_number)
+                }
+                className="inline-flex items-center gap-1 rounded-xl border-2 border-slate-900 bg-[#FCD34D] px-3 py-1 text-xs font-extrabold text-slate-950 hover:bg-[#FDE047]"
+              >
+                <span>
+                  Về Chương {activeUnlockedLesson.chapter_number}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+        )}
+
         {/* ================================================================
             3. LESSON CARDS WITH LARGE CENTERED LESSON ARTWORK & SOFT TONES
         ================================================================ */}
@@ -336,36 +434,47 @@ export function CoursesDashboardClient({
           <section className="mt-6">
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {activeChapter.lessons.map((lesson) => {
-                const isDone = lesson.exerciseStatus === "done";
-                const isInProgress = lesson.exerciseStatus === "in_progress";
+                const isLessonLocked = !lesson.isUnlocked;
+                const isDone = !isLessonLocked && lesson.exerciseStatus === "done";
+                const isInProgress =
+                  !isLessonLocked && lesson.exerciseStatus === "in_progress";
                 const hasStarted = isDone || isInProgress || lesson.gamePlayed;
 
-                const cardSurface = isDone
-                  ? "bg-[#F4FCF8]"
-                  : isInProgress
-                    ? "bg-[#FFFDF4]"
-                    : "bg-[#FFFEFA]";
+                const cardSurface = isLessonLocked
+                  ? "bg-slate-100/95"
+                  : isDone
+                    ? "bg-[#F4FCF8]"
+                    : isInProgress
+                      ? "bg-[#FFFDF4]"
+                      : "bg-[#FFFEFA]";
 
-                const headerStripClass = isDone
-                  ? "bg-[#22A078] text-white"
-                  : isInProgress
-                    ? "bg-[#F3B942] text-slate-950"
-                    : cn(activeTheme.defaultStripBg, activeTheme.defaultStripText);
+                const headerStripClass = isLessonLocked
+                  ? "bg-slate-400 text-white"
+                  : isDone
+                    ? "bg-[#22A078] text-white"
+                    : isInProgress
+                      ? "bg-[#F3B942] text-slate-950"
+                      : cn(activeTheme.defaultStripBg, activeTheme.defaultStripText);
 
-                const statusBadge = isDone
+                const statusBadge = isLessonLocked
                   ? {
-                      label: "Hoàn thành ✓",
-                      cls: "bg-white text-[#146C4F] border-slate-900/20",
+                      label: "Chưa mở khóa",
+                      cls: "bg-slate-700/85 text-white border-white/25",
                     }
-                  : isInProgress
+                  : isDone
                     ? {
-                        label: "Đang học (1/2)",
-                        cls: "bg-white text-[#9A5B13] border-slate-900/20",
+                        label: "Hoàn thành ✓",
+                        cls: "bg-white text-[#146C4F] border-slate-900/20",
                       }
-                    : {
-                        label: "Sẵn sàng học",
-                        cls: "bg-white/95 text-slate-800 border-slate-900/20",
-                      };
+                    : isInProgress
+                      ? {
+                          label: "Đang học (1/2)",
+                          cls: "bg-white text-[#9A5B13] border-slate-900/20",
+                        }
+                      : {
+                          label: "Sẵn sàng học",
+                          cls: "bg-white/95 text-slate-800 border-slate-900/20",
+                        };
 
                 const ctaConfig = isDone
                   ? {
@@ -420,7 +529,9 @@ export function CoursesDashboardClient({
                   <article
                     key={lesson.id}
                     className={cn(
-                      "group flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-slate-900 shadow-[4px_4px_0px_#0F172A] transition-transform duration-200 hover:-translate-y-1",
+                      "group flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-slate-900 shadow-[4px_4px_0px_#0F172A] transition-transform duration-200",
+                      !isLessonLocked && "hover:-translate-y-1",
+                      isLessonLocked && "opacity-90",
                       cardSurface
                     )}
                   >
@@ -431,7 +542,8 @@ export function CoursesDashboardClient({
                         headerStripClass
                       )}
                     >
-                      <span className="font-mono text-xs font-black uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-black uppercase tracking-wider">
+                        {isLessonLocked && <Lock className="h-3.5 w-3.5" />}
                         BÀI {String(lesson.lesson_number).padStart(2, "0")}
                       </span>
                       <span
@@ -451,8 +563,26 @@ export function CoursesDashboardClient({
                         alt={`Bài ${lesson.lesson_number}: ${lesson.title_vi}`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 360px"
-                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        className={cn(
+                          "object-cover transition-transform duration-300",
+                          isLessonLocked
+                            ? "opacity-65 grayscale-[55%]"
+                            : "group-hover:scale-105"
+                        )}
                       />
+                      {isLessonLocked && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-slate-900/20">
+                          <div className="inline-flex items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-white/95 px-3.5 py-2 text-xs font-extrabold text-slate-900 shadow-[3px_3px_0px_#0F172A]">
+                            <Lock className="h-4 w-4 text-slate-700" />
+                            <span>
+                              Hoàn thành Bài{" "}
+                              {lesson.prerequisiteLessonNumber ??
+                                Math.max(1, lesson.lesson_number - 1)}{" "}
+                              để mở
+                            </span>
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {/* Card Body */}
@@ -503,18 +633,34 @@ export function CoursesDashboardClient({
                         </div>
                       </div>
 
-                      {/* Softened 3D Action Button */}
+                      {/* Softened 3D Action Button (or Locked Disabled State) */}
                       <div className="mt-4">
-                        <Link
-                          href={`/lessons/${lesson.slug}`}
-                          className={cn(
-                            "inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-slate-900 text-sm font-extrabold shadow-[2px_2px_0px_#0F172A] transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
-                            ctaConfig.cls
-                          )}
-                        >
-                          <span>{ctaConfig.label}</span>
-                          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                        </Link>
+                        {isLessonLocked ? (
+                          <button
+                            type="button"
+                            disabled
+                            className="inline-flex h-11 w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border-2 border-slate-400 bg-slate-200 px-3 text-xs font-extrabold text-slate-500 sm:text-sm"
+                          >
+                            <Lock className="h-4 w-4 shrink-0" />
+                            <span>
+                              Hoàn thành Bài{" "}
+                              {lesson.prerequisiteLessonNumber ??
+                                Math.max(1, lesson.lesson_number - 1)}{" "}
+                              trước
+                            </span>
+                          </button>
+                        ) : (
+                          <Link
+                            href={`/lessons/${lesson.slug}`}
+                            className={cn(
+                              "inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl border-2 border-slate-900 text-sm font-extrabold shadow-[2px_2px_0px_#0F172A] transition-all active:translate-x-[1px] active:translate-y-[1px] active:shadow-none",
+                              ctaConfig.cls
+                            )}
+                          >
+                            <span>{ctaConfig.label}</span>
+                            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </article>

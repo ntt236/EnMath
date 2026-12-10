@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -46,6 +47,14 @@ type ScreenState = "intro" | "guide" | "warmup" | "play" | "summary";
 interface GameShellProps {
   game: LessonGameClient;
   lessonCoverUrl: string;
+  isLessonCompleted?: boolean;
+  nextLesson?: {
+    slug: string;
+    lesson_number: number;
+    title_vi: string;
+    chapter_number: number;
+  } | null;
+  currentChapterNumber?: number;
 }
 
 function buildFallbackExplanation(q: GameQuestionClient): string {
@@ -77,7 +86,13 @@ function getRemarkByPct(pct: number): string {
   return "Cố gắng lên! Em hãy ôn lại Từ vựng và Lý thuyết song ngữ của bài học này nhé.";
 }
 
-export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
+export function GameShell({
+  game,
+  lessonCoverUrl,
+  isLessonCompleted = false,
+  nextLesson = null,
+  currentChapterNumber = 1,
+}: GameShellProps) {
   const questions = game.game_config?.questions ?? [];
   const keywords = game.game_config?.keywords ?? [];
   const totalQuestions = questions.length;
@@ -419,6 +434,22 @@ export function GameShell({ game, lessonCoverUrl }: GameShellProps) {
               : "Em đã hoàn thành lượt chơi duy nhất cho mini-game này. Điểm số và huy hiệu đã được chốt trong hồ sơ học sinh."}
           </span>
         </div>
+
+        {isLessonCompleted && nextLesson && (
+          <div className="mt-5 flex justify-center">
+            <Link
+              href={`/lessons/${nextLesson.slug}`}
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-slate-900 bg-[#FACC15] px-5 py-2.5 text-sm font-extrabold text-slate-950 shadow-[3px_3px_0px_#0F172A] transition-all hover:bg-[#FDE047] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
+            >
+              <span>
+                {nextLesson.chapter_number > currentChapterNumber
+                  ? `Sang Chương ${nextLesson.chapter_number} — Bài ${nextLesson.lesson_number}`
+                  : `Sang Bài ${nextLesson.lesson_number}: ${nextLesson.title_vi}`}
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0" />
+            </Link>
+          </div>
+        )}
       </Card>
     );
   }

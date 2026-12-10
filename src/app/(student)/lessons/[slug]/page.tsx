@@ -7,7 +7,11 @@ import type { LessonGameClient } from "@/components/games/types";
 import { getStudentSession } from "@/lib/auth/student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { loadUnitsExerciseData } from "@/lib/exercises/load-unit-exercise";
-import { getCachedLessonBundle } from "@/lib/cache/curriculum-cache";
+import {
+  getCachedCourseCatalog,
+  getCachedLessonBundle,
+} from "@/lib/cache/curriculum-cache";
+import { computeSequentialProgress } from "@/lib/curriculum/progression";
 
 export const dynamic = "force-dynamic";
 
@@ -20,16 +24,43 @@ export default async function LessonDetailPage({
   if (!session) redirect("/");
 
   const { slug } = await params;
+  const supabase = createSupabaseAdminClient();
 
-  // 1. Load static lesson curriculum (lesson + chapter + units + game + vocab + questions) from cache (<2ms on hit)
-  const bundle = await getCachedLessonBundle(slug);
+  // 1. Load static lesson curriculum + catalog + student's locked units in 1 PARALLEL round-trip
+  const [bundle, catalog, lockedSessionsRes] = await Promise.all([
+    getCachedLessonBundle(slug),
+    getCachedCourseCatalog(),
+    supabase
+      .from("exercise_sessions")
+      .select("unit_id")
+      .eq("student_id", session.studentId)
+      .eq("is_locked", true),
+  ]);
+
   if (!bundle) {
     notFound();
   }
 
+  // Enforce sequential progression server-side (cannot bypass locked lessons/chapters via URL)
+  const lockedUnitIds = new Set(
+    (lockedSessionsRes.data ?? []).map((row) => Number(row.unit_id))
+  );
+  const progression = computeSequentialProgress(
+    catalog.chapters,
+    catalog.lessons,
+    catalog.units,
+    lockedUnitIds
+  );
+  const lessonProgress = progression.bySlug.get(slug);
+  if (lessonProgress && !lessonProgress.isUnlocked) {
+    const activeChapter = progression.activeUnlockedLesson?.chapter_number ?? 1;
+    redirect(
+      `/courses?chapter=${activeChapter}&locked=${bundle.lesson.lesson_number}`
+    );
+  }
+
   const { lesson, chapter, units, game, vocabRows, questionRows } = bundle;
   const unitIds = units.map((u) => u.id);
-  const supabase = createSupabaseAdminClient();
 
   // 2. Fetch ONLY student-specific state (exercise progress + game history) in 1 PARALLEL round-trip
   const [exerciseMap, gameHistoryRes] = await Promise.all([
@@ -123,6 +154,7 @@ export default async function LessonDetailPage({
       }
       units={unitBundles}
       game={gameBundle}
+      nextLesson={lessonProgress?.nextLesson ?? null}
     />
   );
 }

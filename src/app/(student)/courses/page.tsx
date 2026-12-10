@@ -6,19 +6,21 @@ import {
 import { getStudentSession } from "@/lib/auth/student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getCachedCourseCatalog } from "@/lib/cache/curriculum-cache";
+import { computeSequentialProgress } from "@/lib/curriculum/progression";
 
 export const dynamic = "force-dynamic";
 
 export default async function CoursesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ chapter?: string }>;
+  searchParams: Promise<{ chapter?: string; locked?: string }>;
 }) {
   const session = await getStudentSession();
   if (!session) redirect("/");
 
   const resolvedParams = await searchParams;
-  const initialChapterNumber = Number(resolvedParams.chapter ?? 0) || undefined;
+  const requestedChapterNumber = Number(resolvedParams.chapter ?? 0) || undefined;
+  const lockedLessonNumber = Number(resolvedParams.locked ?? 0) || undefined;
 
   const supabase = createSupabaseAdminClient();
 
@@ -56,13 +58,30 @@ export default async function CoursesPage({
 
   const totalVocab = (vocabItems ?? []).length;
   const totalUnits = (units ?? []).length;
-  const completedUnits = (exerciseSessions ?? []).filter(
-    (s) => s.is_locked
-  ).length;
+  const lockedUnitIds = new Set(
+    (exerciseSessions ?? [])
+      .filter((s) => s.is_locked)
+      .map((s) => Number(s.unit_id))
+  );
+  const completedUnits = lockedUnitIds.size;
   const totalBadges = earnedGameIds.size;
+
+  const progression = computeSequentialProgress(
+    chapters ?? [],
+    lessons ?? [],
+    units ?? [],
+    lockedUnitIds
+  );
+
+  const initialChapterNumber =
+    requestedChapterNumber ??
+    progression.activeUnlockedLesson?.chapter_number ??
+    chapters?.[0]?.chapter_number ??
+    1;
 
   const dashboardChapters: DashboardChapterItem[] = (chapters ?? []).map(
     (chapter) => {
+      const chProg = progression.byChapterId.get(chapter.id);
       const chapterLessons = (lessons ?? [])
         .filter((l) => l.chapter_id === chapter.id)
         .map((lesson) => {
@@ -86,6 +105,7 @@ export default async function CoursesPage({
             unitSessions.some((s) => (s?.attempts_used ?? 0) > 0);
 
           const game = gameByLesson.get(lesson.id);
+          const lessonProg = progression.byLessonId.get(lesson.id);
 
           return {
             id: lesson.id,
@@ -104,6 +124,11 @@ export default async function CoursesPage({
                 : "not_started") as "done" | "in_progress" | "not_started",
             gamePlayed: game ? playedGameIds.has(game.id) : false,
             hasBadge: game ? earnedGameIds.has(game.id) : false,
+            isUnlocked: lessonProg?.isUnlocked ?? true,
+            prerequisiteLessonNumber:
+              lessonProg?.prerequisiteLesson?.lesson_number ?? null,
+            prerequisiteChapterNumber:
+              lessonProg?.prerequisiteLesson?.chapter_number ?? null,
           };
         });
 
@@ -113,6 +138,8 @@ export default async function CoursesPage({
         title_vi: chapter.title_vi,
         title_en: chapter.title_en,
         cover_image_url: `/images/chapters/chapter-${chapter.chapter_number}.png`,
+        isUnlocked: chProg?.isUnlocked ?? true,
+        prerequisiteChapterNumber: chProg?.prerequisiteChapterNumber ?? null,
         lessons: chapterLessons,
       };
     }
@@ -129,6 +156,8 @@ export default async function CoursesPage({
       totalGames={(games ?? []).length}
       chapters={dashboardChapters}
       initialChapterNumber={initialChapterNumber}
+      activeUnlockedLesson={progression.activeUnlockedLesson}
+      lockedLessonNumber={lockedLessonNumber}
     />
   );
 }

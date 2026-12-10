@@ -36,6 +36,7 @@ interface ExerciseWorkspaceProps {
   unitId: number;
   initialData?: ExercisePayload | null;
   onFocusModeChange?: (active: boolean) => void;
+  onUnitLocked?: (unitId: number) => void;
 }
 
 function formatTimer(seconds: number): string {
@@ -48,6 +49,7 @@ export function ExerciseWorkspace({
   unitId,
   initialData = null,
   onFocusModeChange,
+  onUnitLocked,
 }: ExerciseWorkspaceProps) {
   const [loading, setLoading] = React.useState(!initialData);
   const [loadError, setLoadError] = React.useState<string | null>(null);
@@ -83,6 +85,14 @@ export function ExerciseWorkspace({
   React.useEffect(() => {
     onFocusModeChange?.(isFocusing);
   }, [isFocusing, onFocusModeChange]);
+
+  // Notify parent LessonWorkspace immediately when this unit becomes locked/completed
+  const unitIsLocked = Boolean(data?.session?.is_locked);
+  React.useEffect(() => {
+    if (unitIsLocked) {
+      onUnitLocked?.(unitId);
+    }
+  }, [unitIsLocked, unitId, onUnitLocked]);
 
   // Warn browser before closing tab while in active Focus Mode
   React.useEffect(() => {

@@ -69,13 +69,29 @@ export async function POST(request: Request) {
         })
         .select("*")
         .single();
-      if (createErr || !created) {
-        return NextResponse.json(
-          { error: "Không thể khởi tạo phiên làm bài." },
-          { status: 500 }
-        );
+
+      if (createErr?.code === "23505") {
+        const { data: raced } = await supabase
+          .from("exercise_sessions")
+          .select("*")
+          .eq("student_id", student.studentId)
+          .eq("unit_id", unitId)
+          .maybeSingle();
+        if (raced) {
+          session = raced;
+        }
       }
-      session = created;
+
+      if (!session) {
+        if (createErr || !created) {
+          console.error("[POST /api/student/exercises/submit] create session", createErr);
+          return NextResponse.json(
+            { error: "Không thể khởi tạo phiên làm bài." },
+            { status: 500 }
+          );
+        }
+        session = created;
+      }
     }
 
     if (session.is_locked || session.attempts_used >= 2) {

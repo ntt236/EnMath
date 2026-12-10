@@ -5,12 +5,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
+  CheckCircle2,
   ClipboardEdit,
   FileText,
   Gamepad2,
   Lock,
   LogOut,
+  Trophy,
 } from "lucide-react";
 import {
   VocabFlashcardDeck,
@@ -48,6 +51,12 @@ interface LessonWorkspaceProps {
   lessonCoverUrl: string;
   units: LessonUnitBundle[];
   game: LessonGameClient | null;
+  nextLesson?: {
+    slug: string;
+    lesson_number: number;
+    title_vi: string;
+    chapter_number: number;
+  } | null;
 }
 
 type TabKey = "vocab" | "theory" | "exercise" | "game";
@@ -113,6 +122,7 @@ export function LessonWorkspace({
   lessonCoverUrl,
   units,
   game,
+  nextLesson = null,
 }: LessonWorkspaceProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = React.useState<TabKey>("vocab");
@@ -122,6 +132,24 @@ export function LessonWorkspace({
   >([]);
   const [exerciseFocusLocked, setExerciseFocusLocked] = React.useState(false);
   const [loggingOut, setLoggingOut] = React.useState(false);
+  const [lockedUnitIds, setLockedUnitIds] = React.useState<Set<number>>(
+    () => new Set(units.filter((u) => u.isLocked).map((u) => u.id))
+  );
+
+  const handleUnitLocked = React.useCallback((uid: number) => {
+    setLockedUnitIds((prev) => {
+      if (prev.has(uid)) return prev;
+      const next = new Set(prev);
+      next.add(uid);
+      return next;
+    });
+  }, []);
+
+  const isLessonCompleted =
+    units.length > 0 && units.every((u) => lockedUnitIds.has(u.id));
+  const nextIncompleteUnitIdx = units.findIndex(
+    (u) => !lockedUnitIds.has(u.id)
+  );
 
   const currentUnit = units[activeUnitIdx] ?? units[0];
   const displayTitleVi = toReadableTitle(currentUnit?.title_vi || lessonTitleVi);
@@ -305,6 +333,88 @@ export function LessonWorkspace({
 
       {/* Main Workspace Area */}
       <main className="relative z-10 mx-auto max-w-5xl px-4 py-6 sm:px-6">
+        {/* Direct Next-Lesson Unlock Banner once all exercise units of this lesson are completed */}
+        {isLessonCompleted && !exerciseFocusLocked && (
+          <div className="mb-5 flex flex-col items-start justify-between gap-3 rounded-2xl border-2 border-slate-900 bg-[#ECFDF5] px-4 py-3.5 shadow-[4px_4px_0px_#0F172A] sm:flex-row sm:items-center sm:px-5">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-slate-900 bg-[#10B981] text-white">
+                {nextLesson ? (
+                  <CheckCircle2 className="h-5 w-5" />
+                ) : (
+                  <Trophy className="h-5 w-5" />
+                )}
+              </span>
+              <div className="leading-snug">
+                <p className="text-sm font-extrabold text-slate-900">
+                  {nextLesson
+                    ? nextLesson.chapter_number > chapterNumber
+                      ? `Xuất sắc! Em đã hoàn thành Chương ${chapterNumber} và mở khóa Chương ${nextLesson.chapter_number}!`
+                      : `Chúc mừng! Em đã hoàn thành Bài ${lessonNumber} và mở khóa Bài ${nextLesson.lesson_number}!`
+                    : "Tuyệt vời! Em đã hoàn thành toàn bộ chương trình Toán 9 Song Ngữ!"}
+                </p>
+                <p className="text-xs font-medium text-emerald-800">
+                  {nextLesson
+                    ? "Em có thể tiếp tục sang bài tiếp theo ngay hoặc chơi Mini-Game củng cố."
+                    : "Em có thể ôn tập lại bài bất kỳ hoặc xem lại thành tích trên trang Chương."}
+                </p>
+              </div>
+            </div>
+
+            {nextLesson ? (
+              <Link
+                href={`/lessons/${nextLesson.slug}`}
+                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-slate-950 shadow-[2px_2px_0px_#0F172A] transition-all hover:bg-[#FDE047] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:w-auto sm:text-sm"
+              >
+                <span>
+                  {nextLesson.chapter_number > chapterNumber
+                    ? `Sang Chương ${nextLesson.chapter_number} — Bài ${nextLesson.lesson_number}`
+                    : `Sang Bài ${nextLesson.lesson_number}: ${toReadableTitle(nextLesson.title_vi)}`}
+                </span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
+            ) : (
+              <Link
+                href="/courses"
+                className="inline-flex w-full shrink-0 items-center justify-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#FACC15] px-4 py-2 text-xs font-extrabold text-slate-950 shadow-[2px_2px_0px_#0F172A] transition-all hover:bg-[#FDE047] sm:w-auto sm:text-sm"
+              >
+                <span>Về trang Chương</span>
+                <ArrowRight className="h-4 w-4 shrink-0" />
+              </Link>
+            )}
+          </div>
+        )}
+
+        {/* Helpful nudge on 2-part lessons when current part is completed but the other part is still pending */}
+        {!isLessonCompleted &&
+          !exerciseFocusLocked &&
+          units.length > 1 &&
+          currentUnit &&
+          lockedUnitIds.has(currentUnit.id) &&
+          nextIncompleteUnitIdx !== -1 && (
+            <div className="mb-5 flex flex-col items-start justify-between gap-3 rounded-2xl border-2 border-slate-900 bg-[#FEF9C3] px-4 py-3 shadow-[3px_3px_0px_#0F172A] sm:flex-row sm:items-center sm:px-5">
+              <p className="text-xs font-bold text-slate-900 sm:text-sm">
+                Em đã hoàn thành Phần {currentUnit.unit_order}. Hãy hoàn thành nốt{" "}
+                <span className="underline">
+                  Phần {units[nextIncompleteUnitIdx].unit_order}
+                </span>{" "}
+                để mở khóa Bài {lessonNumber + 1} nhé!
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveUnitIdx(nextIncompleteUnitIdx);
+                  setActiveTab("exercise");
+                }}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#2563EB] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-[2px_2px_0px_#0F172A] transition-all hover:bg-[#1D4ED8]"
+              >
+                <span>
+                  Làm tiếp Phần {units[nextIncompleteUnitIdx].unit_order}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
+
         {/* Compact Part Switcher for Theory & Exercise tabs (Vocab integrates it directly into its top control row) */}
         {units.length > 1 && activeTab !== "game" && activeTab !== "vocab" && (
           <div className="mb-5 flex justify-center">
@@ -374,6 +484,7 @@ export function LessonWorkspace({
                   onFocusModeChange={
                     currentUnit.id === uid ? setExerciseFocusLocked : undefined
                   }
+                  onUnitLocked={handleUnitLocked}
                 />
               </div>
             );
@@ -381,7 +492,13 @@ export function LessonWorkspace({
 
         {activeTab === "game" &&
           (game ? (
-            <GameShell game={game} lessonCoverUrl={lessonCoverUrl} />
+            <GameShell
+              game={game}
+              lessonCoverUrl={lessonCoverUrl}
+              isLessonCompleted={isLessonCompleted}
+              nextLesson={nextLesson}
+              currentChapterNumber={chapterNumber}
+            />
           ) : (
             <Card className="mx-auto max-w-2xl p-8 text-center text-sm text-ink-muted">
               Chưa có trò chơi cho bài học này.

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getTeacherSession } from "@/lib/auth/teacher-auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { compareVietnameseStudentName } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -78,7 +79,14 @@ export async function GET() {
   return NextResponse.json({
     classes: (classes ?? []).map((cls) => ({
       ...cls,
-      students: students.filter((s) => s.class_id === cls.id),
+      students: students
+        .filter((s) => s.class_id === cls.id)
+        .sort((a, b) =>
+          compareVietnameseStudentName(
+            String(a.full_name ?? ""),
+            String(b.full_name ?? "")
+          )
+        ),
     })),
   });
 }

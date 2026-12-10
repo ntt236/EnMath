@@ -413,6 +413,11 @@
 - **Thay đổi:**
   - [load-unit-exercise.ts](file:///d:/Study-math/src/lib/exercises/load-unit-exercise.ts), [submit/route.ts](file:///d:/Study-math/src/app/api/student/exercises/submit/route.ts), [ExerciseWorkspace.tsx](file:///d:/Study-math/src/components/lesson/exercise/ExerciseWorkspace.tsx): Bỏ tách mở riêng Phần I–III. Chỉ khi học sinh đúng 100% tất cả các câu trong đề ở Lần 1 (`isNowLocked = true`) mới kết thúc luôn (không cần làm Lần 2) và mở toàn bộ đáp án + lời giải kèm banner chúc mừng xanh; nếu sai bất kỳ 1 câu nào ở Lần 1 thì chỉ hiển thị câu Đúng / Sai (không mở bất kỳ đáp án nào) để học sinh xem lại và làm lại Lần 2 hoàn toàn từ đầu.
 
+### [LOG-060] Sắp xếp danh sách học sinh chuẩn sổ điểm Việt Nam theo Tên cuối (`An → Bảo → Bình...`)
+- **Thay đổi:**
+  - Thêm hàm dùng chung `compareVietnameseStudentName` (`Tên cuối → Họ → Tên đệm` dùng `Intl.Collator("vi")`) tại [utils.ts](file:///d:/Study-math/src/lib/utils.ts).
+  - Áp dụng đồng bộ toàn hệ thống: Trang chủ [page.tsx](file:///d:/Study-math/src/app/page.tsx), API công khai [public/classes/route.ts](file:///d:/Study-math/src/app/api/public/classes/route.ts), Quản lý lớp [teacher/classes/route.ts](file:///d:/Study-math/src/app/api/teacher/classes/route.ts), Thống kê Giáo viên [teacher/analytics/route.ts](file:///d:/Study-math/src/app/api/teacher/analytics/route.ts) và [TeacherAnalyticsDashboard.tsx](file:///d:/Study-math/src/components/teacher/TeacherAnalyticsDashboard.tsx).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

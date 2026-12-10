@@ -14,6 +14,7 @@ import {
 } from "@/components/auth/StudentPinGate";
 import { getStudentSession } from "@/lib/auth/student-session";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { compareVietnameseStudentName } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +36,7 @@ async function loadPublicClasses(): Promise<PublicClassItem[]> {
         }> | null) ?? [];
       const activeStudents = rawStudents
         .filter((s) => s.is_active)
-        .sort((a, b) => a.full_name.localeCompare(b.full_name, "vi"))
+        .sort((a, b) => compareVietnameseStudentName(a.full_name, b.full_name))
         .map((s) => ({ id: s.id, full_name: s.full_name }));
       return {
         id: cls.id,

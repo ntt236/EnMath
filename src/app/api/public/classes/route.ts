@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { compareVietnameseStudentName } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,7 @@ export async function GET() {
       academic_year: cls.academic_year,
       students: students
         .filter((s) => s.class_id === cls.id)
+        .sort((a, b) => compareVietnameseStudentName(a.full_name, b.full_name))
         .map((s) => ({ id: s.id, full_name: s.full_name })),
     }));
 

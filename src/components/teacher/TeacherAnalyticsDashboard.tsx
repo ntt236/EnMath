@@ -29,7 +29,7 @@ import {
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/utils";
+import { cn, compareVietnameseStudentName } from "@/lib/utils";
 
 export interface AnalyticsRow {
   studentId: string;
@@ -189,24 +189,14 @@ export function TeacherAnalyticsDashboard() {
 
   const columns = React.useMemo(
     () => [
-      columnHelper.accessor("studentCode", {
+      columnHelper.accessor("fullName", {
         id: "student",
         header: "Học sinh",
-        sortingFn: (rowA, rowB) => {
-          const codeA = rowA.original.studentCode || "";
-          const codeB = rowB.original.studentCode || "";
-          if (codeA && codeB) {
-            const cmp = codeA.localeCompare(codeB, "vi", {
-              numeric: true,
-              sensitivity: "base",
-            });
-            if (cmp !== 0) return cmp;
-          }
-          return rowA.original.fullName.localeCompare(
-            rowB.original.fullName,
-            "vi"
-          );
-        },
+        sortingFn: (rowA, rowB) =>
+          compareVietnameseStudentName(
+            rowA.original.fullName,
+            rowB.original.fullName
+          ),
         cell: (info) => {
           const row = info.row.original;
           return (

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getTeacherSession } from "@/lib/auth/teacher-auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getCachedAnalyticsCurriculum } from "@/lib/cache/curriculum-cache";
+import { compareVietnameseStudentName } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
@@ -9,18 +10,12 @@ function compareStudentsNatural(
   a: { student_code: string | null; full_name: string },
   b: { student_code: string | null; full_name: string }
 ): number {
-  const codeA = (a.student_code ?? "").trim();
-  const codeB = (b.student_code ?? "").trim();
-  if (codeA && codeB) {
-    const cmp = codeA.localeCompare(codeB, "vi", {
-      numeric: true,
-      sensitivity: "base",
-    });
-    if (cmp !== 0) return cmp;
-  } else if (codeA !== codeB) {
-    return codeA ? -1 : 1;
-  }
-  return a.full_name.localeCompare(b.full_name, "vi", { sensitivity: "base" });
+  const byName = compareVietnameseStudentName(a.full_name, b.full_name);
+  if (byName !== 0) return byName;
+  return (a.student_code ?? "").localeCompare(b.student_code ?? "", "vi", {
+    numeric: true,
+    sensitivity: "base",
+  });
 }
 
 export async function GET(request: Request) {

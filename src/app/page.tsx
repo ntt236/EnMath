@@ -1,33 +1,63 @@
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import type { PublicClassItem } from "@/components/auth/StudentPinGate";
+import { MathDoodleBackground } from "@/components/MathDoodleBackground";
 import {
-  ArrowRight,
-  Compass,
-  GraduationCap,
-  PenLine,
-  Volume2,
-} from "lucide-react";
-import {
-  StudentPinGate,
-  type PublicClassItem,
-} from "@/components/auth/StudentPinGate";
+  GamifiedLandingClient,
+  type LandingChapterCard,
+} from "@/components/home/GamifiedLandingClient";
 import { getStudentSession } from "@/lib/auth/student-session";
+import { getCachedLandingChapters } from "@/lib/cache/curriculum-cache";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { compareVietnameseStudentName } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-async function loadPublicClasses(): Promise<PublicClassItem[]> {
+const FALLBACK_CHAPTERS: LandingChapterCard[] = [
+  {
+    chapter_number: 1,
+    title_vi: "Phương trình và hệ phương trình bậc nhất hai ẩn",
+    title_en: "Linear Equations & Systems in Two Variables",
+    lesson_count: 3,
+  },
+  {
+    chapter_number: 2,
+    title_vi: "Phương trình và bất phương trình bậc nhất một ẩn",
+    title_en: "Linear Equations & Inequalities in One Variable",
+    lesson_count: 3,
+  },
+  {
+    chapter_number: 3,
+    title_vi: "Căn bậc hai và căn bậc ba",
+    title_en: "Square Roots and Cube Roots",
+    lesson_count: 4,
+  },
+  {
+    chapter_number: 4,
+    title_vi: "Hệ thức lượng trong tam giác vuông",
+    title_en: "Right Triangle Trigonometry",
+    lesson_count: 2,
+  },
+];
+
+async function loadLandingData(): Promise<{
+  classes: PublicClassItem[];
+  chapters: LandingChapterCard[];
+}> {
   try {
     const supabase = createSupabaseAdminClient();
-    const { data: classes } = await supabase
-      .from("classes")
-      .select("id, name, academic_year, students(id, full_name, is_active)")
-      .eq("is_active", true)
-      .order("name", { ascending: true });
+    const [{ data: classes }, cachedChapters] = await Promise.all([
+      supabase
+        .from("classes")
+        .select("id, name, academic_year, students(id, full_name, is_active)")
+        .eq("is_active", true)
+        .order("name", { ascending: true }),
+      getCachedLandingChapters(),
+    ]);
 
-    return (classes ?? []).map((cls) => {
+    const mappedClasses: PublicClassItem[] = (classes ?? []).map((cls) => {
       const rawStudents =
         (cls.students as Array<{
           id: string;
@@ -45,17 +75,26 @@ async function loadPublicClasses(): Promise<PublicClassItem[]> {
         students: activeStudents,
       };
     });
+
+    const mappedChapters: LandingChapterCard[] =
+      cachedChapters.length > 0
+        ? cachedChapters.slice(0, 4).map((ch) => ({
+            chapter_number: ch.chapter_number,
+            title_vi: ch.title_vi,
+            title_en: ch.title_en,
+            lesson_count: ch.lesson_count,
+          }))
+        : FALLBACK_CHAPTERS;
+
+    return {
+      classes: mappedClasses,
+      chapters: mappedChapters,
+    };
   } catch (err) {
-    console.error("[HomePage loadPublicClasses]", err);
-    return [];
+    console.error("[HomePage loadLandingData]", err);
+    return { classes: [], chapters: FALLBACK_CHAPTERS };
   }
 }
-
-const FEATURE_PILLS = [
-  { icon: Volume2, label: "Phát âm IPA chuẩn UK" },
-  { icon: Compass, label: "Lý thuyết song ngữ" },
-  { icon: PenLine, label: "Luyện đề 2 lượt" },
-];
 
 export default async function HomePage() {
   const session = await getStudentSession();
@@ -63,115 +102,68 @@ export default async function HomePage() {
     redirect("/courses");
   }
 
-  const classes = await loadPublicClasses();
+  const { classes, chapters } = await loadLandingData();
 
   return (
     <div
-      className="flex min-h-screen flex-col bg-[#F8FAFC]"
+      className="relative flex min-h-screen flex-col"
       style={{
-        backgroundImage:
-          "radial-gradient(rgba(203, 213, 225, 0.75) 1px, transparent 1px)",
-        backgroundSize: "24px 24px",
+        backgroundColor: "#F8FAFC",
+        backgroundImage: `
+          linear-gradient(to right, rgba(79, 70, 229, 0.06) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(79, 70, 229, 0.06) 1px, transparent 1px),
+          linear-gradient(120deg, #FEF9C3 0%, #EFF6FF 50%, #F3E8FF 100%)
+        `,
+        backgroundSize: "32px 32px, 32px 32px, 100% 100%",
       }}
     >
-      {/* Full-width Aligned Topbar */}
-      <header className="h-16 w-full border-b border-slate-200/90 bg-white/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-full max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-white">
+      <MathDoodleBackground />
+
+      {/* Pop-EdTech Gradient Topbar */}
+      <header
+        className="relative z-20 h-16 w-full border-b-2 border-slate-900 text-white"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, #1D4ED8 0%, #4338CA 50%, #7E22CE 100%)",
+        }}
+      >
+        <div className="mx-auto flex h-full max-w-4xl items-center justify-between gap-3 px-4 xl:max-w-6xl">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-slate-900 bg-white p-0.5">
               <Image
                 src="/assets/logos/school-logo.jpg"
                 alt="Logo Trường THCS Nguyễn Phú Hường"
                 fill
-                sizes="36px"
-                className="object-contain p-0.5"
+                sizes="40px"
+                className="rounded-full object-contain p-0.5"
                 priority
               />
             </div>
-            <div className="leading-tight">
-              <span className="block text-sm font-semibold tracking-tight text-slate-900">
-                THCS Nguyễn Phú Hường
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-0.5">
+              <span className="truncate text-sm font-extrabold tracking-tight text-white sm:text-base">
+                Toán 9 Song Ngữ
+                <span className="hidden md:inline">
+                  {" "}
+                  • THCS Nguyễn Phú Hường
+                </span>
               </span>
-              <span className="block text-[11px] text-slate-500">
-                Math9 English · Hòa Tiến
+              <span className="hidden rounded-full border-2 border-slate-900 bg-[#FACC15] px-3 py-0.5 text-xs font-extrabold text-slate-950 sm:inline-flex">
+                Math 9 Bilingual
               </span>
             </div>
           </div>
 
           <Link
             href="/teacher/login"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#9333EA] px-3.5 py-1.5 text-xs font-bold text-white shadow-[3px_3px_0px_#0F172A] transition-all hover:bg-[#7E22CE] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none sm:px-4 sm:text-sm"
           >
-            Giáo viên đăng nhập
+            <span>Giáo viên đăng nhập</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </header>
 
-      {/* Main Split Workspace — Positioned Higher & Scaled Up for Crisp Presence */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-8 sm:px-6 sm:pt-12 lg:pt-20">
-        <div className="grid w-full grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-          {/* Left Column (Desktop Only): Crisp Minimalist Academic Intro + 3 Inline Feature Pills */}
-          <section className="hidden space-y-7 pt-2 lg:col-span-7 lg:block">
-            <div className="space-y-4">
-              <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-white/95 px-3.5 py-1.5 font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB] shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
-                Toán 9 Song ngữ · Kết nối tri thức với cuộc sống
-              </p>
-
-              <h1 className="text-4xl font-bold leading-[1.14] tracking-tight text-slate-900 xl:text-[48px]">
-                Học Toán lớp 9
-                <br />
-                bằng Tiếng Anh
-              </h1>
-
-              <p className="max-w-xl text-base leading-relaxed text-slate-600">
-                Không gian tự học hiện đại dành cho học sinh Trường THCS Nguyễn Phú Hường — nắm vững thuật ngữ Toán quốc tế, hiểu sâu lý thuyết song ngữ và luyện đề thông minh theo từng bài học.
-              </p>
-            </div>
-
-            {/* 3 Inline Feature Pills */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
-              {FEATURE_PILLS.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <span
-                    key={item.label}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white/95 px-4 py-2.5 text-sm font-medium text-slate-700 shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
-                  >
-                    <Icon className="h-4 w-4 shrink-0 text-[#2563EB]" />
-                    {item.label}
-                  </span>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* Right Column: Tactile & Friendly Student Login Card (Sole focus on mobile) */}
-          <section className="mx-auto w-full max-w-lg lg:col-span-5 lg:max-w-none">
-            <div className="rounded-2xl border border-slate-200/90 bg-white p-7 shadow-[0_8px_30px_rgb(15,23,42,0.05)] sm:p-8">
-              {/* Friendly Student Portal Identity Header */}
-              <div className="mb-6 flex items-start gap-4 border-b border-slate-100 pb-5">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-600">
-                    Cổng học sinh
-                  </p>
-                  <h2 className="mt-0.5 text-2xl font-bold tracking-tight text-slate-900">
-                    Vào lớp học
-                  </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-slate-500">
-                    Chọn đúng lớp, tên của em để bắt đầu học.
-                  </p>
-                </div>
-              </div>
-
-              <StudentPinGate initialClasses={classes} />
-            </div>
-          </section>
-        </div>
-      </main>
+      <GamifiedLandingClient classes={classes} chapters={chapters} />
     </div>
   );
 }

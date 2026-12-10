@@ -425,6 +425,155 @@
   - Nâng cấp [tts.ts](file:///d:/Study-math/src/lib/speech/tts.ts) khóa cố định giọng UK `en-GB`, cache Blob URL trên RAM (`0ms` khi bấm nghe lại), hỗ trợ đọc chậm rõ ràng (`playbackRate = 0.78`, `preservesPitch = true`) và tự fallback về `speechSynthesis` chỉ khi mất mạng.
   - Tinh gọn [VocabFlashcardDeck.tsx](file:///d:/Study-math/src/components/lesson/VocabFlashcardDeck.tsx) chỉ giữ duy nhất giọng **UK** cùng 2 nút **`Đọc bình thường`** và **`Đọc chậm`**, đồng bộ nhãn ở [page.tsx](file:///d:/Study-math/src/app/page.tsx) và [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx).
 
+### [LOG-062] Tái thiết kế Trang chủ (`/`) phong cách Gamified EdTech tươi sáng + 4 Huy hiệu Chương học (chạy local chưa push)
+- **Thay đổi:**
+  - Sao chép 4 ảnh logo chương gốc vào `public/images/chapters/chapter-{1..4}.png`.
+  - [page.tsx](file:///d:/Study-math/src/app/page.tsx): Topbar học đường tươi sáng `h-16 bg-[#1E5BB8] text-white` (logo tròn trường + **Toán 9 Song Ngữ • THCS Nguyễn Phú Hường** + badge `Math 9 Bilingual` + nút `Giáo viên đăng nhập →` viền trắng mờ) trên nền tổng thể `#F4F7FB`.
+  - Tạo [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) & cập nhật [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Khối Banner ngang 2 cột gồm minh họa vector Toán học + tiêu đề **Chinh phục Toán 9 bằng Tiếng Anh! 🚀** + 3 nhãn pastel (`🔊 Phát âm IPA`, `📐 Lý thuyết Song ngữ`, `🎮 Mini-Game Toán`) bên trái, thẻ **Vào lớp học** 2 bước (`Bắt đầu học ngay 🚀`) bên phải; bên dưới là lưới **KHÁM PHÁ 4 CHƯƠNG HỌC** (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6`) hiển thị logo chương `w-32 h-32`, chỉ hiện tiêu đề tiếng Anh (tránh lặp chữ tiếng Việt trong ảnh), số bài, thanh tiến độ và nút `Vào học ngay →` tự cuộn mượt + highlight khung chọn tên nếu học sinh chưa chọn tên.
+
+### [LOG-063] Tinh chỉnh Hero Banner 3 cột kèm minh họa học sinh khăn quàng đỏ & phóng to nổi bật 4 ảnh Chương (chạy local chưa push)
+- **Thay đổi:**
+  - Tạo ảnh minh họa 2 học sinh THCS Việt Nam (khăn quàng đỏ + ký hiệu Toán học nền trắng) lưu tại `public/images/hero-students.jpg`.
+  - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) & [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Bố trí lại Hero Banner ngang 3 cột khớp mẫu (`Ảnh học sinh` | `Chinh phục Toán 9 bằng Tiếng Anh! 🚀` + 3 nhãn pastel xanh/vàng/tím | thẻ trắng nổi `🎓 Vào lớp học` gọn gàng với 2 bước chọn lớp & lọc tên); ở khu vực **KHÁM PHÁ 4 CHƯƠNG HỌC** phóng to 4 ảnh chương toàn khung vuông `aspect-square` sắc nét nổi bật và bỏ hoàn toàn nhãn số bài học cùng thanh tiến độ, chỉ giữ ảnh chương + tiêu đề tiếng Anh + nút `Vào học ngay →`.
+
+### [LOG-064] Tái thiết kế Màn hình học `/courses` đồng bộ Gamified EdTech tươi sáng (chạy local chưa push)
+- **Thay đổi:**
+  - [StudentHeader.tsx](file:///d:/Study-math/src/components/layout/StudentHeader.tsx): Chuyển Topbar sang thanh học đường `h-16 bg-[#1E5BB8] text-white` đồng bộ hoàn toàn với Trang chủ (logo tròn trường + **Toán 9 Song Ngữ • THCS Nguyễn Phú Hường** + badge `Math 9 Bilingual` bên trái; thẻ tên học sinh nền trắng mờ + nút `Thoát ↪` bên phải).
+  - Tạo [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx) & cập nhật [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx), [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx):
+    - Thay 3 thẻ KPI lớn bằng **1 thanh ngang trắng duy nhất** (`⭐ Tiến độ học tập của em` | `72 Từ vựng IPA` | `X/16 Bài tập` + thanh progress | `X/12 Huy hiệu`).
+    - Đầu chương gồm ảnh logo chương `w-14 h-14` + tiêu đề song ngữ + hàng **4 nút chuyển chương nhanh** (`Chương 1`–`Chương 4`, hỗ trợ `?chapter=`).
+    - Lưới thẻ bài học 3 cột có nhãn trạng thái pastel góc trên phải (`Hoàn thành ✓`, `Đang làm (1/2)`, `Chưa học`), logo bài học `w-32 h-32` ở trung tâm, tiêu đề song ngữ gọn, **Stepper 4 bước mini** (`1. Từ vựng — 2. Lý thuyết — 3. Bài tập — 4. Game`) và nút **`Vào học bài →`** xanh `#2563EB`.
+
+### [LOG-065] Tái thiết kế đồng bộ toàn bộ giao diện học sinh sang Pop-EdTech / Neo-Brutalist Playful theo mockup & `prompt.txt` (chạy local chưa push)
+- **Tài nguyên hình ảnh tách nền:**
+  - Tách nền trong suốt (flood-fill nền trắng bên ngoài, giữ nguyên chi tiết áo trắng & nền tròn trong huy hiệu) từ 5 ảnh gốc trong `Downloads` lưu vào `public/images/hero-students.png` và `public/images/chapters/chapter-{1..4}.png` (ánh xạ đúng `(2)` → Chương 4 tím `sin/tan`, `(3)` → Chương 3 vàng `√x/∛y`); sao chép đủ 12 ảnh bài học vào `public/images/lessons/lesson-01.png`..`lesson-12.png`.
+- **Thay đổi giao diện:**
+  - Tạo [MathDoodleBackground.tsx](file:///d:/Study-math/src/components/MathDoodleBackground.tsx) vẽ các họa tiết SVG Toán học siêu nét (`π`, thước kẻ, ngôi sao, compa, `±`, đường lượn sóng) ở hai bên lề trên nền chuyển sắc ấm → tím oải hương (`bg-gradient-to-br from-[#FFFBEB] via-[#F8FAFC] to-[#F3E8FF]`).
+  - [page.tsx](file:///d:/Study-math/src/app/page.tsx), [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) & [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx):
+    - Topbar chuyển sắc `from-[#1D4ED8] via-[#4338CA] to-[#7E22CE]` viền đáy `border-b-2 border-slate-900`, badge vàng chanh `Math 9 Bilingual` và nút tím Neo-Brutalist `Giáo viên đăng nhập →`.
+    - Banner trung tâm đa sắc tím → xanh → cam đào (`border-2 border-slate-900 shadow-[6px_6px_0px_#1E1B4B]`) với `/images/hero-students.png`, họa tiết SVG tên lửa/cúp vàng/xu/bút chì, tiêu đề nổi khối trắng + vàng `#FDE047`, 3 nhãn tính năng 1 hàng (`🔊 Phát âm IPA`, `📐 Lý thuyết Song ngữ`, `🎮 Mini-Game Toán`) và thẻ **Vào lớp học** 2 bước (không cần PIN) có dải đầu Cam San Hô `#FF5733` + nút 3D vàng nắng `#FACC15` **`Bắt đầu học ngay 🚀`**.
+    - Lưới **KHÁM PHÁ 4 CHƯƠNG HỌC ✨** gồm 4 thẻ viền màu dày `2px` + đổ bóng khối cứng đồng màu (Xanh Dương `#2563EB`, Xanh Ngọc `#10B981`, Vàng Cam `#F59E0B`, Tím Hồng `#9333EA`), huy hiệu tròn tách nền `w-28 h-28`, tiêu đề song ngữ, badge số bài học, thanh tiến độ và nút `Vào học ngay →`.
+  - Đồng bộ hoàn toàn phong cách Pop-EdTech vào [StudentHeader.tsx](file:///d:/Study-math/src/components/layout/StudentHeader.tsx), [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx), [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx), [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx) và [LessonWorkspace.tsx](file:///d:/Study-math/src/components/lesson/LessonWorkspace.tsx) (Topbar chuyển sắc, nút quay lại Chương vàng nắng, thanh 4 Tab viền đậm Neo-Brutalist, giữ nguyên Focus Mode khóa tab khi đang làm bài tập và phát âm UK `en-GB`).
+
+### [LOG-066] Tinh chỉnh 4 chi tiết nền lưới ô ly vở toán, 4 thẻ chương pastel, bố cục Banner & Sticker lề (chạy local chưa push)
+- **Thay đổi:**
+  - **Nền trang chuyển sắc 3 màu + lưới ô ly vở toán (`inline style` chống purge Tailwind):** Áp dụng trực tiếp `linear-gradient(120deg, #FEF08A 0%, #DBEAFE 50%, #E9D5FF 100%)` kết hợp lưới ô ly `32px × 32px` (`rgba(79, 70, 229, 0.09)`) và inline gradient cho Topbar/Hero tại [page.tsx](file:///d:/Study-math/src/app/page.tsx), [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx), [StudentHeader.tsx](file:///d:/Study-math/src/components/layout/StudentHeader.tsx), [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx), [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx) và [LessonWorkspace.tsx](file:///d:/Study-math/src/components/lesson/LessonWorkspace.tsx).
+  - **4 Thẻ Chương học:** Tô nền pastel toàn thân thẻ (`#EFF6FF`, `#ECFDF5`, `#FFFBEB`, `#FAF5FF`) kèm viền màu dày `2px`, bóng khối `5px 5px`, dùng thẻ `<img>` trực tiếp (`w-28 h-28 mx-auto object-contain mb-3 drop-shadow-sm`, kèm `?v=2` chống cache ảnh chữ nhật cũ), hiển thị đầy đủ `0/X bài hoàn thành`, thanh progress ngang và nút full-width `Vào học ngay →` màu đậm ở đáy thẻ.
+  - **Bố cục ảnh trong Hero Banner:** Phóng to [hero-students.png](file:///d:/Study-math/public/images/hero-students.png) (`w-60 md:w-72 h-auto object-contain mix-blend-normal`); tạo ảnh nền trong suốt [banner-rewards.png](file:///d:/Study-math/public/images/banner-rewards.png) (cúp vàng, đồng xu, bút chì, tia sáng) và đặt gọn trong vùng riêng bên trái thẻ **Vào lớp học** (`hidden lg:block w-28 xl:w-32 self-center`), không đè lên viền thẻ.
+  - **Sticker Toán học hai bên lề:** Nâng cấp [MathDoodleBackground.tsx](file:///d:/Study-math/src/components/MathDoodleBackground.tsx) với các thẻ sticker nền trắng viền đen dày (`h-14 w-14`–`h-16 w-16`, `bg-white p-2 rounded-2xl border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A]`) nổi bật trên nền lưới ô ly.
+
+### [LOG-067] Sửa lỗi đè nút trong Hero Banner & bỏ khung nền trắng các icon lề khớp ảnh mẫu `tttr9y` (chạy local chưa push)
+- **Nguyên nhân:** Khung `max-w-6xl` quá hẹp cho 4 khối ngang trong Banner khiến chữ tiêu đề xuống 4 dòng và nút `Mini-Game Toán` bị cắt dưới thẻ **Vào lớp học**; các icon lề bọc khung trắng viền đen bị thô so với ảnh mẫu.
+- **Sau khi sửa:**
+  - [MathDoodleBackground.tsx](file:///d:/Study-math/src/components/MathDoodleBackground.tsx): Bỏ toàn bộ hộp nền trắng, vẽ các biểu tượng Toán học (`π`, thước kẻ, ngôi sao, thước đo góc, compa, `±`, đường sóng, `√`, confetti và cụm chấm bi) tô màu nổi viền đen `#0F172A` trực tiếp trên nền giống ảnh mẫu.
+  - [page.tsx](file:///d:/Study-math/src/app/page.tsx) & [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx): Mở rộng khung lên `max-w-[1240px]`, căn lại tỷ lệ 4 cột Banner (`hero-students` `228px` | cột chữ trung tâm `~467px` giữ tiêu đề gọn đúng 2 dòng & 3 nhãn trên 1 hàng không tràn | `banner-rewards.png` `92px` | thẻ **Vào lớp học** `305px`) và làm dịu sắc nền chuyển sắc 3 màu + lưới ô ly vở toán đồng bộ tại [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx), [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx) và [LessonWorkspace.tsx](file:///d:/Study-math/src/components/lesson/LessonWorkspace.tsx).
+
+### [LOG-068] Tinh chỉnh CSS 3 cột Banner, phóng to ảnh học sinh chạm đáy kèm tên lửa lớn & trạng thái nút xám/vàng (chạy local chưa push)
+- **Thay đổi:**
+  - [hero-students.png](file:///d:/Study-math/public/images/hero-students.png): Ghép tên lửa lớn có đuôi lửa trực tiếp phía sau cặp học sinh (xóa đồ thị nhỏ trùng vị trí & xóa icon tên lửa rời góc trên) và cắt sát cạnh đáy để thân học sinh chạm khít viền đáy Banner.
+  - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) & [page.tsx](file:///d:/Study-math/src/app/page.tsx): Dùng lưới 12 cột (`grid-cols-1 lg:grid-cols-12 gap-4 items-center px-6 md:px-8 pt-4 pb-0`): Cột 1 (`lg:col-span-4 self-end`) chứa ảnh học sinh lớn (`w-72 md:w-80 -mb-1`), Cột 2 (`lg:col-span-5 py-6`) mở rộng tiêu đề (`text-3xl lg:text-[36px]`) lấp đầy khoảng giữa, Cột 3 (`lg:col-span-3 py-5 flex items-center justify-end relative`) tách thoáng cụm cúp vàng & bút chì (`mr-6 w-28 xl:w-32`) ở vùng chuyển sắc hồng – cam bên trái thẻ **Vào lớp học**.
+  - [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Nút **`Bắt đầu học ngay 🚀`** chuyển sang xám rõ ràng (`bg-slate-200 text-slate-500 border-2 border-slate-400 cursor-not-allowed`) khi chưa chọn lớp/tên và bật sáng vàng rực viền đen (`bg-[#FACC15] hover:bg-[#FDE047] border-2 border-slate-900 shadow-[3px_3px_0px_#0F172A]`) khi đã chọn xong tên.
+
+### [LOG-069] Chuyển Banner sang CSS Grid 4 rãnh độc lập chống chồng icon tuyệt đối & nâng cấp nền đa lớp (chạy local chưa push)
+- **Nguyên nhân:** Ở cấu trúc cũ, Cột 3 (`lg:col-span-3`, rộng ~295px) chứa đồng thời ảnh cúp vàng (`128px + 24px`) và thẻ đăng nhập (`310px`) tổng `462px`, làm ảnh cúp vàng & bút chì tràn ngược sang trái đè trực tiếp lên chữ `bằng`, `mini-game` và nhãn `Mini-Game Toán`.
+- **Sau khi sửa:**
+  - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx):
+    - Đổi sang CSS Grid 4 rãnh độc lập `xl:grid-cols-[270px_minmax(0,1fr)_104px_305px]` (`xl:gap-5`) và 3 rãnh trên màn hình nhỏ hơn `lg:grid-cols-[235px_minmax(0,1fr)_295px]`, đảm bảo từng khối (**2 học sinh** | **Tiêu đề + 3 nhãn** | **Cúp vàng & bút chì** | **Thẻ Vào lớp học**) có không gian riêng biệt, không thể giao nhau ở mọi độ phân giải.
+    - Nâng cấp nền Banner thành hệ màu đa lớp chuẩn độ tương phản WCAG AA+: chuyển sắc 5 điểm (`#6D28D9 → #4F46E5 → #6366F1 → #F48C72 → #FDBA74`), 3 vùng sáng `radial-gradient`, mây mờ translucent và các chấm confetti SVG nằm trọn ở lớp nền `z-0`.
+
+### [LOG-070] Kiểm chứng tự động bằng Chrome DevTools MCP & khắc phục 6 lỗi UI/UX chuẩn quốc tế (`1440×900`, `1280×800`, `390×844`)
+- **6 lỗi phát hiện từ đo DOM thực tế vòng 1 & cách khắc phục:**
+  1. **Dropdown chọn tên học sinh bị cắt cụt (Nghiêm trọng):** Bị `overflow-hidden` của thẻ đăng nhập & Hero Banner che mất toàn bộ danh sách tên. Đã nâng cấp [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx) render dropdown qua `ReactDOM.createPortal(..., document.body)` với tọa độ `position: fixed`, `z-index: 9999` và tự lật hướng theo viewport.
+  2. **Chồng `-2.56px` giữa nhãn `Mini-Game Toán` và cúp vàng ở `1280×800`:** Đã tinh chỉnh rãnh Grid tại [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) thành `xl:grid-cols-[256px_minmax(0,1fr)_98px_300px]` và thay emoji độ tương phản thấp bằng bộ icon Lucide viền tối (`Volume2`, `Ruler`, `Gamepad2`).
+  3. **Icon lề thò ra sau thẻ ở `1280×800`:** Chuyển breakpoint [MathDoodleBackground.tsx](file:///d:/Study-math/src/components/MathDoodleBackground.tsx) sang `min-[1400px]:block` để chỉ hiển thị khi có khoảng lề trống thực sự.
+  4. **Lệch hàng ngang nhãn số bài giữa 4 thẻ Chương:** Thêm `min-h-[38px]` (tiêu đề Việt) và `min-h-[32px]` (phụ đề Anh) giúp cả 4 nhãn thẳng hàng tuyệt đối cùng 1 pixel (`top: 720.5px`).
+  5. **SVG tia sáng bị kéo dãn dọc trên mobile `390×844`:** Đổi `preserveAspectRatio="xMidYMid slice"` + `hidden sm:block`.
+  6. **Lỗi `404 /favicon.ico` trên Console:** Thêm [icon.jpg](file:///d:/Study-math/src/app/icon.jpg) từ logo trường THCS Nguyễn Phú Hường (`HTTP 200 OK`).
+- **Kết quả kiểm chứng vòng 2 trên Chrome thực tế:** PASS 100% — khoảng cách giữa 4 rãnh Banner đều chính xác **`+20.00px`** (`xOverlap = 0`) tại cả `1440×900` & `1280×800`; dropdown Portal hiển thị đầy đủ 6 dòng có thể bấm trực tiếp trên cả desktop & mobile; `scrollWidth = 390 <= 390` trên mobile; `0` lỗi 404/Console.
+
+### [LOG-071] Tách thoáng hoàn toàn cụm cúp vàng, đồng xu & bút chì (`banner-rewards.png`) không dính chùm và xác minh lại bằng Chrome DevTools (chạy local chưa push)
+- **Thay đổi:**
+  - Vẽ lại [banner-rewards.png](file:///d:/Study-math/public/images/banner-rewards.png) theo khổ cao thoáng (`340×700`, 4× supersampled) tách rời hoàn toàn dải ruy-băng, cúp vàng (trên), đồng xu nhỏ (giữa-trên), bút chì nghiêng (giữa-dưới) và đồng xu lớn (dưới-trái) trải đều theo đúng chiều cao thẻ **Vào lớp học** (`238px`), loại bỏ hoàn toàn tình trạng dính chùm.
+  - Cập nhật Track 3 trong [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) lên `116px` (`h-[238px] w-auto max-w-[116px]`, `?v=4`).
+- **Kiểm chứng Chrome DevTools thực tế:** `naturalWidth: 340`, `naturalHeight: 700`; khoảng hở giữa 4 rãnh đều đạt chuẩn và `xOverlap = 0` ở cả `1440×900` (`+20px / +33.09px từ Pill 3 / +20.2px`) lẫn `1280×800` (`+20px / +18.09px từ Pill 3 / +20.2px`).
+
+### [LOG-072] Thay nền Hero Banner bằng ảnh minh họa mây & lưới tọa độ `banner-bg.webp` (chạy local chưa push)
+- **Thay đổi:**
+  - Chuyển đổi & tối ưu ảnh gốc thành [banner-bg.webp](file:///d:/Study-math/public/images/banner-bg.webp) (`1800×772`, `45 KB`) và áp dụng trực tiếp vào nền khối Banner trong [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) (`backgroundSize: "cover"`, `backgroundPosition: "center"`), đồng thời gỡ bỏ các lớp SVG mây/confetti vẽ tay thừa.
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900`):** `GET /images/banner-bg.webp?v=1` trả `200 OK`, `0` lỗi Console/404, độ tương phản chữ trắng/vàng sắc nét và bố cục hòa hợp tự nhiên.
+
+### [LOG-073] Phóng to ảnh 2 học sinh tràn đều trọn chiều cao Banner (`304×306px`) & kiểm chứng trên Chrome DevTools (chạy local chưa push)
+- **Thay đổi:**
+  - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx): Bỏ `pt` trên desktop (`lg:pt-0`) cho khung Banner, mở rộng Track 1 lên `296px` (`xl:w-[304px] -ml-2 -mb-1 self-stretch items-end`) và cân 4 rãnh `xl:grid-cols-[296px_minmax(0,1fr)_104px_296px]` (`xl:gap-4`).
+- **Kiểm chứng Chrome DevTools thực tế:**
+  - `hero-students` đạt `304×306px` đúng bằng chiều cao Banner `306px` (cách viền trên đúng `2px`, chạm sát viền đáy `-2px`), hết hoàn toàn khoảng trống phía trên.
+  - Khoảng hở 4 rãnh đều `+16px` (`xOverlap = 0`) tại cả `1440×900` (Pill 3 cách cúp `+34.89px`, toàn bộ trang khớp gọn trong `900px` không cần cuộn) lẫn `1280×800` (Pill 3 cách cúp `+19.89px`).
+
+### [LOG-074] Tích hợp 9 icon PNG trong suốt (`public/images/doodles/`) neo sát khung nội dung `max-w-7xl` & kiểm chứng `1440×900` / `1920×1080` (chạy local chưa push)
+- **Thay đổi:**
+  - Sao chép và cắt gọn đúng vùng ảnh trong suốt cho đủ 9 tệp PNG (`pi`, `ruler`, `star`, `protractor`, `compass`, `plus-minus`, `wave-yellow`, `wave-green`, `sqrt`) vào `public/images/doodles/`.
+  - Viết lại [MathDoodleBackground.tsx](file:///d:/Study-math/src/components/MathDoodleBackground.tsx): bỏ `position: fixed` dính cứng vào mép màn hình, chuyển sang `position: absolute` neo theo khung trung tâm `max-w-7xl` để toàn bộ icon ôm sát Banner & 4 thẻ Chương (`10px–20px`) và cuộn mượt theo trang ở mọi màn hình rộng (`min-[1380px]:block`).
+- **Kiểm chứng Chrome DevTools thực tế:** Toàn bộ 10/10 ảnh tải `200 OK`, khoảng cách sát khung đạt chính xác `10px–20px` (không bị trôi ra rìa ngoài ở `1920×1080`), `anyOverlapsContent = false`, `scrollWidth === innerWidth` (`0` thanh cuộn ngang, `0` lỗi Console).
+
+### [LOG-075] Nâng cấp `MathDoodleBackground` rải bất đối xứng 14 sticker + chuyển động trôi lệch pha & mở khoảng thở `1024px` (chạy local chưa push)
+- **Thay đổi:**
+  - [page.tsx](file:///d:/Study-math/src/app/page.tsx) & [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx): Đổi khung nội dung sang `max-w-4xl xl:max-w-6xl mx-auto px-4` để mở khoảng lề rộng thoáng ở cả màn hình `1024px` (`lg`), cân lại Grid 3 rãnh (`lg: 198px / 1fr / 268px`) và 4 rãnh (`xl: 262px / 1fr / 94px / 282px`) chống chồng lấn, chuẩn hóa `min-h-[52px]` tiêu đề chương và rút gọn placeholder [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx) thành `"Chọn lớp học (vd: 9/1)"`.
+  - [MathDoodleBackground.tsx](file:///d:/Study-math/src/components/MathDoodleBackground.tsx) & [globals.css](file:///d:/Study-math/src/app/globals.css): Hiển thị từ `md:block`, rải 14 sticker bất đối xứng thụt thò tự nhiên (6 bên trái, 8 bên phải, gồm đủ 9 PNG trong `/images/doodles/` và 4 mảnh confetti), gán chuyển động trôi bồng bềnh lệch pha (`doodle-float-a`/`b`, biên độ `translateY(-6px)` + xoay `±3deg`, 14 cặp `animationDuration` `4.1s–7.4s` & `animationDelay` `-0.2s–-3.4s` độc lập, tôn trọng `prefers-reduced-motion: reduce`).
+- **Kiểm chứng Chrome DevTools thực tế (`1024×768`, `1280×800`, `1440×900`):** PASS 100% — `0` thanh cuộn ngang, `0px` chồng lấn trong Banner (`+16px` tại `1024px`, `+14px` và Pill 3 cách cúp `+28.16px` tại `1280px` & `1440px`), cả 14 sticker hiển thị rõ và trôi lệch pha độc lập trên cả 3 độ phân giải.
+
+### [LOG-076] Dịu màu nền gradient & thẻ bài học trang `/courses` chống chóa mắt (chạy local chưa push)
+- **Thay đổi:**
+  - [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx) & [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx): Chuyển nền chuyển sắc từ tông sáng chóa `#FEF9C3 → #EFF6FF → #F3E8FF` sang tông dịu mắt có độ sâu ấm–lạnh `linear-gradient(135deg, #ECE4CE 0%, #D9E5F7 50%, #E1D9F5 100%)` kết hợp lưới ô ly mảnh `rgba(67, 56, 202, 0.075)`.
+  - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx): Đổi nền thanh tiến độ & nút chuyển chương từ trắng gắt `#FFFFFF` sang `#F8FAFC/95`, đồng thời phủ nền pastel dịu theo từng chương (`#F2F6FF`, `#EFFBF5`, `#FEF9EC`, `#F8F3FF`) lên các thẻ bài học và đồng bộ chiều rộng `max-w-4xl xl:max-w-6xl`.
+
+### [LOG-077] Tái thiết kế khác biệt hoàn toàn không gian học `/courses` (nền 4 sắc dịu mắt, 10 icon thành tích riêng, Chapter Studio Hero & Quest Cards) + kiểm chứng Chrome DevTools (chạy local chưa push)
+- **Thay đổi:**
+  - Tạo [CoursesStudyBackground.tsx](file:///d:/Study-math/src/components/courses/CoursesStudyBackground.tsx) gồm 10 biểu tượng học tập & thành tích riêng biệt hoàn toàn với trang chủ (mũ tốt nghiệp, sách song ngữ mở, tia sét, nhãn `A+`, cúp vàng mini, huy chương, tay cầm game, hồng tâm, sao kim cương, tên lửa mini) rải bất đối xứng với chuyển động trôi lệch pha (`4.4s–7.3s`); sửa triệt để lỗi Tailwind v3 `w-13` → `w-[52px]` phát hiện qua Chrome DevTools.
+  - [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx) & [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx): Áp dụng nền chuyển sắc 4 màu rực rỡ dịu mắt Hồng – Tím – Xanh Trời – Bạc Hà (`linear-gradient(135deg, #FBCFE8 0%, #DDD6FE 34%, #BAE6FD 68%, #A7F3D0 100%)`) kèm chấm tọa độ mềm `26px`.
+  - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx): Thiết kế **Chapter Studio Hero** tự đổi dải gradient theo từng chương (Xanh dương / Xanh ngọc / Cam hổ phách / Tím hồng) tích hợp sẵn 4 tab chuyển chương, 3 pill thống kê và thanh tiến độ riêng của chương; chuyển lưới bài học sang **Quest Cards** nền kem dịu `#FFFEFA` có dải tiêu đề màu trên cùng (`BÀI 01..12`), lưới học phần 2×2 (`Từ vựng`, `Lý thuyết`, `Bài tập`, `Mini-Game`) và nút 3D nổi khối.
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900` & `1024×768`):** PASS 100% — cả 10/10 icon học tập kích thước chuẩn (`37–71px`), chuyển màu mượt qua Chương 1 → Chương 2 → Chương 4, toàn bộ trang khớp gọn 100% không có thanh cuộn thừa ở cả `1440×900` lẫn `1024×768`, `0` lỗi Console/404.
+
+### [LOG-078] Đồng bộ nền lưới `32px × 32px` + gradient `/courses` tự đổi động theo màu chủ đạo 4 Chương ngoài trang chủ (chạy local chưa push)
+- **Thay đổi:**
+  - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx), [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx), [courses/loading.tsx](file:///d:/Study-math/src/app/(student)/courses/loading.tsx): Chuyển wrapper toàn trang vào `CoursesDashboardClient` dùng nền lưới ô ly `32px × 32px` kết hợp gradient tự đổi động khi bấm chuyển tab Chương, khớp 100% màu chủ đạo ngoài trang chủ:
+    - **Chương 1 (Xanh Dương `#2563EB`):** lưới `rgba(37, 99, 235, 0.11)` + `#BFDBFE → #DBEAFE → #C7D2FE`.
+    - **Chương 2 (Xanh Ngọc `#10B981`):** lưới `rgba(16, 185, 129, 0.13)` + `#A7F3D0 → #D1FAE5 → #99F6E4`.
+    - **Chương 3 (Vàng Cam `#F59E0B`):** lưới `rgba(217, 119, 6, 0.13)` + `#FDE68A → #FEF3C7 → #FED7AA`.
+    - **Chương 4 (Tím Hồng `#9333EA`):** lưới `rgba(147, 51, 234, 0.12)` + `#DDD6FE → #F3E8FF → #FBCFE8`.
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900`):** PASS 100% qua cả 4 Chương — lưới `32px × 32px`, gradient nền, Hero Studio và thanh tiêu đề/nút thẻ bài học đồng bộ tức thì theo đúng mã màu chủ đạo, `0` lỗi Console/404, `0` tràn ngang.
+
+### [LOG-079] Tách thanh Chương ra khỏi Banner, làm dịu màu nút/gradient, phóng to ảnh Chương & Bài học và random 14 icon Margin Framing (chạy local chưa push)
+- **Thay đổi:**
+  - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx):
+    - Tách 4 tab chuyển chương (`Chương 1..4`) và 3 pill thống kê (`72 từ IPA`, `X/16 bài tập`, `X/12 huy hiệu`) lên hàng riêng phía trên Banner.
+    - Làm dịu sắc độ gradient Banner và màu nút (Xanh dương `#356CE0 → #4C7FE8`, Xanh ngọc `#1E9871 → #30B086`, Vàng cam `#D5872A → #E39B3E`, Tím `#844BD2 → #9E63E4`), giữ nguyên nền lưới `32px × 32px` đổi động theo từng chương.
+    - Phóng to logo tròn của Chương (`112×112px`, dùng `<img>` kèm `?v=4` chống cache ảnh cũ của Next.js) kèm nút nhanh **`Bắt đầu / Tiếp tục Bài XX →`** phía trên khung tiến độ; phóng to ảnh từng Bài học lên **`176×176px`** căn giữa ở đầu thẻ bài học với màu thẻ/nút theo trạng thái (`Hoàn thành`, `Đang học`, `Sẵn sàng học`).
+  - [CoursesStudyBackground.tsx](file:///d:/Study-math/src/components/courses/CoursesStudyBackground.tsx): Xây dựng lớp trang trí **Margin Framing / Peripheral Scatter + Asymmetric Floating Doodles + Ambient Confetti** gồm 14 vị trí bất đối xứng và 9 mảnh confetti nền, tự **random từ kho 18 icon die-cut** (π, compa, thước kẻ, thước đo góc, máy tính 4 phím, bút chì, cúp, `%`, `±`, `√`, sao, mũ tốt nghiệp, sách song ngữ, `A+`, tay cầm game, huy chương, tên lửa) mỗi lần vào trang và mỗi khi đổi Chương.
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900`):** PASS 100% — thanh Chương tách riêng phía trên Banner (`gap: 16px`), toàn bộ trang khớp gọn `1440×900` không tràn ngang/dọc, cả 14 icon random thay đổi tức thì khi chuyển Chương 1 → Chương 2 → Chương 4, `0` lỗi Console/404.
+
+### [LOG-080] Tích hợp lớp 14 icon random Margin Framing & nền lưới đổi theo Chương cho `/lessons/[slug]` + kiểm chứng Chrome DevTools (chạy local chưa push)
+- **Thay đổi:**
+  - [CoursesStudyBackground.tsx](file:///d:/Study-math/src/components/courses/CoursesStudyBackground.tsx): Mở rộng hỗ trợ `seedKey` (băm deterministic cho SSR + random trên client mỗi khi đổi bài/tab) và chế độ `subtle` (`opacity-85`) dịu mắt khi đọc bài học.
+  - [LessonWorkspace.tsx](file:///d:/Study-math/src/components/lesson/LessonWorkspace.tsx): Áp dụng nền lưới `32px × 32px` đồng bộ theo `chapterNumber` (khớp 4 Chương của `/courses`) và nhúng `<CoursesStudyBackground seedKey="lesson-{chapter}-{lesson}-{activeTab}" subtle />` để 14 sticker die-cut + 9 mảnh confetti random ở hai bên lề mỗi khi vào bài hoặc chuyển giữa 4 tab (`Từ vựng`, `Lý thuyết`, `Bài tập`, `Game`).
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900`):** PASS 100% — xác nhận logo tròn Chương 1 (`?v=4`) sắc nét trên `/courses`; tại `/lessons/lesson-01-linear-equations-two-variables`, cả 14 icon + 9 confetti hiển thị dịu (`opacity: 0.85`), kích thước gọn (`<= 68px`), không đè lên `<main>` (`anyOverlapsMain = false`), đổi random tức thì khi chuyển tab `Từ vựng` → `Lý thuyết`, `0` tràn ngang, `0` lỗi Console/404.
+
+### [LOG-081] Thu gọn khung neo 14 icon trên `/lessons/[slug]` về `max-w-[1220px]` ôm sát không gian học bài (chạy local chưa push)
+- **Thay đổi:**
+  - [CoursesStudyBackground.tsx](file:///d:/Study-math/src/components/courses/CoursesStudyBackground.tsx) & [LessonWorkspace.tsx](file:///d:/Study-math/src/components/lesson/LessonWorkspace.tsx): Thêm prop `frameClassName="max-w-[1220px]"` và `visibilityClassName="hidden xl:block"` cho trang học bài để kéo 14 sticker die-cut + 9 mảnh confetti lại gần khung học bài (`23px–62px` tính từ thanh 4 Tab) đồng nhất với `/courses` thay vì dạt ra sát mép ngoài màn hình.
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900` & `1280×800`):** PASS 100% — khoảng cách tới thanh 4 Tab cố định `23.3px–62.1px` trên cả 2 độ phân giải, `anyOverlapsContent = false`, `0` tràn ngang.
+
+### [LOG-082] Xóa toàn bộ icon trang trí trong trang học bài `/lessons/[slug]` & nâng cấp đồng bộ 14 icon die-cut random cho Trang chủ `/` (chạy local chưa push)
+- **Thay đổi:**
+  - [LessonWorkspace.tsx](file:///d:/Study-math/src/components/lesson/LessonWorkspace.tsx): Gỡ hoàn toàn lớp icon hai bên lề để học sinh tập trung 100% khi học từ vựng, đọc lý thuyết, làm bài tập và chơi game (chỉ giữ nền lưới `32px × 32px` đổi dịu theo Chương).
+  - [MathDoodleBackground.tsx](file:///d:/Study-math/src/components/MathDoodleBackground.tsx): Nâng cấp Trang chủ `/` dùng chung hệ thống 14 sticker die-cut random + 9 mảnh confetti nền (**Margin Framing / Peripheral Scatter + Asymmetric Floating Doodles**) đồng bộ ngôn ngữ thị giác với `/courses`.
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900`):** PASS 100% — Trang chủ `/` hiển thị sắc nét đủ 14 icon + 9 confetti (`<= 67.2px`, `anyOverlapsMain = false`, `0` lỗi Console/404); trang bài học `/lessons/[slug]` có `0` icon trang trí (`distraction-free`), nền lưới theo Chương sạch sẽ.
+
+### [LOG-083] Làm ảnh thẻ bài học `/courses` tràn viền `aspect-square` & tinh gọn 4 thẻ Chương Trang chủ `/` (chạy local chưa push)
+- **Thay đổi:**
+  - [CoursesDashboardClient.tsx](file:///d:/Study-math/src/components/courses/CoursesDashboardClient.tsx): Đưa ảnh minh họa từng bài học lên ngay dưới dải tiêu đề `BÀI XX` với khung **tràn viền toàn chiều ngang thẻ** (`aspect-square w-full border-b-2 border-slate-900`, `object-cover`), không cắt mất chữ/công thức trong ảnh gốc 1:1.
+  - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx): Lược bỏ hoàn toàn nhãn số bài học (`X bài học`), dòng `0/X bài hoàn thành` và thanh progress trên 4 thẻ Chương ở màn hình chưa đăng nhập (`/`), chỉ giữ huy hiệu tròn chương, tên chương song ngữ và nút **`Vào học ngay →`**.
+- **Kiểm chứng Chrome DevTools thực tế (`1440×900`):** PASS 100% — trên `/`, cả 4 thẻ Chương thẳng hàng tuyệt đối (`height: 315.6px`, `0` nhãn số bài/tiến độ, vừa khít `1440×900`); trên `/courses`, ảnh bài học phủ trọn `354.8×353.6px` đúng bằng bề ngang thẻ (`allFullBleed = true`, tỷ lệ `1:1` không méo), `0` lỗi Console/404.
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

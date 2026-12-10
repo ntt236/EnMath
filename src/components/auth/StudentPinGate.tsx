@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import {
   AlertCircle,
@@ -24,6 +25,11 @@ export interface PublicClassItem {
 
 interface StudentPinGateProps {
   initialClasses: PublicClassItem[];
+  submitLabel?: string;
+  compact?: boolean;
+  bannerStyle?: boolean;
+  popBrutalist?: boolean;
+  onSelectedStudentChange?: (studentId: string) => void;
 }
 
 function normalizeSearchText(input: string): string {
@@ -35,7 +41,14 @@ function normalizeSearchText(input: string): string {
     .trim();
 }
 
-export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
+export function StudentPinGate({
+  initialClasses,
+  submitLabel = "Vào lớp học",
+  compact = false,
+  bannerStyle = false,
+  popBrutalist = false,
+  onSelectedStudentChange,
+}: StudentPinGateProps) {
   const router = useRouter();
   const [selectedClassId, setSelectedClassId] = React.useState<string>(
     initialClasses.length === 1 ? initialClasses[0].id : ""
@@ -47,7 +60,15 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
   const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
   const dropdownRef = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLButtonElement>(null);
+  const portalMenuRef = React.useRef<HTMLDivElement>(null);
   const searchInputRef = React.useRef<HTMLInputElement>(null);
+  const [menuStyle, setMenuStyle] = React.useState<{
+    top: number;
+    left: number;
+    width: number;
+    maxHeight: number;
+  } | null>(null);
 
   const selectedClass = React.useMemo(
     () => initialClasses.find((c) => c.id === selectedClassId) ?? null,
@@ -77,14 +98,52 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
   const isStep2Done = Boolean(selectedStudentId);
   const canSubmit = isStep1Done && isStep2Done && !submitting;
 
+  // Compute viewport-anchored portal coordinates so dropdown is never clipped by overflow-hidden parents
+  React.useEffect(() => {
+    if (!studentDropdownOpen) {
+      setMenuStyle(null);
+      return;
+    }
+
+    const updatePosition = () => {
+      const trigger = triggerRef.current;
+      if (!trigger) return;
+      const rect = trigger.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom - 12;
+      const spaceAbove = rect.top - 12;
+      const openUpward = spaceBelow < 220 && spaceAbove > spaceBelow;
+      const maxHeight = Math.max(
+        160,
+        Math.min(280, openUpward ? spaceAbove - 6 : spaceBelow - 6)
+      );
+      const top = openUpward
+        ? Math.max(12, rect.top - maxHeight - 6)
+        : rect.bottom + 6;
+      setMenuStyle({
+        top,
+        left: Math.max(8, Math.min(rect.left, window.innerWidth - rect.width - 8)),
+        width: rect.width,
+        maxHeight,
+      });
+    };
+
+    updatePosition();
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [studentDropdownOpen]);
+
   // Close searchable student dropdown on outside click or Escape
   React.useEffect(() => {
     if (!studentDropdownOpen) return;
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
+      const target = event.target as Node;
+      const inTrigger = dropdownRef.current?.contains(target) ?? false;
+      const inPortal = portalMenuRef.current?.contains(target) ?? false;
+      if (!inTrigger && !inPortal) {
         setStudentDropdownOpen(false);
       }
     };
@@ -113,6 +172,7 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
   const handleClassChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedClassId(e.target.value);
     setSelectedStudentId("");
+    onSelectedStudentChange?.("");
     setStudentDropdownOpen(false);
     setStudentQuery("");
     setErrorMsg(null);
@@ -120,6 +180,7 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
 
   const handlePickStudent = (studentId: string) => {
     setSelectedStudentId(studentId);
+    onSelectedStudentChange?.(studentId);
     setStudentDropdownOpen(false);
     setErrorMsg(null);
   };
@@ -166,33 +227,45 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5">
-      {/* Step 1: Class Select (Active Blue Badge #2563EB) */}
-      <div className="space-y-2">
-        <label
-          htmlFor="class-select"
-          className="flex items-center gap-2 text-sm font-semibold text-slate-800"
-        >
-          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#2563EB] font-mono text-[11px] font-bold text-white shadow-sm shadow-blue-600/20">
-            {isStep1Done ? <Check className="h-3 w-3" /> : "1"}
-          </span>
-          <span>Lớp học</span>
-        </label>
+    <form
+      onSubmit={handleSubmit}
+      className={bannerStyle ? "space-y-3" : compact ? "space-y-4" : "space-y-5"}
+    >
+      {/* Step 1: Class Select */}
+      <div className={bannerStyle ? "" : "space-y-2"}>
+        {!bannerStyle && (
+          <label
+            htmlFor="class-select"
+            className="flex items-center gap-2 text-sm font-semibold text-slate-800"
+          >
+            <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-[#2563EB] font-mono text-[11px] font-bold text-white shadow-sm shadow-blue-600/20">
+              {isStep1Done ? <Check className="h-3 w-3" /> : "1"}
+            </span>
+            <span>Lớp học</span>
+          </label>
+        )}
         <div className="relative">
-          <School className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-blue-600" />
+          <School className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2563EB]" />
           <select
             id="class-select"
+            aria-label="Chọn lớp học"
             value={selectedClassId}
             onChange={handleClassChange}
             className={cn(
-              "h-12 w-full appearance-none rounded-xl border bg-white pl-10 pr-9 text-base font-medium text-slate-900 transition-all sm:text-[15px]",
-              isStep1Done
-                ? "border-blue-200 hover:border-blue-300"
-                : "border-slate-200 hover:border-slate-300",
-              "focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+              "w-full appearance-none rounded-xl bg-white pl-10 pr-9 font-semibold text-slate-900 transition-all",
+              bannerStyle ? "h-11 text-sm" : "h-12 text-base sm:text-[15px]",
+              popBrutalist
+                ? "border-2 border-slate-900 hover:bg-slate-50 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                : cn(
+                  "border",
+                  isStep1Done
+                    ? "border-blue-200 hover:border-blue-300"
+                    : "border-slate-200 hover:border-slate-300",
+                  "focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                )
             )}
           >
-            <option value="">Chọn lớp của em</option>
+            <option value="">Chọn lớp học</option>
             {initialClasses.map((cls) => (
               <option key={cls.id} value={cls.id}>
                 Lớp {cls.name}
@@ -203,44 +276,54 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
         </div>
       </div>
 
-      {/* Step 2: Searchable Student Picker (Active when Class selected, Locked otherwise) */}
-      <div ref={dropdownRef} className="space-y-2">
-        <label
-          id="student-picker-label"
-          className={cn(
-            "flex items-center gap-2 text-sm font-semibold transition-colors",
-            isStep2Unlocked ? "text-slate-800" : "text-slate-400"
-          )}
-        >
-          <span
+      {/* Step 2: Searchable Student Picker */}
+      <div ref={dropdownRef} className={bannerStyle ? "" : "space-y-2"}>
+        {!bannerStyle && (
+          <label
+            id="student-picker-label"
             className={cn(
-              "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold transition-colors",
-              isStep2Unlocked
-                ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/20"
-                : "bg-slate-100 text-slate-400"
+              "flex items-center gap-2 text-sm font-semibold transition-colors",
+              isStep2Unlocked ? "text-slate-800" : "text-slate-400"
             )}
           >
-            {isStep2Done ? <Check className="h-3 w-3" /> : "2"}
-          </span>
-          <span>Họ và tên học sinh</span>
-        </label>
+            <span
+              className={cn(
+                "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold transition-colors",
+                isStep2Unlocked
+                  ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/20"
+                  : "bg-slate-100 text-slate-400"
+              )}
+            >
+              {isStep2Done ? <Check className="h-3 w-3" /> : "2"}
+            </span>
+            <span>Họ và tên học sinh</span>
+          </label>
+        )}
 
         <div className="relative">
           <button
+            ref={triggerRef}
             type="button"
             disabled={!isStep2Unlocked}
-            aria-labelledby="student-picker-label"
+            aria-label="Chọn họ và tên học sinh"
             aria-expanded={studentDropdownOpen}
             onClick={() => setStudentDropdownOpen((prev) => !prev)}
             className={cn(
-              "flex h-12 w-full items-center justify-between gap-2 rounded-xl border px-3.5 text-left text-base transition-all sm:text-[15px]",
-              !isStep2Unlocked
-                ? "cursor-not-allowed border-slate-200/80 bg-slate-50 text-slate-400"
-                : studentDropdownOpen
-                  ? "border-[#2563EB] bg-white text-slate-900 ring-2 ring-blue-600/15"
-                  : isStep2Done
-                    ? "border-blue-200 bg-white font-medium text-slate-900 hover:border-blue-300"
-                    : "border-slate-200 bg-white text-slate-500 hover:border-slate-300"
+              "flex w-full items-center justify-between gap-2 rounded-xl px-3.5 text-left transition-all",
+              bannerStyle ? "min-h-[48px] py-2 text-sm" : "h-12 text-base sm:text-[15px]",
+              popBrutalist
+                ? !isStep2Unlocked
+                  ? "cursor-not-allowed border-2 border-slate-300 bg-slate-50 text-slate-400"
+                  : studentDropdownOpen
+                    ? "border-2 border-[#2563EB] bg-white text-slate-900 ring-2 ring-blue-600/20"
+                    : "border-2 border-slate-900 bg-white font-semibold text-slate-900 hover:bg-slate-50"
+                : !isStep2Unlocked
+                  ? "cursor-not-allowed border border-slate-200/80 bg-slate-50 text-slate-400"
+                  : studentDropdownOpen
+                    ? "border border-[#2563EB] bg-white text-slate-900 ring-2 ring-blue-600/15"
+                    : isStep2Done
+                      ? "border border-blue-200 bg-white font-medium text-slate-900 hover:border-blue-300"
+                      : "border border-slate-200 bg-white text-slate-600 hover:border-slate-300"
             )}
           >
             <span className="flex min-w-0 items-center gap-2.5">
@@ -250,19 +333,47 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
                 <User
                   className={cn(
                     "h-4 w-4 shrink-0",
-                    isStep2Done ? "text-blue-600" : "text-slate-400"
+                    isStep2Done ? "text-[#2563EB]" : "text-blue-500"
                   )}
                 />
               )}
-              <span className="truncate">
-                {!isStep1Done
-                  ? "Chọn lớp ở bước 1 trước"
-                  : students.length === 0
-                    ? "Lớp chưa có danh sách học sinh"
-                    : selectedStudent
-                      ? selectedStudent.full_name
-                      : "Chọn hoặc gõ tìm họ tên của em"}
-              </span>
+              {bannerStyle ? (
+                <span className="min-w-0 leading-tight">
+                  <span
+                    className={cn(
+                      "block truncate text-sm",
+                      selectedStudent
+                        ? "font-semibold text-slate-900"
+                        : isStep2Unlocked
+                          ? "font-medium text-slate-700"
+                          : "text-slate-400"
+                    )}
+                  >
+                    {!isStep1Done
+                      ? "Chọn lớp ở bước 1 trước"
+                      : students.length === 0
+                        ? "Lớp chưa có học sinh"
+                        : selectedStudent
+                          ? selectedStudent.full_name
+                          : "Chọn họ và tên của em"}
+                  </span>
+                  {!selectedStudent && isStep2Unlocked && (
+                    <span className="block text-[11px] text-slate-400">
+                      Danh sách học sinh
+                    </span>
+                  )}
+                </span>
+              ) : (
+                <span className="truncate">
+                  {!isStep1Done
+                    ? "Chọn lớp ở bước 1 trước"
+                    : students.length === 0
+                      ? "Lớp chưa có danh sách học sinh"
+                      : selectedStudent
+                        ? selectedStudent.full_name
+                        : "Chọn hoặc gõ tìm họ tên của em"}
+                </span>
+              )}
             </span>
             <ChevronDown
               className={cn(
@@ -272,58 +383,79 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
             />
           </button>
 
-          {/* Searchable Pre-Populated Student List Popover */}
-          {studentDropdownOpen && isStep2Unlocked && (
-            <div className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-[0_12px_32px_rgba(15,23,42,0.10)]">
-              <div className="border-b border-slate-100 p-2">
-                <div className="relative">
-                  <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
-                  <input
-                    ref={searchInputRef}
-                    type="text"
-                    value={studentQuery}
-                    onChange={(e) => setStudentQuery(e.target.value)}
-                    placeholder="Gõ tên để lọc nhanh..."
-                    className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm"
-                  />
-                </div>
-              </div>
-
-              <ul
-                role="listbox"
-                className="max-h-56 overflow-y-auto py-1"
-              >
-                {filteredStudents.length === 0 ? (
-                  <li className="px-3.5 py-4 text-center text-xs text-slate-400">
-                    Không tìm thấy tên &ldquo;{studentQuery}&rdquo; trong lớp
-                  </li>
-                ) : (
-                  filteredStudents.map((stu) => {
-                    const isPicked = stu.id === selectedStudentId;
-                    return (
-                      <li key={stu.id} role="option" aria-selected={isPicked}>
-                        <button
-                          type="button"
-                          onClick={() => handlePickStudent(stu.id)}
-                          className={cn(
-                            "flex w-full items-center justify-between gap-2 px-3.5 py-2 text-left text-sm transition-colors",
-                            isPicked
-                              ? "bg-blue-50 font-semibold text-[#2563EB]"
-                              : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
-                          )}
-                        >
-                          <span className="truncate">{stu.full_name}</span>
-                          {isPicked && (
-                            <Check className="h-4 w-4 shrink-0 text-[#2563EB]" />
-                          )}
-                        </button>
-                      </li>
-                    );
-                  })
+          {/* Searchable Pre-Populated Student List Portal (never clipped by overflow-hidden ancestors) */}
+          {studentDropdownOpen &&
+            isStep2Unlocked &&
+            menuStyle &&
+            typeof document !== "undefined" &&
+            createPortal(
+              <div
+                ref={portalMenuRef}
+                style={{
+                  position: "fixed",
+                  top: `${menuStyle.top}px`,
+                  left: `${menuStyle.left}px`,
+                  width: `${menuStyle.width}px`,
+                  zIndex: 9999,
+                }}
+                className={cn(
+                  "overflow-hidden rounded-xl bg-white",
+                  popBrutalist
+                    ? "border-2 border-slate-900 shadow-[4px_4px_0px_#0F172A]"
+                    : "border border-slate-200 shadow-[0_12px_32px_rgba(15,23,42,0.14)]"
                 )}
-              </ul>
-            </div>
-          )}
+              >
+                <div className="border-b border-slate-100 p-2">
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                    <input
+                      ref={searchInputRef}
+                      type="text"
+                      value={studentQuery}
+                      onChange={(e) => setStudentQuery(e.target.value)}
+                      placeholder="Gõ tên để lọc nhanh..."
+                      className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50/70 pl-8 pr-3 text-base text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:bg-white focus:outline-none sm:text-sm"
+                    />
+                  </div>
+                </div>
+
+                <ul
+                  role="listbox"
+                  style={{ maxHeight: `${Math.max(110, menuStyle.maxHeight - 54)}px` }}
+                  className="overflow-y-auto py-1"
+                >
+                  {filteredStudents.length === 0 ? (
+                    <li className="px-3.5 py-4 text-center text-xs text-slate-400">
+                      Không tìm thấy tên &ldquo;{studentQuery}&rdquo; trong lớp
+                    </li>
+                  ) : (
+                    filteredStudents.map((stu) => {
+                      const isPicked = stu.id === selectedStudentId;
+                      return (
+                        <li key={stu.id} role="option" aria-selected={isPicked}>
+                          <button
+                            type="button"
+                            onClick={() => handlePickStudent(stu.id)}
+                            className={cn(
+                              "flex w-full items-center justify-between gap-2 px-3.5 py-2 text-left text-sm transition-colors",
+                              isPicked
+                                ? "bg-blue-50 font-semibold text-[#2563EB]"
+                                : "text-slate-700 hover:bg-slate-50 hover:text-slate-900"
+                            )}
+                          >
+                            <span className="truncate">{stu.full_name}</span>
+                            {isPicked && (
+                              <Check className="h-4 w-4 shrink-0 text-[#2563EB]" />
+                            )}
+                          </button>
+                        </li>
+                      );
+                    })
+                  )}
+                </ul>
+              </div>,
+              document.body
+            )}
         </div>
       </div>
 
@@ -337,16 +469,29 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
         </div>
       )}
 
-      {/* Primary CTA Button with Tactile Disabled vs Ready State */}
+      {/* Primary CTA Button */}
       <div className="pt-1">
         <button
           type="submit"
           disabled={!canSubmit}
           className={cn(
-            "inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[15px] font-semibold transition-all",
-            canSubmit
-              ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/20 hover:bg-[#1D4ED8] active:scale-[0.99]"
-              : "cursor-not-allowed border border-slate-200/80 bg-slate-100 text-slate-400"
+            "inline-flex w-full items-center justify-center gap-2 rounded-xl transition-all",
+            popBrutalist
+              ? cn(
+                "h-12 text-sm font-extrabold",
+                canSubmit
+                  ? "border-2 border-slate-900 bg-[#FACC15] text-slate-950 shadow-[3px_3px_0px_#0F172A] hover:bg-[#FDE047] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                  : "cursor-not-allowed border-2 border-slate-400 bg-slate-200 text-slate-500 shadow-none"
+              )
+              : cn(
+                "font-semibold",
+                bannerStyle ? "h-11 text-sm" : "h-12 text-[15px]",
+                canSubmit
+                  ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/25 hover:bg-[#1D4ED8] active:scale-[0.99]"
+                  : bannerStyle
+                    ? "cursor-not-allowed bg-[#2563EB]/60 text-white/95"
+                    : "cursor-not-allowed border border-slate-200/80 bg-slate-100 text-slate-400"
+              )
           )}
         >
           {submitting ? (
@@ -356,8 +501,8 @@ export function StudentPinGate({ initialClasses }: StudentPinGateProps) {
             </>
           ) : (
             <>
-              Vào lớp học
-              <ArrowRight className="h-4 w-4" />
+              <span>{submitLabel}</span>
+              {!submitLabel.includes("🚀") && <ArrowRight className="h-4 w-4" />}
             </>
           )}
         </button>

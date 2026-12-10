@@ -92,3 +92,46 @@
   font-feature-settings: normal;
   letter-spacing: 0.015em;
 }
+
+/* Chuyển động trôi bồng bềnh lệch pha cho các sticker Toán học (tôn trọng prefers-reduced-motion) */
+@keyframes doodle-float-a {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--d-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(calc(var(--d-rot, 0deg) + 3deg));
+  }
+}
+
+@keyframes doodle-float-b {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(var(--d-rot, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(calc(var(--d-rot, 0deg) - 3deg));
+  }
+}
+
+.doodle-float-a {
+  animation-name: doodle-float-a;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+.doodle-float-b {
+  animation-name: doodle-float-b;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-float-a,
+  .doodle-float-b {
+    animation: none !important;
+    transform: rotate(var(--d-rot, 0deg));
+  }
+}

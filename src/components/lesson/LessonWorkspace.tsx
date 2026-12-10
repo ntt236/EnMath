@@ -52,6 +52,36 @@ interface LessonWorkspaceProps {
 
 type TabKey = "vocab" | "theory" | "exercise" | "game";
 
+const LESSON_CHAPTER_BACKDROPS: Record<
+  number,
+  { bgColor: string; gridRgba: string; gradient: string }
+> = {
+  1: {
+    bgColor: "#E4EEFD",
+    gridRgba: "rgba(59, 115, 232, 0.085)",
+    gradient:
+      "linear-gradient(135deg, #FBF6DC 0%, #E5EEFC 52%, #E6E2FA 100%)",
+  },
+  2: {
+    bgColor: "#DFF7EC",
+    gridRgba: "rgba(30, 158, 118, 0.09)",
+    gradient:
+      "linear-gradient(135deg, #FBF6DC 0%, #DCF5EA 52%, #DCF2F4 100%)",
+  },
+  3: {
+    bgColor: "#FDF2D6",
+    gridRgba: "rgba(212, 136, 40, 0.095)",
+    gradient:
+      "linear-gradient(135deg, #FBF2CC 0%, #FBEED9 52%, #F9E5D8 100%)",
+  },
+  4: {
+    bgColor: "#EFE5FB",
+    gridRgba: "rgba(139, 79, 217, 0.09)",
+    gradient:
+      "linear-gradient(135deg, #FBF5DF 0%, #EFE5FB 52%, #F8E3F2 100%)",
+  },
+};
+
 const TABS: Array<{
   key: TabKey;
   label: string;
@@ -142,40 +172,59 @@ export function LessonWorkspace({
     }
   };
 
+  const chapterBackdrop =
+    LESSON_CHAPTER_BACKDROPS[chapterNumber] ?? LESSON_CHAPTER_BACKDROPS[1];
+
   return (
-    <div className="min-h-screen bg-canvas">
-      {/* Compact Contained Topbar — canvas-matched outer margin, flat white inner bar aligned strictly with <main> */}
-      <header className="sticky top-0 z-30 bg-canvas pb-2 pt-3">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <div className="flex min-h-[3.5rem] items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3.5 py-2 sm:px-5">
+    <div
+      className="relative min-h-screen"
+      style={{
+        backgroundColor: chapterBackdrop.bgColor,
+        backgroundImage: `
+          linear-gradient(to right, ${chapterBackdrop.gridRgba} 1px, transparent 1px),
+          linear-gradient(to bottom, ${chapterBackdrop.gridRgba} 1px, transparent 1px),
+          ${chapterBackdrop.gradient}
+        `,
+        backgroundSize: "32px 32px, 32px 32px, 100% 100%",
+      }}
+    >
+      {/* Harmonized Pop-EdTech Sticky Lesson Topbar */}
+      <header
+        className="sticky top-0 z-30 border-b-2 border-slate-900 text-white shadow-sm"
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, #1D4ED8 0%, #4338CA 50%, #7E22CE 100%)",
+        }}
+      >
+        <div className="mx-auto flex min-h-[3.75rem] max-w-6xl items-center justify-between gap-3 px-4 py-2 sm:px-6">
           {/* Left: Back to Chapter + Compact Bilingual Lesson Title */}
           <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
             {exerciseFocusLocked ? (
               <span
                 title="Đang làm bài tập — Nộp bài để rời khỏi trang"
-                className="inline-flex shrink-0 cursor-not-allowed items-center gap-1 rounded-lg border border-status-warning-border bg-status-warning-bg px-2.5 py-1 text-xs font-medium text-status-warning-text"
+                className="inline-flex shrink-0 cursor-not-allowed items-center gap-1 rounded-xl border-2 border-slate-900 bg-[#FDE047] px-2.5 py-1 text-xs font-extrabold text-slate-950 shadow-[2px_2px_0px_#0F172A]"
               >
                 <Lock className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Đang làm bài</span>
               </span>
             ) : (
               <Link
-                href="/courses"
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line bg-canvas px-2.5 py-1 text-xs font-medium text-ink-secondary transition-colors hover:border-line-strong hover:text-ink-primary"
+                href={`/courses?chapter=${chapterNumber}`}
+                className="inline-flex shrink-0 items-center gap-1 rounded-xl border-2 border-slate-900 bg-[#FACC15] px-2.5 py-1 text-xs font-extrabold text-slate-950 shadow-[2px_2px_0px_#0F172A] transition-all hover:bg-[#FDE047] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 <span>Chương {chapterNumber}</span>
               </Link>
             )}
 
-            <span className="hidden h-4 w-px shrink-0 bg-line sm:block" />
+            <span className="hidden h-5 w-px shrink-0 bg-white/30 sm:block" />
 
             <div className="min-w-0 flex-1 leading-tight">
-              <h1 className="truncate text-sm font-semibold text-ink-primary sm:text-base">
-                <span className="text-primary">Bài {lessonNumber}:</span>{" "}
+              <h1 className="truncate text-sm font-extrabold text-white sm:text-base">
+                <span className="text-[#FDE047]">Bài {lessonNumber}:</span>{" "}
                 {displayTitleVi}
               </h1>
-              <p className="hidden truncate text-xs text-ink-muted sm:block">
+              <p className="hidden truncate text-xs font-medium text-indigo-100/90 sm:block">
                 {displayTitleEn}
               </p>
             </div>
@@ -183,11 +232,11 @@ export function LessonWorkspace({
 
           {/* Right: Student Pill + Logout */}
           <div className="flex shrink-0 items-center gap-2">
-            <div className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-canvas px-2.5 py-1.5 text-[11px] font-medium text-ink-primary sm:px-3 sm:text-xs">
-              <span className="shrink-0 font-semibold text-primary">
+            <div className="flex items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-900 shadow-[2px_2px_0px_#0F172A] sm:px-3 sm:text-xs">
+              <span className="shrink-0 font-extrabold text-[#1D4ED8]">
                 Lớp {className}
               </span>
-              <span className="text-ink-disabled">•</span>
+              <span className="text-slate-300">•</span>
               <span className="max-w-[76px] truncate sm:max-w-[160px]">
                 {studentName}
               </span>
@@ -203,62 +252,59 @@ export function LessonWorkspace({
                   : "Thoát khỏi tài khoản"
               }
               aria-label="Thoát"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-slate-900 bg-[#9333EA] px-2.5 py-1.5 text-xs font-bold text-white shadow-[2px_2px_0px_#0F172A] transition-all hover:bg-[#EF4444] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span className="hidden sm:inline">Thoát</span>
               <LogOut className="h-3.5 w-3.5 shrink-0" />
             </button>
           </div>
-          </div>
         </div>
       </header>
 
-      {/* Flat Underline 4-Tab Bar aligned strictly with <main> */}
-      <div className="mx-auto max-w-5xl px-4 pt-1 sm:px-6">
-        <div className="border-b border-line">
-          <nav
-            aria-label="Các phần bài học"
-            className="-mb-px grid grid-cols-4 gap-0.5 sm:flex sm:gap-2"
-          >
-            {TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.key;
-              const isBlocked = exerciseFocusLocked && tab.key !== "exercise";
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  disabled={isBlocked}
-                  title={
-                    isBlocked
-                      ? "Đang làm bài tập — Hãy nộp bài để chuyển sang tab khác"
-                      : undefined
-                  }
-                  onClick={() => handleTabClick(tab.key)}
-                  className={cn(
-                    "inline-flex flex-col items-center justify-center gap-1 border-b-2 px-1.5 py-2.5 text-[11px] font-medium transition-colors sm:flex-row sm:gap-2 sm:px-4 sm:py-3 sm:text-sm",
-                    isActive
-                      ? "border-primary font-semibold text-primary"
-                      : isBlocked
-                        ? "cursor-not-allowed border-transparent text-ink-disabled opacity-60"
-                        : "border-transparent text-ink-secondary hover:border-line-strong hover:text-ink-primary"
-                  )}
-                >
-                  {isBlocked ? (
-                    <Lock className="h-3.5 w-3.5 shrink-0" />
-                  ) : (
-                    <Icon className="h-4 w-4 shrink-0" />
-                  )}
-                  <span className="truncate">{tab.label}</span>
-                </button>
-              );
-            })}
-          </nav>
-        </div>
+      {/* Pop-EdTech 4-Tab Bar aligned strictly with <main> */}
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pt-4 sm:px-6">
+        <nav
+          aria-label="Các phần bài học"
+          className="grid grid-cols-4 gap-1.5 rounded-2xl border-2 border-slate-900 bg-white p-1.5 shadow-[4px_4px_0px_#0F172A]"
+        >
+          {TABS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = activeTab === tab.key;
+            const isBlocked = exerciseFocusLocked && tab.key !== "exercise";
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                disabled={isBlocked}
+                title={
+                  isBlocked
+                    ? "Đang làm bài tập — Hãy nộp bài để chuyển sang tab khác"
+                    : undefined
+                }
+                onClick={() => handleTabClick(tab.key)}
+                className={cn(
+                  "inline-flex flex-col items-center justify-center gap-1 rounded-xl px-1.5 py-2 text-[11px] font-bold transition-all sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm",
+                  isActive
+                    ? "border-2 border-slate-900 bg-[#2563EB] text-white shadow-[2px_2px_0px_#0F172A]"
+                    : isBlocked
+                      ? "cursor-not-allowed border-2 border-transparent text-slate-400 opacity-60"
+                      : "border-2 border-transparent text-slate-700 hover:bg-slate-100 hover:text-slate-950"
+                )}
+              >
+                {isBlocked ? (
+                  <Lock className="h-3.5 w-3.5 shrink-0" />
+                ) : (
+                  <Icon className="h-4 w-4 shrink-0" />
+                )}
+                <span className="truncate">{tab.label}</span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
 
       {/* Main Workspace Area */}
-      <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-5xl px-4 py-6 sm:px-6">
         {/* Compact Part Switcher for Theory & Exercise tabs (Vocab integrates it directly into its top control row) */}
         {units.length > 1 && activeTab !== "game" && activeTab !== "vocab" && (
           <div className="mb-5 flex justify-center">

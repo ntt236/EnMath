@@ -31,7 +31,6 @@ export interface ExercisePayload {
   unitId: number;
   session: ExerciseSessionSummary | null;
   latestAttempt: LatestAttemptBreakdown | null;
-  objectiveAllCorrect: boolean;
   questions: ExerciseQuestionClient[];
   answersByQuestionId: Record<string, GradedAnswerRecord>;
 }
@@ -145,32 +144,10 @@ export async function loadUnitsExerciseData(
     const unitQuestions = allQuestions.filter(
       (q) => Number(q.unit_id) === uid
     );
-    const questionTypeById = new Map<string, string>(
-      unitQuestions.map((q) => [String(q.id), String(q.question_type)])
-    );
-    const objectiveQuestions = unitQuestions.filter(
-      (q) => String(q.question_type) !== "written"
-    );
-    const latestAnswerByQId = new Map<string, Record<string, unknown>>();
-    for (const ans of latestAnswers) {
-      latestAnswerByQId.set(String(ans.question_id), ans);
-    }
-
-    // Unlock objective (Parts I-III) answers immediately on Attempt 1 if 100% of objective questions are correct
-    const objectiveAllCorrect =
-      attemptsUsed >= 1 &&
-      objectiveQuestions.length > 0 &&
-      objectiveQuestions.every(
-        (q) => latestAnswerByQId.get(String(q.id))?.is_correct === true
-      );
-    const objectiveUnlocked = isLocked || objectiveAllCorrect;
 
     const answersByQuestionId: Record<string, GradedAnswerRecord> = {};
     for (const ans of latestAnswers) {
       const qid = String(ans.question_id);
-      const isWritten = questionTypeById.get(qid) === "written";
-      const revealPayload = isWritten ? isLocked : objectiveUnlocked;
-
       const payload = (ans.submitted_payload ?? {}) as {
         selected_key?: string;
         sub_answers?: Record<string, boolean>;
@@ -195,8 +172,9 @@ export async function loadUnitsExerciseData(
       }));
 
       answersByQuestionId[qid] = {
-        // Reveal submitted choices immediately for Parts I-III when 100% objective correct, or all parts once locked
-        submitted_payload: revealPayload ? payload : {},
+        // Strict rule: unlock submitted choices, AI details & answers ONLY when isLocked
+        // (i.e. 100% correct on Attempt 1, OR after submitting Attempt 2).
+        submitted_payload: isLocked ? payload : {},
         image_previews: isLocked ? imagePreviews : [],
         is_correct: (ans.is_correct as boolean | null) ?? null,
         sub_results: (ans.sub_results as Record<string, boolean> | null) ?? null,
@@ -204,7 +182,6 @@ export async function loadUnitsExerciseData(
         max_points: Number(ans.max_points ?? 1),
         locked_from_attempt_1: Boolean(ans.locked_from_attempt_1),
         grading_status: String(ans.grading_status ?? "auto_graded"),
-        // ANTI-CHEAT: Unlock AI written details ONLY after Attempt 2 (isLocked)
         feedback_vi: isLocked
           ? (aiDetails?.feedback_final_vi ?? (ans.ai_feedback_vi as string | null) ?? null)
           : null,
@@ -226,31 +203,27 @@ export async function loadUnitsExerciseData(
       };
     }
 
-    // ANTI-CHEAT: Strip answer_key & explanation_vi unless unlocked (100% objective right -> unlock I-III; isLocked -> unlock all)
-    const safeQuestions: ExerciseQuestionClient[] = unitQuestions.map((q) => {
-      const isWritten = String(q.question_type) === "written";
-      const revealAnswer = isWritten ? isLocked : objectiveUnlocked;
-      return {
-        id: String(q.id),
-        part_number: Number(q.part_number) as 1 | 2 | 3 | 4,
-        question_number: Number(q.question_number),
-        question_type: q.question_type as ExerciseQuestionClient["question_type"],
-        prompt_en: String(q.prompt_en ?? ""),
-        prompt_vi: String(q.prompt_vi ?? ""),
-        image_url: (q.image_url as string | null) ?? null,
-        points: Number(q.points),
-        question_payload: (q.question_payload ?? {}) as ExerciseQuestionClient["question_payload"],
-        ...(revealAnswer
-          ? {
-              answer_key: (q.answer_key ?? undefined) as ExerciseQuestionClient["answer_key"],
-              explanation_vi:
-                typeof q.explanation_vi === "string"
-                  ? q.explanation_vi
-                  : undefined,
-            }
-          : {}),
-      };
-    });
+    // ANTI-CHEAT: Strip answer_key & explanation_vi unless isLocked === true (100% on Attempt 1 or Attempt 2 done)
+    const safeQuestions: ExerciseQuestionClient[] = unitQuestions.map((q) => ({
+      id: String(q.id),
+      part_number: Number(q.part_number) as 1 | 2 | 3 | 4,
+      question_number: Number(q.question_number),
+      question_type: q.question_type as ExerciseQuestionClient["question_type"],
+      prompt_en: String(q.prompt_en ?? ""),
+      prompt_vi: String(q.prompt_vi ?? ""),
+      image_url: (q.image_url as string | null) ?? null,
+      points: Number(q.points),
+      question_payload: (q.question_payload ?? {}) as ExerciseQuestionClient["question_payload"],
+      ...(isLocked
+        ? {
+            answer_key: (q.answer_key ?? undefined) as ExerciseQuestionClient["answer_key"],
+            explanation_vi:
+              typeof q.explanation_vi === "string"
+                ? q.explanation_vi
+                : undefined,
+          }
+        : {}),
+    }));
 
     resultMap.set(uid, {
       unitId: uid,
@@ -288,7 +261,6 @@ export async function loadUnitsExerciseData(
             duration_seconds: Number(latestAttempt.duration_seconds ?? 0),
           }
         : null,
-      objectiveAllCorrect,
       questions: safeQuestions,
       answersByQuestionId,
     });

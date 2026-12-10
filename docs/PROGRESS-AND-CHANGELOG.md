@@ -409,6 +409,10 @@
   - [submit/route.ts](file:///d:/Study-math/src/app/api/student/exercises/submit/route.ts): Nếu học sinh đã đúng 100% Phần I–III ở Lần 1 và bấm làm tiếp Lần 2 để nộp/sửa Phần IV (Tự luận), máy chủ tự giữ nguyên kết quả 100% Phần I–III (`locked_from_attempt_1: true`); nếu Lần 1 sai Trắc nghiệm thì Lần 2 vẫn làm lại độc lập từ đầu.
   - [ExerciseWorkspace.tsx](file:///d:/Study-math/src/components/lesson/exercise/ExerciseWorkspace.tsx) & [MultipleChoicePart.tsx](file:///d:/Study-math/src/components/lesson/exercise/MultipleChoicePart.tsx): Hiển thị banner chúc mừng mở đáp án ngay khi đúng hết Trắc nghiệm ở Lần 1, đồng thời giữ nút **`Nộp / Sửa Tự luận (Lần 2)`** (nếu còn Phần IV) hoặc **`Luyện lại Lần 2`** (nếu còn câu Trắc nghiệm sai).
 
+### [LOG-059] Chốt luật 100% toàn bài ở Lần 1 → hoàn thành & mở đáp án luôn; sai ≥ 1 câu bất kỳ → chỉ báo Đúng/Sai và làm lại Lần 2 từ đầu
+- **Thay đổi:**
+  - [load-unit-exercise.ts](file:///d:/Study-math/src/lib/exercises/load-unit-exercise.ts), [submit/route.ts](file:///d:/Study-math/src/app/api/student/exercises/submit/route.ts), [ExerciseWorkspace.tsx](file:///d:/Study-math/src/components/lesson/exercise/ExerciseWorkspace.tsx): Bỏ tách mở riêng Phần I–III. Chỉ khi học sinh đúng 100% tất cả các câu trong đề ở Lần 1 (`isNowLocked = true`) mới kết thúc luôn (không cần làm Lần 2) và mở toàn bộ đáp án + lời giải kèm banner chúc mừng xanh; nếu sai bất kỳ 1 câu nào ở Lần 1 thì chỉ hiển thị câu Đúng / Sai (không mở bất kỳ đáp án nào) để học sinh xem lại và làm lại Lần 2 hoàn toàn từ đầu.
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

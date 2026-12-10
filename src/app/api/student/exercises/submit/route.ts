@@ -194,55 +194,7 @@ export async function POST(request: Request) {
       }
     }
 
-    // 5. Grade all 4 parts deterministically
-    // If Attempt 2 is submitted after student ALREADY got 100% of objective (Parts I-III) right on Attempt 1,
-    // preserve their verified 100% objective answers so they only need to submit/improve Part IV.
-    const preservedAtt1ObjectiveByQId = new Map<
-      string,
-      {
-        submitted_payload: Record<string, unknown>;
-        sub_results: Record<string, boolean> | null;
-        score_awarded: number;
-      }
-    >();
-
-    if (attemptNumber === 2) {
-      const { data: att1Row } = await supabase
-        .from("exercise_attempts")
-        .select("id, attempt_answers(question_id, submitted_payload, is_correct, sub_results, score_awarded)")
-        .eq("session_id", session.id)
-        .eq("attempt_number", 1)
-        .maybeSingle();
-
-      const att1Answers = (
-        (att1Row?.attempt_answers as Array<{
-          question_id: string;
-          submitted_payload: Record<string, unknown>;
-          is_correct: boolean | null;
-          sub_results: Record<string, boolean> | null;
-          score_awarded: number;
-        }> | undefined) ?? []
-      );
-      const att1Map = new Map(att1Answers.map((a) => [a.question_id, a]));
-      const objectiveQs = questions.filter((q) => q.question_type !== "written");
-      const att1AllObjectiveRight =
-        objectiveQs.length > 0 &&
-        objectiveQs.every((q) => att1Map.get(q.id)?.is_correct === true);
-
-      if (att1AllObjectiveRight) {
-        for (const q of objectiveQs) {
-          const prev = att1Map.get(q.id);
-          if (prev) {
-            preservedAtt1ObjectiveByQId.set(q.id, {
-              submitted_payload: prev.submitted_payload ?? {},
-              sub_results: prev.sub_results ?? null,
-              score_awarded: Number(prev.score_awarded ?? q.points),
-            });
-          }
-        }
-      }
-    }
-
+    // 5. Grade all 4 parts deterministically (Attempt 2 always grades fresh from scratch)
     let scoreMcq = 0;
     let scoreTrueFalse = 0;
     let scoreShortAnswer = 0;
@@ -255,30 +207,6 @@ export async function POST(request: Request) {
       const maxPts = Number(q.points);
       maxTotalScore += maxPts;
       const submitted = answers[q.id] ?? {};
-
-      // Preserve 100%-correct objective answers from Attempt 1 when redoing Part IV on Attempt 2
-      const preserved = preservedAtt1ObjectiveByQId.get(q.id);
-      if (preserved && q.question_type !== "written") {
-        const awarded = preserved.score_awarded;
-        if (q.question_type === "mcq") scoreMcq += awarded;
-        else if (q.question_type === "true_false") scoreTrueFalse += awarded;
-        else if (q.question_type === "short_answer") scoreShortAnswer += awarded;
-
-        answerRowsToInsert.push({
-          question_id: q.id,
-          submitted_payload: preserved.submitted_payload,
-          is_correct: true,
-          sub_results: preserved.sub_results,
-          score_awarded: awarded,
-          max_points: maxPts,
-          locked_from_attempt_1: true,
-          grading_status: "auto_graded",
-          ai_feedback_vi: null,
-          ai_grading_details: null,
-          needs_teacher_review: false,
-        });
-        continue;
-      }
 
       if (q.question_type === "mcq") {
         const correctKey = String(
@@ -506,8 +434,8 @@ export async function POST(request: Request) {
       );
     }
 
-    // 8. Lock session on Attempt 2, or if Attempt 1 has ZERO wrong questions overall
-    // (When only objective Parts I-III are 100% right on Attempt 1, Parts I-III unlock answers immediately while Part IV remains open for Attempt 2)
+    // 8. Lock session immediately on Attempt 1 ONLY when 100% of ALL questions are correct (0 wrong);
+    // if ANY single question is wrong on Attempt 1, keep unlocked so student reviews right/wrong and redoes Attempt 2 from scratch.
     const anyAiFailed = answerRowsToInsert.some(
       (r) => r.grading_status === "ai_failed"
     );
@@ -515,14 +443,6 @@ export async function POST(request: Request) {
       !anyAiFailed &&
       answerRowsToInsert.length > 0 &&
       answerRowsToInsert.every((r) => r.is_correct === true);
-    const objectiveQuestionIds = new Set(
-      questions.filter((q) => q.question_type !== "written").map((q) => q.id)
-    );
-    const objectiveAllCorrect =
-      objectiveQuestionIds.size > 0 &&
-      answerRowsToInsert
-        .filter((r) => objectiveQuestionIds.has(String(r.question_id)))
-        .every((r) => r.is_correct === true);
     const isNowLocked = attemptNumber === 2 || allQuestionsCorrect;
 
     const totalDurationSeconds =
@@ -554,7 +474,6 @@ export async function POST(request: Request) {
       ok: true,
       attemptNumber,
       isLocked: isNowLocked,
-      objectiveAllCorrect,
       totalScore,
       maxScore: Math.round(maxTotalScore * 100) / 100,
       breakdown: {

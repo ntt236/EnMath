@@ -12,7 +12,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { MathText } from "@/components/math/MathText";
-import { speakEnglish, warmupVoices, type AccentMode } from "@/lib/speech/tts";
+import { speakEnglish, warmupVoices } from "@/lib/speech/tts";
 import { cn } from "@/lib/utils";
 
 export interface VocabItemClient {
@@ -48,7 +48,6 @@ export function VocabFlashcardDeck({
 }: VocabFlashcardDeckProps) {
   const [currentIndex, setCurrentIndex] = React.useState(0);
   const [isFlipped, setIsFlipped] = React.useState(false);
-  const [accent, setAccent] = React.useState<AccentMode>("en-GB");
   const [speakingState, setSpeakingState] = React.useState<{
     id: number;
     slow: boolean;
@@ -108,13 +107,13 @@ export function VocabFlashcardDeck({
     (item: VocabItemClient, slow = false, e?: React.MouseEvent) => {
       e?.stopPropagation();
       speakEnglish(item.term_en, {
-        accent,
+        accent: "en-GB",
         slow,
         onStart: () => setSpeakingState({ id: item.id, slow }),
         onEnd: () => setSpeakingState(null),
       });
     },
-    [accent]
+    []
   );
 
   const goPrev = React.useCallback(() => {
@@ -196,34 +195,11 @@ export function VocabFlashcardDeck({
             )}
           </div>
 
-          {/* Right: Accent Toggle (UK / US) + Counter */}
-          <div className="flex items-center gap-3">
-            {/* <div className="inline-flex rounded-lg border border-line bg-surface-subtle p-0.5 text-xs">
-              <button
-                type="button"
-                onClick={() => setAccent("en-GB")}
-                className={cn(
-                  "rounded-md px-2.5 py-1 font-medium transition-colors",
-                  accent === "en-GB"
-                    ? "bg-surface font-semibold text-primary"
-                    : "text-ink-muted hover:text-ink-primary"
-                )}
-              >
-                UK
-              </button>
-              <button
-                type="button"
-                onClick={() => setAccent("en-US")}
-                className={cn(
-                  "rounded-md px-2.5 py-1 font-medium transition-colors",
-                  accent === "en-US"
-                    ? "bg-surface font-semibold text-primary"
-                    : "text-ink-muted hover:text-ink-primary"
-                )}
-              >
-                US
-              </button>
-            </div> */}
+          {/* Right: Standard British UK Badge + Counter */}
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center rounded-md border border-line bg-surface-subtle px-2 py-0.5 font-mono text-[11px] font-semibold text-primary">
+              Giọng UK
+            </span>
 
             <span className="font-mono text-xs font-semibold tabular-nums text-ink-primary">
               {currentIndex + 1} / {items.length}
@@ -276,7 +252,7 @@ export function VocabFlashcardDeck({
                 {currentItem.ipa_uk}
               </p>
 
-              {/* Crisp Rectangular-Rounded Audio Buttons (rounded-lg, 1px border) */}
+              {/* Crisp Rectangular-Rounded UK Audio Buttons (Normal + Slow) */}
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
                 <button
                   type="button"
@@ -289,12 +265,12 @@ export function VocabFlashcardDeck({
                   )}
                 >
                   <Volume2 className="h-4 w-4" />
-                  Nghe (1.0x)
+                  Đọc bình thường
                 </button>
                 <button
                   type="button"
                   onClick={(e) => handleSpeak(currentItem, true, e)}
-                  title="Nghe chậm 0.5x"
+                  title="Đọc chậm giọng Anh – Anh (UK)"
                   className={cn(
                     "inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface px-3.5 py-2 text-xs font-medium text-ink-secondary transition-colors hover:border-primary hover:bg-primary-soft hover:text-primary sm:text-sm",
                     speakingState?.id === currentItem.id &&
@@ -303,7 +279,7 @@ export function VocabFlashcardDeck({
                   )}
                 >
                   <Snail className="h-4 w-4" />
-                  Chậm (0.5x)
+                  Đọc chậm
                 </button>
               </div>
             </div>
@@ -496,7 +472,7 @@ export function VocabFlashcardDeck({
                     type="button"
                     onClick={(e) => handleSpeak(item, false, e)}
                     aria-label={`Phát âm ${item.term_en}`}
-                    title="Nghe (1.0x)"
+                    title="Đọc bình thường (UK)"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface text-primary transition-colors hover:border-line-active hover:bg-primary-soft"
                   >
                     <Volume2 className="h-3.5 w-3.5" />
@@ -504,8 +480,8 @@ export function VocabFlashcardDeck({
                   <button
                     type="button"
                     onClick={(e) => handleSpeak(item, true, e)}
-                    aria-label={`Nghe chậm ${item.term_en}`}
-                    title="Chậm (0.5x)"
+                    aria-label={`Đọc chậm ${item.term_en}`}
+                    title="Đọc chậm (UK)"
                     className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink-secondary transition-colors hover:border-primary hover:text-primary"
                   >
                     <Snail className="h-3.5 w-3.5" />

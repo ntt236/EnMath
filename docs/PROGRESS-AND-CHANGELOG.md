@@ -418,6 +418,13 @@
   - Thêm hàm dùng chung `compareVietnameseStudentName` (`Tên cuối → Họ → Tên đệm` dùng `Intl.Collator("vi")`) tại [utils.ts](file:///d:/Study-math/src/lib/utils.ts).
   - Áp dụng đồng bộ toàn hệ thống: Trang chủ [page.tsx](file:///d:/Study-math/src/app/page.tsx), API công khai [public/classes/route.ts](file:///d:/Study-math/src/app/api/public/classes/route.ts), Quản lý lớp [teacher/classes/route.ts](file:///d:/Study-math/src/app/api/teacher/classes/route.ts), Thống kê Giáo viên [teacher/analytics/route.ts](file:///d:/Study-math/src/app/api/teacher/analytics/route.ts) và [TeacherAnalyticsDashboard.tsx](file:///d:/Study-math/src/components/teacher/TeacherAnalyticsDashboard.tsx).
 
+### [LOG-061] Chuẩn hóa phát âm giọng Anh – Anh (UK `en-GB`) đồng nhất mọi trình duyệt & chế độ Đọc bình thường / Đọc chậm
+- **Nguyên nhân:** `window.speechSynthesis` phụ thuộc hoàn toàn vào bộ giọng cài sẵn trên từng máy/trình duyệt (nhiều máy Windows/Android không có giọng `en-GB` nên tự rơi về giọng Mỹ US hoặc đọc khác nhau giữa các thiết bị).
+- **Sau khi sửa:**
+  - Tạo API phát âm chuẩn UK [api/tts/route.ts](file:///d:/Study-math/src/app/api/tts/route.ts) trả về âm thanh MP3 giọng Anh – Anh (`tl=en-GB`, có `ttsspeed=0.24` cho chế độ chậm) và cache vĩnh viễn tại Vercel Edge CDN (`Cache-Control: immutable`).
+  - Nâng cấp [tts.ts](file:///d:/Study-math/src/lib/speech/tts.ts) khóa cố định giọng UK `en-GB`, cache Blob URL trên RAM (`0ms` khi bấm nghe lại), hỗ trợ đọc chậm rõ ràng (`playbackRate = 0.78`, `preservesPitch = true`) và tự fallback về `speechSynthesis` chỉ khi mất mạng.
+  - Tinh gọn [VocabFlashcardDeck.tsx](file:///d:/Study-math/src/components/lesson/VocabFlashcardDeck.tsx) chỉ giữ duy nhất giọng **UK** cùng 2 nút **`Đọc bình thường`** và **`Đọc chậm`**, đồng bộ nhãn ở [page.tsx](file:///d:/Study-math/src/app/page.tsx) và [courses/page.tsx](file:///d:/Study-math/src/app/(student)/courses/page.tsx).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

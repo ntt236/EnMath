@@ -86,7 +86,7 @@ export default async function CoursesPage() {
                   </span>
                 </div>
                 <p className="truncate text-[11px] text-ink-muted">
-                  Thuật ngữ Anh – Việt · UK / US
+                  Thuật ngữ Anh – Việt · Giọng UK
                 </p>
               </div>
             </div>

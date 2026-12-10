@@ -52,7 +52,7 @@ async function loadPublicClasses(): Promise<PublicClassItem[]> {
 }
 
 const FEATURE_PILLS = [
-  { icon: Volume2, label: "Phát âm IPA UK/US" },
+  { icon: Volume2, label: "Phát âm IPA chuẩn UK" },
   { icon: Compass, label: "Lý thuyết song ngữ" },
   { icon: PenLine, label: "Luyện đề 2 lượt" },
 ];

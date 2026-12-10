@@ -403,6 +403,12 @@
   - [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Chỉ hiển thị `Lớp {name}` (bỏ `(X học sinh)`), tăng kích thước input/dropdown/nút lên `h-12 text-[15px]` và đổi placeholder lọc tên thành `"Gõ tên để lọc nhanh..."`.
   - [page.tsx](file:///d:/Study-math/src/app/page.tsx): Đẩy khối nội dung lên cao hơn (`pt-8 sm:pt-12 lg:pt-20`, bỏ căn giữa dọc màn hình), mở rộng khung `max-w-6xl` và tăng cỡ chữ tiêu đề (`48px`), thẻ đăng nhập (`p-7 sm:p-8`) để giao diện thoáng và nổi bật hơn.
 
+### [LOG-058] Mở ngay đáp án & lời giải khi học sinh làm đúng 100% Trắc nghiệm (Phần I–III) ở Lần 1; sai thì luyện lại Lần 2
+- **Thay đổi:**
+  - [load-unit-exercise.ts](file:///d:/Study-math/src/lib/exercises/load-unit-exercise.ts): Tính `objectiveAllCorrect` cho toàn bộ các câu Trắc nghiệm (Phần I MCQ, Phần II Đúng/Sai, Phần III Trả lời ngắn). Khi làm đúng 100% ở Lần 1 sẽ mở ngay `answer_key`, `explanation_vi` và `submitted_payload` cho Phần I–III; nếu có bất kỳ câu nào sai vẫn ẩn đáp án để học sinh luyện lại Lần 2.
+  - [submit/route.ts](file:///d:/Study-math/src/app/api/student/exercises/submit/route.ts): Nếu học sinh đã đúng 100% Phần I–III ở Lần 1 và bấm làm tiếp Lần 2 để nộp/sửa Phần IV (Tự luận), máy chủ tự giữ nguyên kết quả 100% Phần I–III (`locked_from_attempt_1: true`); nếu Lần 1 sai Trắc nghiệm thì Lần 2 vẫn làm lại độc lập từ đầu.
+  - [ExerciseWorkspace.tsx](file:///d:/Study-math/src/components/lesson/exercise/ExerciseWorkspace.tsx) & [MultipleChoicePart.tsx](file:///d:/Study-math/src/components/lesson/exercise/MultipleChoicePart.tsx): Hiển thị banner chúc mừng mở đáp án ngay khi đúng hết Trắc nghiệm ở Lần 1, đồng thời giữ nút **`Nộp / Sửa Tự luận (Lần 2)`** (nếu còn Phần IV) hoặc **`Luyện lại Lần 2`** (nếu còn câu Trắc nghiệm sai).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

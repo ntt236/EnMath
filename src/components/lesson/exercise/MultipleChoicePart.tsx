@@ -179,15 +179,15 @@ export function MultipleChoicePart({
                 })}
               </div>
 
-              {/* Official Explanation unlocked ONLY after Attempt 2 (or 100%) */}
-              {isSessionLocked && q.explanation_vi && (
+              {/* Official Explanation unlocked immediately when all objective questions are correct, or after Attempt 2 */}
+              {isSessionLocked && (q.explanation_vi || correctKey) && (
                 <div className="mt-4 flex items-start gap-2.5 rounded-xl border border-status-info-border bg-status-info-bg px-3.5 py-3 text-xs text-status-info-text">
                   <Info className="mt-0.5 h-4 w-4 shrink-0" />
                   <div>
                     <span className="font-semibold">
                       Đáp án đúng: {correctKey}.
                     </span>{" "}
-                    <MathText text={q.explanation_vi} />
+                    {q.explanation_vi && <MathText text={q.explanation_vi} />}
                   </div>
                 </div>
               )}

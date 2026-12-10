@@ -396,8 +396,11 @@ export function ExerciseWorkspace({
   const saQuestions = questions.filter((q) => q.part_number === 3);
   const writtenQuestions = questions.filter((q) => q.part_number === 4);
 
+  const objectiveUnlocked = isLocked || Boolean(data?.objectiveAllCorrect);
+
   const answeredCount = React.useMemo(() => {
     return questions.filter((q) => {
+      if (objectiveUnlocked && q.question_type !== "written") return true;
       const d = drafts[q.id];
       if (!d) return false;
       if (q.question_type === "mcq") return Boolean(d.selected_key);
@@ -410,7 +413,7 @@ export function ExerciseWorkspace({
       if (q.question_type === "written") return (d.images?.length ?? 0) > 0;
       return false;
     }).length;
-  }, [questions, drafts]);
+  }, [questions, drafts, objectiveUnlocked]);
 
   const handleSubmit = async () => {
     if (isLocked || submitting) return;
@@ -538,7 +541,7 @@ export function ExerciseWorkspace({
                 Khi đã vào làm bài, hệ thống sẽ <strong>khóa các tab Từ vựng, Lý thuyết, Game và nút rời trang</strong> để em tập trung tối đa — chỉ mở lại sau khi bấm <strong>Nộp bài</strong>.
               </li>
               <li>
-                Em được làm tối đa <strong>2 lần</strong>: Lần 1 chỉ thông báo câu nào Đúng, câu nào Sai để em làm lại ở Lần 2; sau khi nộp Lần 2 hệ thống mới mở đáp án chính xác và lời giải chi tiết.
+                Nếu làm đúng hết phần <strong>Trắc nghiệm (Phần I–III)</strong> ngay ở Lần 1, hệ thống sẽ <strong>mở đáp án và lời giải luôn</strong>; nếu còn câu chưa đúng, Lần 1 chỉ báo Đúng/Sai để em luyện lại ở <strong>Lần 2</strong>.
               </li>
             </ul>
           </div>
@@ -569,10 +572,14 @@ export function ExerciseWorkspace({
 
   // Inputs are interactive ONLY when in Focus Mode
   const inputsReadOnly = isLocked || !isFocusing;
-  // When student starts Attempt 2, show a 100% clean blank sheet (no Attempt 1 green/red markers or pre-filled answers)
+  // When student starts Attempt 2 after having wrong objective answers, show a 100% clean blank sheet.
+  // If student already got 100% of objective (Parts I-III) right on Attempt 1, keep Parts I-III unlocked with answers & locked from editing!
   const isFreshAttempt2 = attemptsUsed === 1 && !isLocked && isFocusing;
-  const visibleGraded = isFreshAttempt2 ? {} : graded;
-  const visibleAttemptsUsed = isFreshAttempt2 ? 0 : attemptsUsed;
+  const objectiveGraded = isFreshAttempt2 && !objectiveUnlocked ? {} : graded;
+  const objectiveAttemptsUsed =
+    isFreshAttempt2 && !objectiveUnlocked ? 0 : attemptsUsed;
+  const writtenGraded = isFreshAttempt2 ? {} : graded;
+  const writtenAttemptsUsed = isFreshAttempt2 ? 0 : attemptsUsed;
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 pb-16">
@@ -640,28 +647,56 @@ export function ExerciseWorkspace({
               onClick={() => void handleStartFocusAttempt()}
             >
               <Play className="h-3.5 w-3.5" />
-              Bắt đầu sửa bài (Lần 2)
+              {objectiveUnlocked
+                ? "Nộp / Sửa Tự luận (Lần 2)"
+                : "Luyện lại Lần 2"}
             </Button>
           )}
         </div>
       </div>
 
-      {/* Attempt 1 Result Summary: Shown ONLY right after Attempt 1 (hidden once student starts fresh Attempt 2) */}
+      {/* Attempt 1 Result Summary: Shown ONLY right after Attempt 1 (hidden once student starts Attempt 2) */}
       {attemptsUsed === 1 && !isLocked && !isFocusing && data?.session && (
-        <div className="space-y-3 rounded-2xl border border-status-warning-border bg-status-warning-bg p-4 text-sm text-status-warning-text">
+        <div
+          className={cn(
+            "space-y-3 rounded-2xl border p-4 text-sm",
+            objectiveUnlocked
+              ? "border-status-success-border bg-status-success-bg text-status-success-text"
+              : "border-status-warning-border bg-status-warning-bg text-status-warning-text"
+          )}
+        >
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+              {objectiveUnlocked ? (
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+              ) : (
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
+              )}
               <div className="space-y-1">
-                <p className="font-semibold">
-                  Kết quả Lần 1: Đúng{" "}
-                  {questions.filter((q) => graded[q.id]?.is_correct === true).length}/
-                  {questions.length} câu · Sai{" "}
-                  {questions.filter((q) => graded[q.id]?.is_correct !== true).length} câu
-                </p>
-                <p className="text-xs leading-relaxed">
-                  Lần 1 chỉ thông báo câu nào Đúng, câu nào Sai (chưa mở đáp án). Em có thể ôn lại Lý thuyết rồi bấm “Làm lại Lần 2” để làm lại toàn bộ bài từ đầu; xong 2 lần hệ thống mới mở đáp án chính xác.
-                </p>
+                {objectiveUnlocked ? (
+                  <>
+                    <p className="font-semibold">
+                      Xuất sắc! Em đã làm đúng hết phần Trắc nghiệm (
+                      {questions.filter((q) => q.question_type !== "written").length}/
+                      {questions.filter((q) => q.question_type !== "written").length} câu) — Đáp án và lời giải đã mở ngay bên dưới!
+                    </p>
+                    <p className="text-xs leading-relaxed">
+                      Kết quả đúng 100% phần Trắc nghiệm (Phần I–III) của em đã được giữ nguyên. Em vẫn còn Lượt 2 nếu muốn nộp hoặc cải thiện phần Tự luận (Phần IV).
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <p className="font-semibold">
+                      Kết quả Lần 1: Đúng{" "}
+                      {questions.filter((q) => graded[q.id]?.is_correct === true).length}/
+                      {questions.length} câu · Sai{" "}
+                      {questions.filter((q) => graded[q.id]?.is_correct !== true).length} câu
+                    </p>
+                    <p className="text-xs leading-relaxed">
+                      Lần 1 chỉ thông báo câu nào Đúng, câu nào Sai (chưa mở đáp án). Em có thể ôn lại Lý thuyết rồi bấm “Luyện lại Lần 2” để làm lại từ đầu; xong Lần 2 hệ thống sẽ mở đáp án chính xác.
+                    </p>
+                  </>
+                )}
               </div>
             </div>
             <Button
@@ -672,12 +707,19 @@ export function ExerciseWorkspace({
               onClick={() => void handleStartFocusAttempt()}
             >
               <Play className="h-3.5 w-3.5" />
-              Làm lại Lần 2
+              {objectiveUnlocked ? "Nộp / Sửa Tự luận (Lần 2)" : "Luyện lại Lần 2"}
             </Button>
           </div>
 
           {/* Per-question Right / Wrong Quick Jump Chips */}
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-status-warning-border/70 pt-2.5">
+          <div
+            className={cn(
+              "flex flex-wrap items-center gap-1.5 border-t pt-2.5",
+              objectiveUnlocked
+                ? "border-status-success-border/70"
+                : "border-status-warning-border/70"
+            )}
+          >
             {questions.map((q) => {
               const isRight = graded[q.id]?.is_correct === true;
               return (
@@ -769,7 +811,7 @@ export function ExerciseWorkspace({
         </div>
       )}
 
-      {/* 4 Parts of the Exercise (read-only until student enters Focus Mode; completely blank when taking fresh Attempt 2) */}
+      {/* 4 Parts of the Exercise */}
       <fieldset
         disabled={inputsReadOnly}
         className="space-y-6 disabled:opacity-95"
@@ -777,27 +819,27 @@ export function ExerciseWorkspace({
         <MultipleChoicePart
           questions={mcqQuestions}
           drafts={drafts}
-          graded={visibleGraded}
-          isSessionLocked={isLocked}
-          attemptsUsed={visibleAttemptsUsed}
+          graded={objectiveGraded}
+          isSessionLocked={objectiveUnlocked}
+          attemptsUsed={objectiveAttemptsUsed}
           onSelect={handleSelectMcq}
         />
 
         <TrueFalsePart
           questions={tfQuestions}
           drafts={drafts}
-          graded={visibleGraded}
-          isSessionLocked={isLocked}
-          attemptsUsed={visibleAttemptsUsed}
+          graded={objectiveGraded}
+          isSessionLocked={objectiveUnlocked}
+          attemptsUsed={objectiveAttemptsUsed}
           onSelectSub={handleSelectTrueFalse}
         />
 
         <ShortAnswerPart
           questions={saQuestions}
           drafts={drafts}
-          graded={visibleGraded}
-          isSessionLocked={isLocked}
-          attemptsUsed={visibleAttemptsUsed}
+          graded={objectiveGraded}
+          isSessionLocked={objectiveUnlocked}
+          attemptsUsed={objectiveAttemptsUsed}
           onChangeText={handleChangeShortAnswer}
         />
 
@@ -805,9 +847,9 @@ export function ExerciseWorkspace({
           unitId={unitId}
           questions={writtenQuestions}
           drafts={drafts}
-          graded={visibleGraded}
+          graded={writtenGraded}
           isSessionLocked={isLocked}
-          attemptsUsed={visibleAttemptsUsed}
+          attemptsUsed={writtenAttemptsUsed}
           onUpdateImages={handleUpdateWrittenImages}
         />
       </fieldset>

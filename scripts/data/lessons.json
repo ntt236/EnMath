@@ -30,28 +30,99 @@
         },
         "vocabulary": [
           {
-            "term_en": "Coefficient",
-            "ipa_uk": "/ˌkəʊɪˈfɪʃənt/",
-            "meaning_vi": "hệ số",
+            "term_en": "linear equation in two variables",
+            "ipa_uk": "/ˈlɪniər ɪˈkweɪʒən ɪn tuː ˈveəriəbəlz/",
+            "meaning_vi": "phương trình bậc nhất hai ẩn",
+            "example_math_latex": "$x + 3y = 2$ is a linear equation in two variables.",
             "order_index": 1
           },
           {
             "term_en": "ordered pair",
             "ipa_uk": "/ˈɔːdəd peə/",
-            "meaning_vi": "cặp số có thứ tự",
+            "meaning_vi": "cặp số sắp thứ tự",
+            "example_math_latex": "The ordered pair $(2, 0)$ is a solution of the equation $x + 3y = 2$.",
             "order_index": 2
+          },
+          {
+            "term_en": "solution",
+            "ipa_uk": "/səˈluːʃən/",
+            "meaning_vi": "nghiệm",
+            "example_math_latex": "The ordered pair $(2, 0)$ is a solution of the equation $x + 3y = 2$.",
+            "order_index": 3
+          },
+          {
+            "term_en": "general solution",
+            "ipa_uk": "/ˈdʒenərəl səˈluːʃən/",
+            "meaning_vi": "nghiệm tổng quát",
+            "example_math_latex": "$\\left(x, \\frac{2 - x}{3}\\right)$ is the general solution of the equation $x + 3y = 2$.",
+            "order_index": 4
+          },
+          {
+            "term_en": "geometric representation",
+            "ipa_uk": "/ˌdʒiːəˈmetrɪk ˌreprɪzenˈteɪʃən/",
+            "meaning_vi": "biểu diễn hình học",
+            "example_math_latex": "The geometric representation of the general solution $\\left(x, \\frac{2 - x}{3}\\right)$ is a line.",
+            "order_index": 5
+          },
+          {
+            "term_en": "line",
+            "ipa_uk": "/laɪn/",
+            "meaning_vi": "đường thẳng",
+            "example_math_latex": "The geometric representation of the general solution $\\left(x, \\frac{2 - x}{3}\\right)$ is a line.",
+            "order_index": 6
+          },
+          {
+            "term_en": "system",
+            "ipa_uk": "/ˈsɪstəm/",
+            "meaning_vi": "hệ",
+            "example_math_latex": "$\\begin{cases} x + y = 2 \\\\ x + 3y = 2 \\end{cases}$ is a system of two linear equations in two variables.",
+            "order_index": 7
+          },
+          {
+            "term_en": "intersect",
+            "ipa_uk": "/ˌɪntəˈsekt/",
+            "meaning_vi": "giao / cắt",
+            "example_math_latex": "If two lines intersect at one point, the system has a unique solution.",
+            "order_index": 8
+          },
+          {
+            "term_en": "parallel",
+            "ipa_uk": "/ˈpærəlel/",
+            "meaning_vi": "song song",
+            "example_math_latex": "If two lines are parallel, the system has no solution.",
+            "order_index": 9
+          },
+          {
+            "term_en": "coincide",
+            "ipa_uk": "/ˌkəʊɪnˈsaɪd/",
+            "meaning_vi": "trùng",
+            "example_math_latex": "If two lines coincide, the system has infinitely many solutions.",
+            "order_index": 10
+          },
+          {
+            "term_en": "infinitely many (solutions)",
+            "ipa_uk": "/ˈɪnfɪnətli ˈmeni (səˈluːʃənz)/",
+            "meaning_vi": "vô số nghiệm",
+            "example_math_latex": "Any linear equation in two variables has infinitely many solutions.",
+            "order_index": 11
+          },
+          {
+            "term_en": "Coefficient",
+            "ipa_uk": "/ˌkəʊɪˈfɪʃənt/",
+            "meaning_vi": "hệ số",
+            "order_index": 12
           },
           {
             "term_en": "solution set",
             "ipa_uk": "/səˈluːʃən set/",
             "meaning_vi": "tập nghiệm",
-            "order_index": 3
+            "order_index": 13
           },
           {
             "term_en": "Satisfy",
             "ipa_uk": "/ˈsætɪsfaɪ/",
             "meaning_vi": "thỏa mãn",
-            "order_index": 4
+            "order_index": 14
           }
         ],
         "questions": [
@@ -62,7 +133,7 @@
             "prompt_en": "Which is a linear equation in two variables?",
             "prompt_vi": "Phương trình nào bậc nhất hai ẩn?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -95,7 +166,7 @@
             "prompt_en": "Which pair satisfies 2x + y = 7?",
             "prompt_vi": "Cặp nào thỏa mãn 2x + y = 7?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -128,7 +199,7 @@
             "prompt_en": "Which equation represents the line through (0; 2) and (2; 0)?",
             "prompt_vi": "Phương trình nào biểu diễn đường thẳng qua (0; 2) và (2; 0)?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -161,7 +232,7 @@
             "prompt_en": "Consider x + 2y = 6 and x − y = 0.",
             "prompt_vi": "Xét hai phương trình x + 2y = 6 và x − y = 0.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -203,7 +274,7 @@
             "prompt_en": "In 3x + y = 10, find y when x = 2.",
             "prompt_vi": "Trong 3x + y = 10, tìm y khi x = 2.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -221,7 +292,7 @@
             "prompt_en": "Find k so that (1; k) satisfies 4x − y = 1.",
             "prompt_vi": "Tìm k để (1; k) thỏa mãn 4x − y = 1.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -303,28 +374,46 @@
         },
         "vocabulary": [
           {
-            "term_en": "Substitution",
-            "ipa_uk": "/ˌsʌbstɪˈtjuːʃən/",
+            "term_en": "substitution method",
+            "ipa_uk": "/ˌsʌbstɪˈtjuːʃən ˈmeθəd/",
             "meaning_vi": "phương pháp thế",
+            "example_math_latex": "To solve by the substitution method, we express $x$ in terms of $y$.",
             "order_index": 1
           },
           {
-            "term_en": "Elimination",
-            "ipa_uk": "/ɪˌlɪmɪˈneɪʃən/",
+            "term_en": "elimination method",
+            "ipa_uk": "/ɪˌlɪmɪˈneɪʃən ˈmeθəd/",
             "meaning_vi": "phương pháp cộng đại số",
+            "example_math_latex": "To solve by the elimination method, we add or subtract the equations.",
             "order_index": 2
           },
           {
-            "term_en": "unique solution",
-            "ipa_uk": "/juˈniːk səˈluːʃən/",
-            "meaning_vi": "nghiệm duy nhất",
+            "term_en": "solution",
+            "ipa_uk": "/səˈluːʃən/",
+            "meaning_vi": "nghiệm",
+            "example_math_latex": "$(x, y) = (2, 0)$ is a solution of the system of equations $\\begin{cases} x + y = 2 \\\\ x + 3y = 2 \\end{cases}$.",
             "order_index": 3
+          },
+          {
+            "term_en": "unique solution",
+            "ipa_uk": "/juːˈniːk səˈluːʃən/",
+            "meaning_vi": "nghiệm duy nhất",
+            "example_math_latex": "If two lines intersect at one point, the system has a unique solution.",
+            "order_index": 4
+          },
+          {
+            "term_en": "no solution",
+            "ipa_uk": "/nəʊ səˈluːʃən/",
+            "meaning_vi": "vô nghiệm",
+            "example_math_latex": "If two lines are parallel, the system has no solution.",
+            "order_index": 5
           },
           {
             "term_en": "infinitely many solutions",
             "ipa_uk": "/ˈɪnfɪnətli ˈmeni səˈluːʃənz/",
             "meaning_vi": "vô số nghiệm",
-            "order_index": 4
+            "example_math_latex": "If two lines coincide, the system has infinitely many solutions.",
+            "order_index": 6
           }
         ],
         "questions": [
@@ -335,7 +424,7 @@
             "prompt_en": "Solve the system x + y = 7 and x − y = 1.",
             "prompt_vi": "Giải hệ x + y = 7 và x − y = 1.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -368,7 +457,7 @@
             "prompt_en": "What does the simultaneous pair x + y = 4 and 2x + 2y = 10 tell you?",
             "prompt_vi": "Hệ x + y = 4 và 2x + 2y = 10 có bao nhiêu nghiệm?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -401,7 +490,7 @@
             "prompt_en": "If y = 2x − 1, what does x + y = 8 become after substitution?",
             "prompt_vi": "Nếu y = 2x − 1, thay vào x + y = 8 được gì?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -434,7 +523,7 @@
             "prompt_en": "Consider 2x + y = 9 and x − y = 3.",
             "prompt_vi": "Xét hệ 2x + y = 9 và x − y = 3.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -476,7 +565,7 @@
             "prompt_en": "Solve x = y + 2 and x + y = 10. Give y.",
             "prompt_vi": "Giải hệ x = y + 2, x + y = 10 và ghi giá trị y.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -494,7 +583,7 @@
             "prompt_en": "How many solutions has x + y = 5 and 3x + 3y = 15? Write your answer.",
             "prompt_vi": "Hệ x + y = 5 và 3x + 3y = 15 có bao nhiêu nghiệm?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -576,28 +665,49 @@
         },
         "vocabulary": [
           {
+            "term_en": "variable / unknown",
+            "ipa_uk": "/ˈveəriəbəl/, /ʌnˈnəʊn/",
+            "meaning_vi": "biến số / ẩn số",
+            "example_math_latex": "Let $x$ and $y$ be the unknowns representing the number of students in class A and B, respectively.",
+            "order_index": 1
+          },
+          {
+            "term_en": "condition",
+            "ipa_uk": "/kənˈdɪʃən/",
+            "meaning_vi": "điều kiện",
+            "example_math_latex": "The condition for the variables is $x > y > 0$.",
+            "order_index": 2
+          },
+          {
+            "term_en": "system of equations",
+            "ipa_uk": "/ˈsɪstəm əv ɪˈkweɪʒənz/",
+            "meaning_vi": "hệ phương trình",
+            "example_math_latex": "Using the given information, we obtain the system of equations: $\\begin{cases} x + y = 25 \\\\ x - y = 1 \\end{cases}$.",
+            "order_index": 3
+          },
+          {
             "term_en": "Each",
             "ipa_uk": "/iːtʃ/",
             "meaning_vi": "mỗi",
-            "order_index": 1
+            "order_index": 4
           },
           {
             "term_en": "in total",
             "ipa_uk": "/ɪn ˈtəʊtəl/",
             "meaning_vi": "tổng cộng",
-            "order_index": 2
+            "order_index": 5
           },
           {
             "term_en": "unit price",
             "ipa_uk": "/ˈjuːnɪt praɪs/",
             "meaning_vi": "đơn giá",
-            "order_index": 3
+            "order_index": 6
           },
           {
             "term_en": "Let x be the number of …",
             "ipa_uk": "/let eks biː ðə ˈnʌmbər əv …/",
             "meaning_vi": "Gọi x là số …",
-            "order_index": 4
+            "order_index": 7
           }
         ],
         "questions": [
@@ -608,7 +718,7 @@
             "prompt_en": "There are 12 tickets in total. Which equation represents this if x and y count the two types?",
             "prompt_vi": "Có 12 vé. Nếu x, y là số vé hai loại thì phương trình nào biểu diễn tổng số vé?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -641,7 +751,7 @@
             "prompt_en": "A rectangle has perimeter 34 m. What equation relates length l and width w?",
             "prompt_vi": "Hình chữ nhật có chu vi 34 m. Phương trình nào liên hệ chiều dài l và chiều rộng w?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -674,7 +784,7 @@
             "prompt_en": "Two riders start 45 km apart and cycle toward each other at 12 km/h and 18 km/h. When do they meet?",
             "prompt_vi": "Hai người cách nhau 45 km, đi xe đạp ngược chiều với vận tốc 12 km/h và 18 km/h. Sau bao lâu gặp nhau?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -707,7 +817,7 @@
             "prompt_en": "There are 10 items. Type A costs 6,000 VND and type B costs 4,000 VND. The total cost is 48,000 VND. Let x and y count types A and B.",
             "prompt_vi": "Có 10 món hàng. Loại A giá 6.000 đồng, loại B giá 4.000 đồng. Tổng tiền 48.000 đồng. Gọi x, y lần lượt là số món hai loại.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -749,7 +859,7 @@
             "prompt_en": "Two integers add to 27 and differ by 5. Give the larger integer.",
             "prompt_vi": "Hai số nguyên có tổng 27, hiệu 5. Tìm số lớn.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -767,7 +877,7 @@
             "prompt_en": "A rectangle has perimeter 46 m. Its length is 7 m more than its width. Give its width.",
             "prompt_vi": "Hình chữ nhật có chu vi 46 m. Chiều dài hơn chiều rộng 7 m. Tìm chiều rộng.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -849,28 +959,35 @@
         },
         "vocabulary": [
           {
+            "term_en": "linear equation in one variable",
+            "ipa_uk": "/ˈlɪniər ɪˈkweɪʒən ɪn wʌn ˈveəriəbəl/",
+            "meaning_vi": "phương trình bậc nhất một ẩn",
+            "example_math_latex": "A linear equation in one variable is of the form $ax + b = 0$ for $(a \\neq 0)$.",
+            "order_index": 1
+          },
+          {
             "term_en": "variable",
             "ipa_uk": "/ˈveəriəbəl/",
             "meaning_vi": "ẩn số",
-            "order_index": 1
+            "order_index": 2
           },
           {
             "term_en": "solution",
             "ipa_uk": "/səˈluːʃən/",
             "meaning_vi": "nghiệm",
-            "order_index": 2
+            "order_index": 3
           },
           {
             "term_en": "expand",
             "ipa_uk": "/ɪkˈspænd/",
             "meaning_vi": "bỏ ngoặc",
-            "order_index": 3
+            "order_index": 4
           },
           {
             "term_en": "check by substitution",
             "ipa_uk": "/tʃek baɪ ˌsʌbstɪˈtjuːʃən/",
             "meaning_vi": "thử lại bằng cách thế",
-            "order_index": 4
+            "order_index": 5
           }
         ],
         "questions": [
@@ -881,7 +998,7 @@
             "prompt_en": "Which equation is linear in one variable?",
             "prompt_vi": "Phương trình nào là phương trình bậc nhất một ẩn?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -914,7 +1031,7 @@
             "prompt_en": "Solve 5x − 7 = 18.",
             "prompt_vi": "Giải phương trình 5x − 7 = 18.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -947,7 +1064,7 @@
             "prompt_en": "Which step is correct when expanding 2(x − 3)?",
             "prompt_vi": "Kết quả nào đúng khi bỏ ngoặc 2(x − 3)?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -980,7 +1097,7 @@
             "prompt_en": "Consider 4(x − 1) = 2x + 6.",
             "prompt_vi": "Xét phương trình 4(x − 1) = 2x + 6.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -1022,7 +1139,7 @@
             "prompt_en": "Solve 7 − 3x = 19. Give x.",
             "prompt_vi": "Giải 7 − 3x = 19 và ghi giá trị x.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -1040,7 +1157,7 @@
             "prompt_en": "For which x is 2x + 5 equal to 17?",
             "prompt_vi": "Với x bằng bao nhiêu thì 2x + 5 bằng 17?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -1111,28 +1228,58 @@
         },
         "vocabulary": [
           {
-            "term_en": "zero product",
-            "ipa_uk": "/ˈzɪərəʊ ˈprɒdʌkt/",
-            "meaning_vi": "tích bằng không",
+            "term_en": "factor (v)",
+            "ipa_uk": "/ˈfæktə/",
+            "meaning_vi": "phân tích thành nhân tử",
+            "example_math_latex": "To solve $x^2 - 1 = 0$, we factor $x^2 - 1 = (x + 1)(x - 1)$.",
             "order_index": 1
+          },
+          {
+            "term_en": "product equation",
+            "ipa_uk": "/ˈprɒdʌkt ɪˈkweɪʒən/",
+            "meaning_vi": "phương trình tích",
+            "example_math_latex": "$(x + 1)(x - 1) = 0$ is a product equation.",
+            "order_index": 2
           },
           {
             "term_en": "denominator",
             "ipa_uk": "/dɪˈnɒmɪneɪtə/",
-            "meaning_vi": "mẫu thức",
-            "order_index": 2
+            "meaning_vi": "mẫu số / mẫu thức",
+            "example_math_latex": "In the expression $\\frac{x + 1}{x - 1}$, $x - 1$ is the denominator.",
+            "order_index": 3
+          },
+          {
+            "term_en": "common denominator",
+            "ipa_uk": "/ˈkɒmən dɪˈnɒmɪneɪtə/",
+            "meaning_vi": "mẫu số chung / mẫu thức chung",
+            "example_math_latex": "The common denominator of $\\frac{1}{x - 1}$ and $\\frac{1}{x + 1}$ is $(x + 1)(x - 1)$.",
+            "order_index": 4
+          },
+          {
+            "term_en": "restriction",
+            "ipa_uk": "/rɪˈstrɪkʃən/",
+            "meaning_vi": "điều kiện xác định",
+            "example_math_latex": "The restriction of the expression $\\frac{x + 1}{x - 1}$ is $x \\neq 1$.",
+            "order_index": 5
+          },
+          {
+            "term_en": "Zero-Product Property",
+            "ipa_uk": "/ˈzɪərəʊ ˈprɒdʌkt ˈprɒpəti/",
+            "meaning_vi": "Tính chất Tích bằng 0",
+            "example_math_latex": "By the Zero-Product Property, if $A \\cdot B = 0$ then either $A = 0$ or $B = 0$.",
+            "order_index": 6
           },
           {
             "term_en": "excluded value",
             "ipa_uk": "/ɪkˈskluːdɪd ˈvæljuː/",
             "meaning_vi": "giá trị bị loại",
-            "order_index": 3
+            "order_index": 7
           },
           {
             "term_en": "clear denominators",
             "ipa_uk": "/klɪə dɪˈnɒmɪneɪtəz/",
             "meaning_vi": "khử mẫu",
-            "order_index": 4
+            "order_index": 8
           }
         ],
         "questions": [
@@ -1273,25 +1420,68 @@
             "term_en": "inequality",
             "ipa_uk": "/ˌɪnɪˈkwɒləti/",
             "meaning_vi": "bất đẳng thức",
+            "example_math_latex": "An inequality is a mathematical statement comparing two expressions.",
             "order_index": 1
+          },
+          {
+            "term_en": "left-hand side (LHS)",
+            "ipa_uk": "/ˌleft hænd ˈsaɪd/ (/ˌel eɪtʃ ˈes/)",
+            "meaning_vi": "vế trái",
+            "example_math_latex": "In the inequality $a < b$, $a$ is the left-hand side.",
+            "order_index": 2
+          },
+          {
+            "term_en": "right-hand side (RHS)",
+            "ipa_uk": "/ˌraɪt hænd ˈsaɪd/ (/ˌɑː eɪtʃ ˈes/)",
+            "meaning_vi": "vế phải",
+            "example_math_latex": "In the inequality $a < b$, $b$ is the right-hand side.",
+            "order_index": 3
+          },
+          {
+            "term_en": "transitive property",
+            "ipa_uk": "/ˈtrænsətɪv ˈprɒpəti/",
+            "meaning_vi": "tính chất bắc cầu",
+            "example_math_latex": "If $a < b$ and $b < c$, then $a < c$ by the transitive property.",
+            "order_index": 4
+          },
+          {
+            "term_en": "same sense / direction",
+            "ipa_uk": "/seɪm sens/, /seɪm dəˈrekʃən/",
+            "meaning_vi": "cùng chiều",
+            "example_math_latex": "$a < b$ and $c < d$ are inequalities of the same direction.",
+            "order_index": 5
+          },
+          {
+            "term_en": "opposite sense / direction",
+            "ipa_uk": "/ˈɒpəzɪt sens/, /ˈɒpəzɪt dəˈrekʃən/",
+            "meaning_vi": "ngược chiều",
+            "example_math_latex": "$a < b$ and $c > d$ are inequalities of the opposite direction.",
+            "order_index": 6
+          },
+          {
+            "term_en": "inequality sign",
+            "ipa_uk": "/ˌɪnɪˈkwɒləti saɪn/",
+            "meaning_vi": "dấu bất đẳng thức",
+            "example_math_latex": "When multiplying by a negative number, reverse the inequality sign.",
+            "order_index": 7
           },
           {
             "term_en": "less than",
             "ipa_uk": "/les ðæn/",
             "meaning_vi": "nhỏ hơn",
-            "order_index": 2
+            "order_index": 8
           },
           {
             "term_en": "reverse the sign",
             "ipa_uk": "/rɪˈvɜːs ðə saɪn/",
             "meaning_vi": "đổi chiều dấu",
-            "order_index": 3
+            "order_index": 9
           },
           {
             "term_en": "positive/negative",
             "ipa_uk": "/ˈpɒzətɪv/, /ˈneɡətɪv/",
             "meaning_vi": "dương/âm",
-            "order_index": 4
+            "order_index": 10
           }
         ],
         "questions": [
@@ -1302,7 +1492,7 @@
             "prompt_en": "If a < b, which statement is always true?",
             "prompt_vi": "Nếu a < b, mệnh đề nào luôn đúng?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1335,7 +1525,7 @@
             "prompt_en": "If x > y, compare −3x and −3y.",
             "prompt_vi": "Nếu x > y, so sánh −3x và −3y.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1368,7 +1558,7 @@
             "prompt_en": "Which symbol means “is at least”?",
             "prompt_vi": "Kí hiệu nào diễn tả “ít nhất”?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1401,7 +1591,7 @@
             "prompt_en": "Suppose a < b < c.",
             "prompt_vi": "Biết a < b < c.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -1443,7 +1633,7 @@
             "prompt_en": "If 3a < 12, give the upper bound for a in the form a < … .",
             "prompt_vi": "Nếu 3a < 12, viết kết quả dưới dạng a < … .",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -1461,7 +1651,7 @@
             "prompt_en": "If −2m ≥ 10, complete m ≤ … .",
             "prompt_vi": "Nếu −2m ≥ 10, điền vào m ≤ … .",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -1543,28 +1733,64 @@
         },
         "vocabulary": [
           {
-            "term_en": "linear inequality",
-            "ipa_uk": "/ˈlɪniər ˌɪnɪˈkwɒləti/",
-            "meaning_vi": "bất phương trình bậc nhất",
+            "term_en": "inequality",
+            "ipa_uk": "/ˌɪnɪˈkwɒləti/",
+            "meaning_vi": "bất phương trình",
+            "example_math_latex": "An inequality is a mathematical statement comparing two expressions.",
             "order_index": 1
+          },
+          {
+            "term_en": "linear inequality in one variable",
+            "ipa_uk": "/ˈlɪniər ˌɪnɪˈkwɒləti ɪn wʌn ˈveəriəbəl/",
+            "meaning_vi": "bất phương trình bậc nhất một ẩn",
+            "example_math_latex": "$3x - 1 < 0$ is a linear inequality with a variable $x$.",
+            "order_index": 2
+          },
+          {
+            "term_en": "left-hand side (LHS)",
+            "ipa_uk": "/ˌleft hænd ˈsaɪd/ (/ˌel eɪtʃ ˈes/)",
+            "meaning_vi": "vế trái",
+            "example_math_latex": "In the inequality $3x - 1 < 5$, $3x - 1$ is the left-hand side.",
+            "order_index": 3
+          },
+          {
+            "term_en": "right-hand side (RHS)",
+            "ipa_uk": "/ˌraɪt hænd ˈsaɪd/ (/ˌɑː eɪtʃ ˈes/)",
+            "meaning_vi": "vế phải",
+            "example_math_latex": "In the inequality $3x - 1 < 5$, $5$ is the right-hand side.",
+            "order_index": 4
+          },
+          {
+            "term_en": "inequality sign",
+            "ipa_uk": "/ˌɪnɪˈkwɒləti saɪn/",
+            "meaning_vi": "dấu bất đẳng thức",
+            "example_math_latex": "When multiplying by a negative number, reverse the inequality sign.",
+            "order_index": 5
+          },
+          {
+            "term_en": "solution",
+            "ipa_uk": "/səˈluːʃən/",
+            "meaning_vi": "nghiệm",
+            "example_math_latex": "$x = 0$ is a solution of the inequality $3x - 6 < 0$.",
+            "order_index": 6
           },
           {
             "term_en": "solution set",
             "ipa_uk": "/səˈluːʃən set/",
             "meaning_vi": "tập nghiệm",
-            "order_index": 2
+            "order_index": 7
           },
           {
             "term_en": "number line",
             "ipa_uk": "/ˈnʌmbə laɪn/",
             "meaning_vi": "trục số",
-            "order_index": 3
+            "order_index": 8
           },
           {
             "term_en": "endpoint",
             "ipa_uk": "/ˈendpɔɪnt/",
             "meaning_vi": "điểm biên",
-            "order_index": 4
+            "order_index": 9
           }
         ],
         "questions": [
@@ -1575,7 +1801,7 @@
             "prompt_en": "Solve 2x − 5 < 9.",
             "prompt_vi": "Giải 2x − 5 < 9.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1608,7 +1834,7 @@
             "prompt_en": "Solve −3x ≥ 12.",
             "prompt_vi": "Giải −3x ≥ 12.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1641,7 +1867,7 @@
             "prompt_en": "Which graph description matches x > 2?",
             "prompt_vi": "Mô tả nào đúng với x > 2?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1674,7 +1900,7 @@
             "prompt_en": "Consider 3 − 2x > 9.",
             "prompt_vi": "Xét bất phương trình 3 − 2x > 9.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -1716,7 +1942,7 @@
             "prompt_en": "Solve 5 − 4x ≤ 17.",
             "prompt_vi": "Giải 5 − 4x ≤ 17.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -1734,7 +1960,7 @@
             "prompt_en": "Find the greatest integer solution of 3x < 17.",
             "prompt_vi": "Tìm nghiệm nguyên lớn nhất của 3x < 17.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -1837,7 +2063,7 @@
             "prompt_en": "A bag may weigh no more than 12 kg. If its weight is w, which condition applies?",
             "prompt_vi": "Túi có khối lượng không quá 12 kg. Nếu khối lượng là w thì điều kiện nào đúng?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1870,7 +2096,7 @@
             "prompt_en": "You need at least 34 chairs. Each stack has six chairs. What is the minimum number of stacks?",
             "prompt_vi": "Cần ít nhất 34 ghế. Mỗi chồng có 6 ghế. Cần ít nhất bao nhiêu chồng?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1903,7 +2129,7 @@
             "prompt_en": "After paying a 7,000 VND fee, you buy pens at 4,000 VND each. The budget is 30,000 VND. What is the maximum number of pens?",
             "prompt_vi": "Trả phí 7.000 đồng rồi mua bút 4.000 đồng/chiếc. Ngân sách 30.000 đồng. Mua nhiều nhất mấy bút?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -1936,7 +2162,7 @@
             "prompt_en": "A group has 75,000 VND. Labels cost 15,000 VND and each notebook costs 9,000 VND. Let x be the number of notebooks.",
             "prompt_vi": "Nhóm có 75.000 đồng. Nhãn dán giá 15.000 đồng, mỗi vở giá 9.000 đồng. Gọi x là số vở.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -1978,7 +2204,7 @@
             "prompt_en": "A team has 52,000 VND and spends 10,000 VND on tape. Each folder costs 7,000 VND. Find the maximum number of folders.",
             "prompt_vi": "Nhóm có 52.000 đồng và chi 10.000 đồng mua băng dính. Mỗi bìa hồ sơ giá 7.000 đồng. Mua tối đa bao nhiêu bìa?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -1996,7 +2222,7 @@
             "prompt_en": "Each box holds eight books. At least 51 books need to be packed. Find the minimum number of boxes.",
             "prompt_vi": "Mỗi hộp chứa tối đa 8 sách. Cần đóng gói ít nhất 51 sách. Cần tối thiểu bao nhiêu hộp?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -2081,40 +2307,116 @@
         },
         "vocabulary": [
           {
-            "term_en": "square root",
-            "ipa_uk": "/ˌskweə ˈruːt/",
-            "meaning_vi": "căn bậc hai",
+            "term_en": "square root of a (n)",
+            "ipa_uk": "/skweə ruːt əv eɪ/",
+            "meaning_vi": "căn bậc hai của a",
+            "example_math_latex": "A square root of $81$ is a number $x$ such that $x^2 = 81$.",
             "order_index": 1
           },
           {
-            "term_en": "principal square root",
-            "ipa_uk": "/ˈprɪnsəpəl ˌskweə ˈruːt/",
-            "meaning_vi": "căn bậc hai số học",
+            "term_en": "principal square root (n)",
+            "ipa_uk": "/ˈprɪnsəpəl skweə ruːt/",
+            "meaning_vi": "căn bậc hai số học (√a)",
+            "example_math_latex": "The principal square root of $81$ is $9$, written $\\sqrt{81} = 9$.",
             "order_index": 2
           },
           {
-            "term_en": "radicand",
-            "ipa_uk": "/ˈrædɪkænd/",
-            "meaning_vi": "biểu thức lấy căn",
+            "term_en": "opposite numbers (n)",
+            "ipa_uk": "/ˈɒpəzɪt ˈnʌmbəz/",
+            "meaning_vi": "hai số đối nhau",
+            "example_math_latex": "A positive number has two square roots, which are opposite numbers.",
             "order_index": 3
           },
           {
-            "term_en": "non-negative",
+            "term_en": "non-negative (adj)",
             "ipa_uk": "/ˌnɒn ˈneɡətɪv/",
             "meaning_vi": "không âm",
+            "example_math_latex": "A negative number has no square root; $0$ has exactly one.",
             "order_index": 4
           },
           {
-            "term_en": "absolute value",
-            "ipa_uk": "/ˌæbsəluːt ˈvæljuː/",
-            "meaning_vi": "giá trị tuyệt đối",
+            "term_en": "negative / positive (adj)",
+            "ipa_uk": "/ˈneɡətɪv/, /ˈpɒzətɪv/",
+            "meaning_vi": "âm / dương",
+            "example_math_latex": "A negative number has no square root; $0$ has exactly one.",
             "order_index": 5
           },
           {
-            "term_en": "defined",
-            "ipa_uk": "/dɪˈfaɪnd/",
-            "meaning_vi": "có nghĩa, xác định",
+            "term_en": "square root expression (n)",
+            "ipa_uk": "/skweə ruːt ɪkˈspreʃən/",
+            "meaning_vi": "căn thức bậc hai (√A)",
+            "example_math_latex": "$\\sqrt{2x + 1}$ is a square root expression.",
             "order_index": 6
+          },
+          {
+            "term_en": "radicand (n)",
+            "ipa_uk": "/ˈrædɪkænd/",
+            "meaning_vi": "biểu thức dưới dấu căn",
+            "example_math_latex": "The radicand of $\\sqrt{5 - 2x}$ is $5 - 2x$.",
+            "order_index": 7
+          },
+          {
+            "term_en": "the expression under the root",
+            "ipa_uk": "/ði ɪkˈspreʃən ˈʌndə ðə ruːt/",
+            "meaning_vi": "biểu thức lấy căn",
+            "example_math_latex": "The radicand of $\\sqrt{5 - 2x}$ is $5 - 2x$.",
+            "order_index": 8
+          },
+          {
+            "term_en": "to be defined (v)",
+            "ipa_uk": "/tə bi dɪˈfaɪnd/",
+            "meaning_vi": "xác định",
+            "example_math_latex": "$\\sqrt{A}$ is defined when $A \\ge 0$.",
+            "order_index": 9
+          },
+          {
+            "term_en": "condition for … to be defined",
+            "ipa_uk": "/kənˈdɪʃən fə … tə bi dɪˈfaɪnd/",
+            "meaning_vi": "điều kiện xác định",
+            "example_math_latex": "$\\sqrt{A}$ is defined when $A \\ge 0$.",
+            "order_index": 10
+          },
+          {
+            "term_en": "absolute value (n)",
+            "ipa_uk": "/ˈæbsəluːt ˈvæljuː/",
+            "meaning_vi": "giá trị tuyệt đối (|A|)",
+            "example_math_latex": "For every real number $a$, $\\sqrt{a^2} = |a|$.",
+            "order_index": 11
+          },
+          {
+            "term_en": "identity (n)",
+            "ipa_uk": "/aɪˈdentəti/",
+            "meaning_vi": "hằng đẳng thức",
+            "example_math_latex": "Apply the identity $\\sqrt{A^2} = |A|$.",
+            "order_index": 12
+          },
+          {
+            "term_en": "to simplify an expression (v)",
+            "ipa_uk": "/tə ˈsɪmplɪfaɪ ən ɪkˈspreʃən/",
+            "meaning_vi": "rút gọn biểu thức",
+            "example_math_latex": "Simplify $\\sqrt{1 - 2x + x^2}$ for $x > 2$.",
+            "order_index": 13
+          },
+          {
+            "term_en": "to round to two decimal places (v)",
+            "ipa_uk": "/tə raʊnd tə tuː ˈdesɪməl ˈpleɪsɪz/",
+            "meaning_vi": "làm tròn đến chữ số thập phân thứ hai",
+            "example_math_latex": "Rounding to two decimal places, we obtain $\\sqrt{11.1} \\approx 3.33$.",
+            "order_index": 14
+          },
+          {
+            "term_en": "hypotenuse (n)",
+            "ipa_uk": "/haɪˈpɒtənjuːz/",
+            "meaning_vi": "cạnh huyền",
+            "example_math_latex": "Find the length of the hypotenuse $BC$ of the right-angled triangle $ABC$.",
+            "order_index": 15
+          },
+          {
+            "term_en": "right-angled triangle (n)",
+            "ipa_uk": "/ˌraɪt æŋɡəld ˈtraɪæŋɡəl/",
+            "meaning_vi": "tam giác vuông",
+            "example_math_latex": "Find the length of the hypotenuse $BC$ of the right-angled triangle $ABC$.",
+            "order_index": 16
           }
         ],
         "questions": [
@@ -2323,7 +2625,7 @@
             "prompt_en": "Decide whether each statement is true or false.",
             "prompt_vi": "Xác định mỗi khẳng định sau đúng hay sai.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -2419,7 +2721,7 @@
             "prompt_en": "Find the values of x for which both √(2x − 1) and √(7 − x) are defined. For those values, simplify √((x − 8)²).",
             "prompt_vi": "Tìm điều kiện để hai căn thức √(2x − 1) và √(7 − x) cùng xác định. Với x thỏa mãn điều kiện vừa tìm, rút gọn √((x − 8)²).",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -2437,7 +2739,7 @@
             "prompt_en": "A square garden has area 72 m². Give its side length exactly. Is the side longer than 8 m and shorter than 9 m? Explain.",
             "prompt_vi": "Một khu vườn hình vuông có diện tích 72 m². Viết độ dài cạnh dưới dạng chính xác. Cạnh có dài hơn 8 m và ngắn hơn 9 m không? Giải thích.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -2455,7 +2757,7 @@
             "prompt_en": "A student writes √((x − 3)²) = x − 3 for all real x. Test x = 1 and give the correct formula for x < 3 and for x ≥ 3.",
             "prompt_vi": "Một bạn viết √((x − 3)²) = x − 3 với mọi x thực. Hãy thử x = 1 và viết công thức đúng khi x < 3, khi x ≥ 3.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -2504,40 +2806,126 @@
         },
         "vocabulary": [
           {
+            "term_en": "to take the square root of (v)",
+            "ipa_uk": "/tə teɪk ðə skweə ruːt əv/",
+            "meaning_vi": "khai căn bậc hai",
+            "example_math_latex": "Taking the square root of a product, we obtain $\\sqrt{100 \\cdot 4} = 10 \\cdot 2$.",
+            "order_index": 1
+          },
+          {
             "term_en": "product",
             "ipa_uk": "/ˈprɒdʌkt/",
             "meaning_vi": "tích",
-            "order_index": 1
+            "example_math_latex": "The square root of a product is the product of the square roots.",
+            "order_index": 2
           },
           {
             "term_en": "quotient",
             "ipa_uk": "/ˈkwəʊʃənt/",
             "meaning_vi": "thương",
-            "order_index": 2
+            "example_math_latex": "The square root of a quotient is the quotient of the square roots.",
+            "order_index": 3
+          },
+          {
+            "term_en": "to hold (v)",
+            "ipa_uk": "/tə həʊld/",
+            "meaning_vi": "đúng, có hiệu lực",
+            "example_math_latex": "The rule $\\sqrt{A} \\cdot \\sqrt{B} = \\sqrt{AB}$ holds when $A \\ge 0$ and $B \\ge 0$.",
+            "order_index": 4
+          },
+          {
+            "term_en": "the rule holds when …",
+            "ipa_uk": "/ðə ruːl həʊldz wen …/",
+            "meaning_vi": "quy tắc đúng khi …",
+            "example_math_latex": "The rule $\\sqrt{A} \\cdot \\sqrt{B} = \\sqrt{AB}$ holds when $A \\ge 0$ and $B \\ge 0$.",
+            "order_index": 5
+          },
+          {
+            "term_en": "non-negative (adj)",
+            "ipa_uk": "/ˌnɒn ˈneɡətɪv/",
+            "meaning_vi": "không âm (A ≥ 0)",
+            "example_math_latex": "Both radicands must be non-negative.",
+            "order_index": 6
+          },
+          {
+            "term_en": "strictly positive (adj)",
+            "ipa_uk": "/ˈstrɪktli ˈpɒzətɪv/",
+            "meaning_vi": "dương thực sự (B > 0)",
+            "example_math_latex": "For the quotient rule, $B$ must be strictly positive.",
+            "order_index": 7
+          },
+          {
+            "term_en": "to take out of the root sign (v)",
+            "ipa_uk": "/tə teɪk aʊt əv ðə ruːt saɪn/",
+            "meaning_vi": "đưa ra ngoài dấu căn",
+            "example_math_latex": "Taking $10x$ out of the root sign, we obtain $\\sqrt{100x^2} = |10x|$.",
+            "order_index": 8
+          },
+          {
+            "term_en": "to factorise (v)",
+            "ipa_uk": "/tə ˈfæktəraɪz/",
+            "meaning_vi": "phân tích thành nhân tử",
+            "example_math_latex": "Factorise $\\sqrt{ab} - 4\\sqrt{a}$ for $a \\ge 0$ and $b \\ge 0$.",
+            "order_index": 9
+          },
+          {
+            "term_en": "common factor (n)",
+            "ipa_uk": "/ˈkɒmən ˈfæktə/",
+            "meaning_vi": "nhân tử chung",
+            "example_math_latex": "The two terms have the common factor $\\sqrt{a}$.",
+            "order_index": 10
+          },
+          {
+            "term_en": "perfect square (n)",
+            "ipa_uk": "/ˈpɜːfɪkt skweə/",
+            "meaning_vi": "số chính phương",
+            "example_math_latex": "Write $1815 : 15$ as a perfect square before taking the root.",
+            "order_index": 11
+          },
+          {
+            "term_en": "decimal fraction (n)",
+            "ipa_uk": "/ˈdesɪməl ˈfrækʃən/",
+            "meaning_vi": "phân số thập phân",
+            "example_math_latex": "Write $1.69$ as the decimal fraction $\\frac{169}{100}$.",
+            "order_index": 12
+          },
+          {
+            "term_en": "diagonal (n)",
+            "ipa_uk": "/daɪˈæɡənəl/",
+            "meaning_vi": "đường chéo",
+            "example_math_latex": "Find the length of the diagonal of the screen.",
+            "order_index": 13
+          },
+          {
+            "term_en": "power / voltage / resistance (n)",
+            "ipa_uk": "/ˈpaʊə/, /ˈvəʊltɪdʒ/, /rɪˈzɪstəns/",
+            "meaning_vi": "công suất / hiệu điện thế / điện trở",
+            "example_math_latex": "The voltage $U$, the power $P$ and the resistance $R$ satisfy $U = \\sqrt{PR}$.",
+            "order_index": 14
           },
           {
             "term_en": "multiply",
             "ipa_uk": "/ˈmʌltɪplaɪ/",
             "meaning_vi": "nhân",
-            "order_index": 3
+            "order_index": 15
           },
           {
             "term_en": "divide",
             "ipa_uk": "/dɪˈvaɪd/",
             "meaning_vi": "chia",
-            "order_index": 4
+            "order_index": 16
           },
           {
             "term_en": "numerator",
             "ipa_uk": "/ˈnjuːməreɪtə/",
             "meaning_vi": "tử số",
-            "order_index": 5
+            "order_index": 17
           },
           {
             "term_en": "denominator",
             "ipa_uk": "/dɪˈnɒmɪneɪtə/",
             "meaning_vi": "mẫu số hoặc mẫu thức",
-            "order_index": 6
+            "order_index": 18
           }
         ],
         "questions": [
@@ -2746,7 +3134,7 @@
             "prompt_en": "Check each statement before using a rule.",
             "prompt_vi": "Xác định mỗi khẳng định sau đúng hay sai.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -2842,7 +3230,7 @@
             "prompt_en": "Evaluate (√28 × √63)/√9 and explain why you may combine the radicals.",
             "prompt_vi": "Tính (√28 × √63)/√9 và giải thích vì sao có thể gộp các căn.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -2860,7 +3248,7 @@
             "prompt_en": "Two square tiles have areas 150 cm² and 24 cm². Find the ratio of the larger side length to the smaller side length.",
             "prompt_vi": "Hai viên gạch hình vuông có diện tích 150 cm² và 24 cm². Tính tỉ số độ dài cạnh viên lớn so với viên nhỏ.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -2878,7 +3266,7 @@
             "prompt_en": "A student writes √((−36)/(−4)) = √(−36)/√(−4). Explain the error and calculate the original expression.",
             "prompt_vi": "Một bạn viết √((−36)/(−4)) = √(−36)/√(−4). Giải thích lỗi sai và tính biểu thức ban đầu.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -2927,40 +3315,119 @@
         },
         "vocabulary": [
           {
+            "term_en": "to take a factor out of the root sign (v)",
+            "ipa_uk": "/tə teɪk ə ˈfæktər aʊt əv ðə ruːt saɪn/",
+            "meaning_vi": "đưa thừa số ra ngoài dấu căn",
+            "example_math_latex": "Taking a factor out of the root sign, we obtain $\\sqrt{45} = 3\\sqrt{5}$.",
+            "order_index": 1
+          },
+          {
+            "term_en": "to take a factor into the root sign (v)",
+            "ipa_uk": "/tə teɪk ə ˈfæktər ˈɪntə ðə ruːt saɪn/",
+            "meaning_vi": "đưa thừa số vào trong dấu căn",
+            "example_math_latex": "Taking $5$ into the root sign, we obtain $5\\sqrt{2} = \\sqrt{50}$.",
+            "order_index": 2
+          },
+          {
+            "term_en": "to clear the fraction inside the root (v)",
+            "ipa_uk": "/tə klɪə ðə ˈfrækʃən ɪnˈsaɪd ðə ruːt/",
+            "meaning_vi": "khử mẫu của biểu thức lấy căn",
+            "example_math_latex": "Clearing the fraction inside the root, we obtain $\\sqrt{\\frac{4}{7}} = \\frac{2\\sqrt{7}}{7}$.",
+            "order_index": 3
+          },
+          {
+            "term_en": "to rationalise the denominator (v)",
+            "ipa_uk": "/tə ˈræʃənəlaɪz ðə dɪˈnɒmɪneɪtə/",
+            "meaning_vi": "trục căn thức ở mẫu",
+            "example_math_latex": "Rationalise the denominator of $\\frac{2}{3\\sqrt{5}}$.",
+            "order_index": 4
+          },
+          {
+            "term_en": "conjugate expression (n)",
+            "ipa_uk": "/ˈkɒndʒəɡɪt ɪkˈspreʃən/",
+            "meaning_vi": "biểu thức liên hợp",
+            "example_math_latex": "The conjugate expression of $3 - 2\\sqrt{2}$ is $3 + 2\\sqrt{2}$.",
+            "order_index": 5
+          },
+          {
+            "term_en": "numerator / denominator (n)",
+            "ipa_uk": "/ˈnjuːməreɪtə/, /dɪˈnɒmɪneɪtə/",
+            "meaning_vi": "tử / mẫu",
+            "example_math_latex": "Multiply the numerator and the denominator by $\\sqrt{5}$.",
+            "order_index": 6
+          },
+          {
+            "term_en": "difference of two squares (n)",
+            "ipa_uk": "/ˈdɪfərəns əv tuː skweəz/",
+            "meaning_vi": "hiệu hai bình phương",
+            "example_math_latex": "Use the difference of two squares to simplify the denominator.",
+            "order_index": 7
+          },
+          {
+            "term_en": "to write as a product of powers (v)",
+            "ipa_uk": "/tə raɪt əz ə ˈprɒdʌkt əv ˈpaʊəz/",
+            "meaning_vi": "viết thành tích các luỹ thừa",
+            "example_math_latex": "Write $243$ as a product of powers: $243 = 3 \\cdot 9^2$.",
+            "order_index": 8
+          },
+          {
+            "term_en": "to compare (v)",
+            "ipa_uk": "/tə kəmˈpeə/",
+            "meaning_vi": "so sánh",
+            "example_math_latex": "Compare $3\\sqrt{2}$ and $2\\sqrt{3}$ without a calculator.",
+            "order_index": 9
+          },
+          {
+            "term_en": "without a calculator",
+            "ipa_uk": "/wɪˈðaʊt ə ˈkælkjəleɪtə/",
+            "meaning_vi": "không dùng máy tính",
+            "example_math_latex": "Compare $3\\sqrt{2}$ and $2\\sqrt{3}$ without a calculator.",
+            "order_index": 10
+          },
+          {
+            "term_en": "to combine the operations (v)",
+            "ipa_uk": "/tə kəmˈbaɪn ði ˌɒpəˈreɪʃənz/",
+            "meaning_vi": "phối hợp các phép tính",
+            "example_math_latex": "To simplify, we combine the operations and the transformations.",
+            "order_index": 11
+          },
+          {
+            "term_en": "mass (n)",
+            "ipa_uk": "/mæs/",
+            "meaning_vi": "khối lượng",
+            "example_math_latex": "In relativity, the mass $m$ depends on the velocity $v$ and the speed of light $c$.",
+            "order_index": 12
+          },
+          {
+            "term_en": "velocity / speed of light (n)",
+            "ipa_uk": "/vəˈlɒsəti/, /spiːd əv laɪt/",
+            "meaning_vi": "vận tốc / vận tốc ánh sáng",
+            "example_math_latex": "In relativity, the mass $m$ depends on the velocity $v$ and the speed of light $c$.",
+            "order_index": 13
+          },
+          {
             "term_en": "simplify",
             "ipa_uk": "/ˈsɪmplɪfaɪ/",
             "meaning_vi": "rút gọn",
-            "order_index": 1
+            "order_index": 14
           },
           {
             "term_en": "perfect square",
             "ipa_uk": "/ˌpɜːfɪkt ˈskweə/",
             "meaning_vi": "số chính phương",
-            "order_index": 2
+            "order_index": 15
           },
           {
             "term_en": "like radicals",
             "ipa_uk": "/laɪk ˈrædɪkəlz/",
             "meaning_vi": "các căn thức đồng dạng",
-            "order_index": 3
+            "order_index": 16
           },
           {
             "term_en": "factor",
             "ipa_uk": "/ˈfæktə/",
             "meaning_vi": "thừa số, nhân tử",
-            "order_index": 4
-          },
-          {
-            "term_en": "rationalise",
-            "ipa_uk": "/ˈræʃənəlaɪz/",
-            "meaning_vi": "trục căn thức ở mẫu",
-            "order_index": 5
-          },
-          {
-            "term_en": "conjugate",
-            "ipa_uk": "/ˈkɒndʒəɡət/",
-            "meaning_vi": "biểu thức liên hợp",
-            "order_index": 6
+            "order_index": 17
           }
         ],
         "questions": [
@@ -3169,7 +3636,7 @@
             "prompt_en": "A student is simplifying radicals. Check each line.",
             "prompt_vi": "Một bạn đang biến đổi căn thức. Xác định từng dòng đúng hay sai.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -3265,7 +3732,7 @@
             "prompt_en": "For x ≥ 0, simplify A = √(45x) − √(5x) + √(20x). Evaluate A when x = 5.",
             "prompt_vi": "Với x ≥ 0, rút gọn A = √(45x) − √(5x) + √(20x). Tính A khi x = 5.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -3283,7 +3750,7 @@
             "prompt_en": "Find the values of x for which P = (x − 1)/(√x − 1) is defined. Simplify P and explain whether x = 1 can be substituted into the original expression.",
             "prompt_vi": "Tìm điều kiện xác định của P = (x − 1)/(√x − 1). Rút gọn P và giải thích có thể thay x = 1 vào biểu thức ban đầu hay không.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -3301,7 +3768,7 @@
             "prompt_en": "A rectangle has sides √75 m and √12 m. Give its perimeter in simplest radical form and its area.",
             "prompt_vi": "Một hình chữ nhật có hai cạnh √75 m và √12 m. Viết chu vi dưới dạng căn thức rút gọn và tính diện tích.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -3350,40 +3817,140 @@
         },
         "vocabulary": [
           {
-            "term_en": "cube root",
-            "ipa_uk": "/ˈkjuːb ruːt/",
-            "meaning_vi": "căn bậc ba",
+            "term_en": "cube root of a (n)",
+            "ipa_uk": "/kjuːb ruːt əv eɪ/",
+            "meaning_vi": "căn bậc ba của a (∛a)",
+            "example_math_latex": "The cube root of $a$ is the number $x$ such that $x^3 = a$.",
             "order_index": 1
+          },
+          {
+            "term_en": "index of the root (n)",
+            "ipa_uk": "/ˈɪndeks əv ðə ruːt/",
+            "meaning_vi": "chỉ số của căn",
+            "example_math_latex": "In the symbol $\\sqrt[3]{a}$, the number $3$ is the index of the root.",
+            "order_index": 2
+          },
+          {
+            "term_en": "to take the cube root (v)",
+            "ipa_uk": "/tə teɪk ðə kjuːb ruːt/",
+            "meaning_vi": "khai căn bậc ba",
+            "example_math_latex": "Taking the cube root of $64$, we obtain $4$.",
+            "order_index": 3
+          },
+          {
+            "term_en": "cube root expression (n)",
+            "ipa_uk": "/kjuːb ruːt ɪkˈspreʃən/",
+            "meaning_vi": "căn thức bậc ba (∛A)",
+            "example_math_latex": "$\\sqrt[3]{2x + 5}$ is a cube root expression.",
+            "order_index": 4
+          },
+          {
+            "term_en": "cube (n)",
+            "ipa_uk": "/kjuːb/",
+            "meaning_vi": "hình lập phương",
+            "example_math_latex": "The volume of a cube of edge $x$ is $V = x^3$.",
+            "order_index": 5
+          },
+          {
+            "term_en": "to cube a number (v)",
+            "ipa_uk": "/tə kjuːb ə ˈnʌmbə/",
+            "meaning_vi": "lập phương một số",
+            "example_math_latex": "The volume of a cube of edge $x$ is $V = x^3$.",
+            "order_index": 6
+          },
+          {
+            "term_en": "edge (n)",
+            "ipa_uk": "/edʒ/",
+            "meaning_vi": "cạnh",
+            "example_math_latex": "A unit cube has an edge of $1\\text{ cm}$.",
+            "order_index": 7
+          },
+          {
+            "term_en": "unit cube (n)",
+            "ipa_uk": "/ˈjuːnɪt kjuːb/",
+            "meaning_vi": "khối lập phương đơn vị",
+            "example_math_latex": "A unit cube has an edge of $1\\text{ cm}$.",
+            "order_index": 8
+          },
+          {
+            "term_en": "volume (n)",
+            "ipa_uk": "/ˈvɒljuːm/",
+            "meaning_vi": "thể tích",
+            "example_math_latex": "A cubic tank has a volume of $730\\text{ dm}^3$.",
+            "order_index": 9
+          },
+          {
+            "term_en": "unique (adj)",
+            "ipa_uk": "/juːˈniːk/",
+            "meaning_vi": "duy nhất",
+            "example_math_latex": "Every real number has exactly one cube root.",
+            "order_index": 10
+          },
+          {
+            "term_en": "exactly one",
+            "ipa_uk": "/ɪɡˈzæktli wʌn/",
+            "meaning_vi": "duy nhất một",
+            "example_math_latex": "Every real number has exactly one cube root.",
+            "order_index": 11
+          },
+          {
+            "term_en": "cube of a sum (n)",
+            "ipa_uk": "/kjuːb əv ə sʌm/",
+            "meaning_vi": "lập phương của một tổng",
+            "example_math_latex": "By the identity for the cube of a sum, $x^3 + 3x^2 + 3x + 1 = (x + 1)^3$.",
+            "order_index": 12
+          },
+          {
+            "term_en": "to estimate (v)",
+            "ipa_uk": "/tə ˈestɪmeɪt/",
+            "meaning_vi": "ước lượng",
+            "example_math_latex": "Estimate the edge of the tank to the nearest decimetre.",
+            "order_index": 13
+          },
+          {
+            "term_en": "to the nearest …",
+            "ipa_uk": "/tə ðə ˈnɪərɪst …/",
+            "meaning_vi": "đến hàng …",
+            "example_math_latex": "Estimate the edge of the tank to the nearest decimetre.",
+            "order_index": 14
+          },
+          {
+            "term_en": "non-terminating decimal (n)",
+            "ipa_uk": "/ˌnɒn ˈtɜːmɪneɪtɪŋ ˈdesɪməl/",
+            "meaning_vi": "số thập phân vô hạn",
+            "example_math_latex": "The calculator shows a rounded value, since $\\sqrt[3]{12}$ is a non-terminating decimal.",
+            "order_index": 15
+          },
+          {
+            "term_en": "accurate to 0.005 (adj)",
+            "ipa_uk": "/ˈækjərət tə ˈzɪərəʊ pɔɪnt ˈzɪərəʊ ˈzɪərəʊ faɪv/",
+            "meaning_vi": "với độ chính xác 0,005",
+            "example_math_latex": "Round the result so that it is accurate to $0.005$.",
+            "order_index": 16
           },
           {
             "term_en": "perfect cube",
             "ipa_uk": "/ˌpɜːfɪkt ˈkjuːb/",
             "meaning_vi": "lập phương của một số nguyên",
-            "order_index": 2
+            "order_index": 17
           },
           {
             "term_en": "cube both sides",
             "ipa_uk": "/kjuːb bəʊθ saɪdz/",
             "meaning_vi": "lập phương hai vế",
-            "order_index": 3
-          },
-          {
-            "term_en": "volume",
-            "ipa_uk": "/ˈvɒljuːm/",
-            "meaning_vi": "thể tích",
-            "order_index": 4
+            "order_index": 18
           },
           {
             "term_en": "edge length",
             "ipa_uk": "/edʒ leŋθ/",
             "meaning_vi": "độ dài cạnh",
-            "order_index": 5
+            "order_index": 19
           },
           {
             "term_en": "negative number",
             "ipa_uk": "/ˌneɡətɪv ˈnʌmbə/",
             "meaning_vi": "số âm",
-            "order_index": 6
+            "order_index": 20
           }
         ],
         "questions": [
@@ -3592,7 +4159,7 @@
             "prompt_en": "Decide whether each statement is true or false.",
             "prompt_vi": "Xác định mỗi khẳng định sau đúng hay sai.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -3688,7 +4255,7 @@
             "prompt_en": "Simplify ∛(−54) + 2∛16. Give the exact answer.",
             "prompt_vi": "Rút gọn ∛(−54) + 2∛16. Viết kết quả chính xác.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -3706,7 +4273,7 @@
             "prompt_en": "A cubical storage box has an internal volume of 27,000 cm³. Find the inside edge length. Then find the total area of its six inside faces.",
             "prompt_vi": "Lòng một hộp kín có dạng hình lập phương với thể tích 27 000 cm³. Tính độ dài cạnh và tổng diện tích sáu mặt của lòng hộp.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -3724,7 +4291,7 @@
             "prompt_en": "State and compare the conditions under which √(x − 2) and ∛(x − 2) are defined. Evaluate both expressions at x = 1 if defined, and explain the difference.",
             "prompt_vi": "So sánh điều kiện xác định của √(x − 2) và ∛(x − 2). Tính từng biểu thức tại x = 1 nếu xác định và giải thích sự khác nhau.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "require_english_sentence": true,
               "allow_max_images": 3
@@ -3776,28 +4343,85 @@
         },
         "vocabulary": [
           {
-            "term_en": "opposite leg",
-            "ipa_uk": "/ˈɒpəzɪt leɡ/",
-            "meaning_vi": "cạnh góc vuông đối",
+            "term_en": "right triangle",
+            "ipa_uk": "/raɪt ˈtraɪæŋɡəl/",
+            "meaning_vi": "tam giác vuông",
+            "example_math_latex": "$ABC$ is a right triangle with a right angle at $A$.",
             "order_index": 1
-          },
-          {
-            "term_en": "adjacent leg",
-            "ipa_uk": "/əˈdʒeɪsənt leɡ/",
-            "meaning_vi": "cạnh góc vuông kề",
-            "order_index": 2
           },
           {
             "term_en": "hypotenuse",
             "ipa_uk": "/haɪˈpɒtənjuːz/",
             "meaning_vi": "cạnh huyền",
+            "example_math_latex": "$BC$ is the hypotenuse of the right triangle.",
+            "order_index": 2
+          },
+          {
+            "term_en": "opposite side",
+            "ipa_uk": "/ˈɒpəzɪt saɪd/",
+            "meaning_vi": "cạnh đối",
+            "example_math_latex": "$AC$ is the side opposite angle $B$.",
             "order_index": 3
+          },
+          {
+            "term_en": "adjacent side",
+            "ipa_uk": "/əˈdʒeɪsənt saɪd/",
+            "meaning_vi": "cạnh kề",
+            "example_math_latex": "$AB$ is the side adjacent to angle $B$.",
+            "order_index": 4
+          },
+          {
+            "term_en": "trigonometric ratio",
+            "ipa_uk": "/ˌtrɪɡənəˈmetrɪk ˈreɪʃiəʊ/",
+            "meaning_vi": "tỉ số lượng giác",
+            "example_math_latex": "The sine of an acute angle is a trigonometric ratio.",
+            "order_index": 5
+          },
+          {
+            "term_en": "sine",
+            "ipa_uk": "/saɪn/",
+            "meaning_vi": "sin",
+            "example_math_latex": "The sine of an angle is the ratio of the opposite side to the hypotenuse.",
+            "order_index": 6
+          },
+          {
+            "term_en": "cosine",
+            "ipa_uk": "/ˈkəʊsaɪn/",
+            "meaning_vi": "côsin",
+            "example_math_latex": "The cosine of an angle is the ratio of the adjacent side to the hypotenuse.",
+            "order_index": 7
+          },
+          {
+            "term_en": "tangent",
+            "ipa_uk": "/ˈtændʒənt/",
+            "meaning_vi": "tang",
+            "example_math_latex": "The tangent of an angle is the ratio of the opposite side to the adjacent side.",
+            "order_index": 8
+          },
+          {
+            "term_en": "cotangent",
+            "ipa_uk": "/kəʊˈtændʒənt/",
+            "meaning_vi": "côtang",
+            "example_math_latex": "The cotangent of an angle is the ratio of the adjacent side to the opposite side.",
+            "order_index": 9
+          },
+          {
+            "term_en": "opposite leg",
+            "ipa_uk": "/ˈɒpəzɪt leɡ/",
+            "meaning_vi": "cạnh góc vuông đối",
+            "order_index": 10
+          },
+          {
+            "term_en": "adjacent leg",
+            "ipa_uk": "/əˈdʒeɪsənt leɡ/",
+            "meaning_vi": "cạnh góc vuông kề",
+            "order_index": 11
           },
           {
             "term_en": "ratio",
             "ipa_uk": "/ˈreɪʃiəʊ/",
             "meaning_vi": "tỉ số",
-            "order_index": 4
+            "order_index": 12
           }
         ],
         "questions": [
@@ -3808,7 +4432,7 @@
             "prompt_en": "In ABC right-angled at A, which side is opposite angle C?",
             "prompt_vi": "Trong tam giác ABC vuông tại A, cạnh nào đối với góc C?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -3841,7 +4465,7 @@
             "prompt_en": "The opposite leg is 5 and the adjacent leg is 12. Find tan θ.",
             "prompt_vi": "Cạnh đối bằng 5, cạnh kề bằng 12. Tính tan θ.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -3874,7 +4498,7 @@
             "prompt_en": "What is the hypotenuse in MNP right-angled at N?",
             "prompt_vi": "Trong tam giác MNP vuông tại N, cạnh huyền là cạnh nào?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -3907,7 +4531,7 @@
             "prompt_en": "ABC is right-angled at A, AB = 8, AC = 6 and BC = 10.",
             "prompt_vi": "Tam giác ABC vuông tại A, AB = 8, AC = 6 và BC = 10.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -3949,7 +4573,7 @@
             "prompt_en": "The opposite leg is 7 and the hypotenuse is 25. Find sin θ.",
             "prompt_vi": "Cạnh đối bằng 7 và cạnh huyền bằng 25. Tính sin θ.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -3967,7 +4591,7 @@
             "prompt_en": "If tan θ = 2/5, find cot θ.",
             "prompt_vi": "Nếu tan θ = 2/5, tính cot θ.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -4076,25 +4700,47 @@
             "term_en": "complementary angles",
             "ipa_uk": "/ˌkɒmplɪˈmentəri ˈæŋɡəlz/",
             "meaning_vi": "hai góc phụ nhau",
+            "example_math_latex": "The two acute angles of a right triangle are complementary.",
             "order_index": 1
+          },
+          {
+            "term_en": "degree",
+            "ipa_uk": "/dɪˈɡriː/",
+            "meaning_vi": "độ",
+            "example_math_latex": "The angle measures $30$ degrees.",
+            "order_index": 2
+          },
+          {
+            "term_en": "minute",
+            "ipa_uk": "/ˈmɪnɪt/",
+            "meaning_vi": "phút (đơn vị đo góc)",
+            "example_math_latex": "The angle measures $35$ degrees $23$ minutes.",
+            "order_index": 3
+          },
+          {
+            "term_en": "round to",
+            "ipa_uk": "/raʊnd tə/",
+            "meaning_vi": "làm tròn đến",
+            "example_math_latex": "Round your answer to three decimal places.",
+            "order_index": 4
           },
           {
             "term_en": "exact value",
             "ipa_uk": "/ɪɡˈzækt ˈvæljuː/",
             "meaning_vi": "giá trị chính xác",
-            "order_index": 2
+            "order_index": 5
           },
           {
             "term_en": "compare",
             "ipa_uk": "/kəmˈpeə/",
             "meaning_vi": "so sánh",
-            "order_index": 3
+            "order_index": 6
           },
           {
             "term_en": "without a calculator",
             "ipa_uk": "/wɪˈðaʊt ə ˈkælkjəleɪtə/",
             "meaning_vi": "không dùng máy tính",
-            "order_index": 4
+            "order_index": 7
           }
         ],
         "questions": [
@@ -4105,7 +4751,7 @@
             "prompt_en": "Which expression equals sin 35°?",
             "prompt_vi": "Biểu thức nào bằng sin 35°?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4138,7 +4784,7 @@
             "prompt_en": "What is the exact value of tan 60°?",
             "prompt_vi": "Giá trị chính xác của tan 60° là gì?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4171,7 +4817,7 @@
             "prompt_en": "Which order is correct?",
             "prompt_vi": "Thứ tự nào đúng?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4204,7 +4850,7 @@
             "prompt_en": "Angles α and β are acute and α + β = 90°.",
             "prompt_vi": "Hai góc α, β nhọn và α + β = 90°.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -4246,7 +4892,7 @@
             "prompt_en": "Complete sin 23° = cos … .",
             "prompt_vi": "Điền vào sin 23° = cos … .",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -4264,7 +4910,7 @@
             "prompt_en": "Find the exact value of tan 45° + cot 45°.",
             "prompt_vi": "Tính chính xác tan 45° + cot 45°.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -4352,28 +4998,50 @@
         },
         "vocabulary": [
           {
-            "term_en": "length",
-            "ipa_uk": "/leŋθ/",
-            "meaning_vi": "độ dài",
+            "term_en": "leg",
+            "ipa_uk": "/leɡ/",
+            "meaning_vi": "cạnh góc vuông",
+            "example_math_latex": "$AB$ and $AC$ are two legs of right triangle $ABC$.",
             "order_index": 1
           },
           {
-            "term_en": "angle measure",
-            "ipa_uk": "/ˈæŋɡəl ˈmeʒə/",
-            "meaning_vi": "số đo góc",
+            "term_en": "solve a right triangle",
+            "ipa_uk": "/sɒlv ə raɪt ˈtraɪæŋɡəl/",
+            "meaning_vi": "giải tam giác vuông",
+            "example_math_latex": "Solve the right triangle, giving angles to the nearest degree.",
             "order_index": 2
-          },
-          {
-            "term_en": "calculator in degree mode",
-            "ipa_uk": "/ˈkælkjəleɪtər ɪn dɪˈɡriː məʊd/",
-            "meaning_vi": "máy tính ở chế độ độ",
-            "order_index": 3
           },
           {
             "term_en": "round to the nearest tenth",
             "ipa_uk": "/raʊnd tə ðə ˈnɪərɪst tenθ/",
             "meaning_vi": "làm tròn đến hàng phần mười",
+            "example_math_latex": "Round the length to the nearest tenth of a meter.",
+            "order_index": 3
+          },
+          {
+            "term_en": "round to the nearest degree",
+            "ipa_uk": "/raʊnd tə ðə ˈnɪərɪst dɪˈɡriː/",
+            "meaning_vi": "làm tròn đến độ",
+            "example_math_latex": "Round the angle to the nearest degree.",
             "order_index": 4
+          },
+          {
+            "term_en": "length",
+            "ipa_uk": "/leŋθ/",
+            "meaning_vi": "độ dài",
+            "order_index": 5
+          },
+          {
+            "term_en": "angle measure",
+            "ipa_uk": "/ˈæŋɡəl ˈmeʒə/",
+            "meaning_vi": "số đo góc",
+            "order_index": 6
+          },
+          {
+            "term_en": "calculator in degree mode",
+            "ipa_uk": "/ˈkælkjəleɪtər ɪn dɪˈɡriː məʊd/",
+            "meaning_vi": "máy tính ở chế độ độ",
+            "order_index": 7
           }
         ],
         "questions": [
@@ -4384,7 +5052,7 @@
             "prompt_en": "The hypotenuse is 14 and θ = 30°. Find the opposite leg.",
             "prompt_vi": "Cạnh huyền dài 14, θ = 30°. Tìm cạnh đối.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4417,7 +5085,7 @@
             "prompt_en": "You know the adjacent leg and the hypotenuse. Which ratio gives the angle directly?",
             "prompt_vi": "Biết cạnh kề và cạnh huyền. Dùng tỉ số nào để xác định góc trực tiếp?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4450,7 +5118,7 @@
             "prompt_en": "If the opposite and adjacent legs are equal, what is the acute angle?",
             "prompt_vi": "Nếu cạnh đối và cạnh kề bằng nhau thì góc nhọn bằng bao nhiêu?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4483,7 +5151,7 @@
             "prompt_en": "A right triangle has angle θ = 30° and hypotenuse 10 cm.",
             "prompt_vi": "Một tam giác vuông có góc θ = 30° và cạnh huyền 10 cm.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -4525,7 +5193,7 @@
             "prompt_en": "The adjacent leg is 9 m and θ = 45°. Find the opposite leg.",
             "prompt_vi": "Cạnh kề dài 9 m, θ = 45°. Tìm cạnh đối.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -4543,7 +5211,7 @@
             "prompt_en": "The opposite leg is 6 cm and the hypotenuse is 10 cm. Find θ to the nearest degree.",
             "prompt_vi": "Cạnh đối dài 6 cm, cạnh huyền dài 10 cm. Tính θ đến độ gần nhất.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -4617,25 +5285,54 @@
             "term_en": "angle of elevation",
             "ipa_uk": "/ˈæŋɡəl əv ˌelɪˈveɪʃən/",
             "meaning_vi": "góc nâng",
+            "example_math_latex": "The angle of elevation to the top of the tower is $34^\\circ$.",
             "order_index": 1
+          },
+          {
+            "term_en": "angle of depression",
+            "ipa_uk": "/ˈæŋɡəl əv dɪˈpreʃən/",
+            "meaning_vi": "góc hạ",
+            "example_math_latex": "The angle of depression from the top of the building is $25^\\circ$.",
+            "order_index": 2
+          },
+          {
+            "term_en": "inclination / angle of inclination",
+            "ipa_uk": "/ˌɪnklɪˈneɪʃən/, /ˈæŋɡəl əv ˌɪnklɪˈneɪʃən/",
+            "meaning_vi": "độ nghiêng / góc nghiêng",
+            "example_math_latex": "Find the angle of inclination of the ramp.",
+            "order_index": 3
+          },
+          {
+            "term_en": "horizontal",
+            "ipa_uk": "/ˌhɒrɪˈzɒntəl/",
+            "meaning_vi": "(phương) ngang, đường nằm ngang",
+            "example_math_latex": "The ladder makes a $65^\\circ$ angle with the horizontal.",
+            "order_index": 4
+          },
+          {
+            "term_en": "vertical",
+            "ipa_uk": "/ˈvɜːtɪkəl/",
+            "meaning_vi": "(phương) thẳng đứng",
+            "example_math_latex": "The vertical height of the tower is $20\\text{ m}$.",
+            "order_index": 5
           },
           {
             "term_en": "eye level",
             "ipa_uk": "/aɪ ˈlevəl/",
             "meaning_vi": "tầm mắt",
-            "order_index": 2
+            "order_index": 6
           },
           {
             "term_en": "horizontal distance",
             "ipa_uk": "/ˌhɒrɪˈzɒntəl ˈdɪstəns/",
             "meaning_vi": "khoảng cách theo phương ngang",
-            "order_index": 3
+            "order_index": 7
           },
           {
             "term_en": "inclined path",
             "ipa_uk": "/ɪnˈklaɪnd pɑːθ/",
             "meaning_vi": "đường nghiêng",
-            "order_index": 4
+            "order_index": 8
           }
         ],
         "questions": [
@@ -4646,7 +5343,7 @@
             "prompt_en": "From a point on level ground 8 m from a vertical pole, the angle of elevation is 45°. Find the pole's height.",
             "prompt_vi": "Từ điểm trên mặt đất ngang cách chân cột thẳng đứng 8 m, góc nâng là 45°. Tính chiều cao cột.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4679,7 +5376,7 @@
             "prompt_en": "An inclined cable is 20 m long and makes an angle of 30° with the horizontal. What is its vertical rise?",
             "prompt_vi": "Dây cáp nghiêng dài 20 m, tạo với phương ngang góc 30°. Độ chênh cao là bao nhiêu?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4712,7 +5409,7 @@
             "prompt_en": "Which segment is the adjacent leg for the angle of elevation at eye level?",
             "prompt_vi": "Khi đo góc nâng từ tầm mắt, cạnh kề là đoạn nào?",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "options": [
                 {
@@ -4745,7 +5442,7 @@
             "prompt_en": "A straight ladder 10 m long makes an angle of 60° with level ground and rests against a vertical wall.",
             "prompt_vi": "Thang thẳng dài 10 m tạo với mặt đất ngang góc 60° và dựa vào tường thẳng đứng.",
             "image_url": null,
-            "points": 2.0,
+            "points": 2,
             "question_payload": {
               "sub_items": [
                 {
@@ -4787,7 +5484,7 @@
             "prompt_en": "From level ground, a line of sight rises at 30° over a horizontal distance of 12 m. Give the vertical rise to the nearest tenth.",
             "prompt_vi": "Từ mặt đất ngang, đường ngắm tạo góc nâng 30° với khoảng cách ngang 12 m. Tính độ chênh cao đến hàng phần mười.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },
@@ -4805,7 +5502,7 @@
             "prompt_en": "A ramp is 6 m long and forms an angle of 30° with the horizontal. Find its vertical rise.",
             "prompt_vi": "Dốc nghiêng dài 6 m và tạo với phương ngang góc 30°. Tính độ chênh cao.",
             "image_url": null,
-            "points": 1.0,
+            "points": 1,
             "question_payload": {
               "input_placeholder": "Nhập đáp án ngắn..."
             },

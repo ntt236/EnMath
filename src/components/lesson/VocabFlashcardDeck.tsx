@@ -41,6 +41,18 @@ interface VocabFlashcardDeckProps {
 
 type LocalMastery = "needs_review" | "mastered";
 
+function cleanTermForSpeech(term: string): string {
+  return term
+    .replace(/\((?:n|v|adj|adv|prep|pl)\)/gi, "")
+    .replace(/\((LHS|RHS)\)/g, "")
+    .replace(/\(([^)]+)\)/g, " $1 ")
+    .replace(/\s*\/\s*/g, ", ")
+    .replace(/[…]+|\.{3,}/g, ", ")
+    .replace(/\s+/g, " ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .trim();
+}
+
 export function VocabFlashcardDeck({
   items,
   unitTabs,
@@ -106,7 +118,8 @@ export function VocabFlashcardDeck({
   const handleSpeak = React.useCallback(
     (item: VocabItemClient, slow = false, e?: React.MouseEvent) => {
       e?.stopPropagation();
-      speakEnglish(item.term_en, {
+      const spoken = cleanTermForSpeech(item.term_en) || item.term_en;
+      speakEnglish(spoken, {
         accent: "en-GB",
         slow,
         onStart: () => setSpeakingState({ id: item.id, slow }),
@@ -229,7 +242,7 @@ export function VocabFlashcardDeck({
       >
         <div
           className={cn(
-            "preserve-3d relative min-h-[290px] w-full transition-transform duration-500 sm:min-h-[300px]",
+            "preserve-3d relative min-h-[320px] w-full transition-transform duration-500 sm:min-h-[335px]",
             isFlipped && "rotate-y-180"
           )}
         >
@@ -335,7 +348,10 @@ export function VocabFlashcardDeck({
               </p>
 
               {currentItem.example_math_latex && (
-                <div className="mt-4 w-full rounded-lg border border-line bg-surface-subtle px-4 py-2.5 text-sm text-ink-primary">
+                <div className="mt-4 w-full rounded-lg border border-line bg-surface-subtle px-4 py-2.5 text-left text-sm text-ink-primary">
+                  <span className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                    Ví dụ (Example)
+                  </span>
                   <MathText text={currentItem.example_math_latex} />
                 </div>
               )}
@@ -464,6 +480,14 @@ export function VocabFlashcardDeck({
                     <p className="mt-0.5 text-xs text-ink-secondary">
                       {item.meaning_vi}
                     </p>
+                    {item.example_math_latex && (
+                      <p className="mt-1 text-xs text-ink-muted">
+                        <span className="mr-1 font-medium text-ink-secondary">
+                          VD:
+                        </span>
+                        <MathText text={item.example_math_latex} />
+                      </p>
+                    )}
                   </div>
                 </div>
 

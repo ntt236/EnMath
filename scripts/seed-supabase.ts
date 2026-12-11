@@ -191,6 +191,7 @@ async function main() {
           term_en: v.term_en,
           ipa_uk: v.ipa_uk,
           meaning_vi: v.meaning_vi,
+          example_math_latex: v.example_math_latex ?? null,
           illustration_url: coverUrl,
           order_index: v.order_index,
         }));

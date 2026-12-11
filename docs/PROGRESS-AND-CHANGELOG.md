@@ -605,6 +605,15 @@
 - **Nguyên nhân:** Khi học sinh bấm bắt đầu làm bài và nộp bài nhanh trong lúc `POST /api/student/exercises/start` đang khởi tạo, cả `/start` và `/submit` cùng thấy chưa có dòng `exercise_sessions` rồi cùng gọi `INSERT (student_id, unit_id)` khiến 1 request dính lỗi trùng khóa duy nhất Postgres `23505` và trả về `500`.
 - **Sau khi sửa:** Bổ sung xử lý idempotent bắt mã `23505` và đọc lại phiên đã được request song song tạo thành công tại cả [start/route.ts](file:///d:/Study-math/src/app/api/student/exercises/start/route.ts) và [submit/route.ts](file:///d:/Study-math/src/app/api/student/exercises/submit/route.ts), đảm bảo luôn trả `200 OK` trong mọi tình huống đua request.
 
+### [LOG-089] Bóc tách tài liệu PDF 18 trang từ vựng (12 Bài) và đồng bộ trực tiếp lên Supabase (`72 → 168` từ vựng IPA + `121` câu ví dụ KaTeX)
+- **Thay đổi:**
+  - Tạo script đồng bộ [sync-pdf-vocab.mjs](file:///d:/Study-math/scripts/sync-pdf-vocab.mjs) để hợp nhất toàn bộ 18 trang bảng *Key Vocabulary* (12 Bài học) vào [lessons.json](file:///d:/Study-math/scripts/data/lessons.json) và đẩy thẳng lên bảng `vocabulary_items` trên Supabase live:
+    - Bảo toàn toàn bộ từ vựng cũ không trùng lặp; tự động gộp/nâng cấp các từ trùng nghĩa để không trùng thẻ flashcard; tách các ô gộp nhiều thuật ngữ ở Bài 7–10 thành từng thẻ độc lập và nối các dòng bị ngắt trang (trang 8→9, 10→11, 12→13, 14→15).
+    - Hiệu đính 4 lỗi chính tả/toán học phát hiện trong PDF gốc (Bài 1: sửa `$x+3y=3$` → `$x+3y=2$` cho đúng nghiệm $(2,0)$ và $\left(x, \frac{2-x}{3}\right)$; Bài 2: `in terms y` → `in terms of $y$`; Bài 3: `system of equations` từ `phương trình` → `hệ phương trình`; Bài 11: `complementar y angles` → `complementary angles`).
+    - Tổng số từ vựng trên Supabase tăng từ **`72` → `168` từ** (`+96` từ ròng), trong đó **`121` từ** có câu ví dụ toán học định dạng KaTeX (`example_math_latex`).
+  - Cập nhật [seed-supabase.ts](file:///d:/Study-math/scripts/seed-supabase.ts) lưu kèm cột `example_math_latex` khi seed lại DB.
+  - Nâng cấp [VocabFlashcardDeck.tsx](file:///d:/Study-math/src/components/lesson/VocabFlashcardDeck.tsx): bổ sung bộ lọc `cleanTermForSpeech()` loại bỏ ký hiệu từ loại `(n)`, `(v)`, `(adj)` và chuẩn hóa dấu `/` / `…` trước khi phát giọng UK TTS; mở rộng chiều cao thẻ 3D (`min-h-[320px]`) kèm nhãn **`Ví dụ (Example)`** ở mặt sau và hiển thị câu ví dụ KaTeX ngay dưới bảng từ vựng tham khảo.
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

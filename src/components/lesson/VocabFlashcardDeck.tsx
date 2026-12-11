@@ -242,12 +242,17 @@ export function VocabFlashcardDeck({
       >
         <div
           className={cn(
-            "preserve-3d relative min-h-[320px] w-full transition-transform duration-500 sm:min-h-[335px]",
+            "preserve-3d grid w-full transition-transform duration-500",
             isFlipped && "rotate-y-180"
           )}
         >
           {/* FRONT FACE */}
-          <div className="backface-hidden absolute inset-0 flex flex-col justify-between rounded-xl border border-line bg-surface p-5 sm:p-7">
+          <div
+            className={cn(
+              "backface-hidden col-start-1 row-start-1 flex min-h-[300px] flex-col justify-between rounded-xl border border-line bg-surface p-4 sm:min-h-[330px] sm:p-7",
+              isFlipped && "pointer-events-none"
+            )}
+          >
             <div className="flex items-center justify-between">
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                 THUẬT NGỮ
@@ -258,10 +263,10 @@ export function VocabFlashcardDeck({
             </div>
 
             <div className="my-auto flex flex-col items-center py-4 text-center">
-              <h2 className="text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
+              <h2 className="break-words text-2xl font-bold tracking-tight text-ink-primary sm:text-4xl">
                 {currentItem.term_en}
               </h2>
-              <p className="mt-2.5 font-ipa text-base font-normal text-ink-muted sm:text-lg">
+              <p className="mt-2.5 break-words font-ipa text-sm font-normal text-ink-muted sm:text-lg">
                 {currentItem.ipa_uk}
               </p>
 
@@ -297,36 +302,41 @@ export function VocabFlashcardDeck({
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-1.5 text-xs text-ink-muted">
-              <RotateCcw className="h-3.5 w-3.5" />
-              Chạm vào thẻ hoặc nhấn{" "}
+            <div className="mt-2 flex flex-wrap items-center justify-center gap-1.5 text-center text-xs text-ink-muted">
+              <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+              <span>Chạm vào thẻ hoặc nhấn</span>
               <kbd className="rounded border border-line bg-surface-subtle px-1.5 py-0.5 font-mono text-[10px]">
                 Space
-              </kbd>{" "}
-              để lật xem nghĩa
+              </kbd>
+              <span>để lật xem nghĩa</span>
             </div>
           </div>
 
           {/* BACK FACE */}
-          <div className="backface-hidden rotate-y-180 absolute inset-0 flex flex-col justify-between rounded-xl border border-primary/40 bg-surface p-5 sm:p-7">
+          <div
+            className={cn(
+              "backface-hidden rotate-y-180 col-start-1 row-start-1 flex min-h-[300px] flex-col justify-between rounded-xl border border-primary/40 bg-surface p-4 sm:min-h-[330px] sm:p-7",
+              !isFlipped && "pointer-events-none"
+            )}
+          >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
+              <span className="shrink-0 whitespace-nowrap font-mono text-[11px] font-semibold uppercase tracking-wider text-primary">
                 NGHĨA TIẾNG VIỆT
               </span>
-              <div className="flex items-center gap-1.5">
+              <div className="flex min-w-0 items-center gap-1.5">
                 <button
                   type="button"
                   onClick={(e) => handleSpeak(currentItem, false, e)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary hover:text-primary-foreground"
+                  className="inline-flex max-w-[155px] items-center gap-1.5 rounded-lg border border-primary/25 bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary hover:bg-primary hover:text-primary-foreground sm:max-w-[280px]"
                 >
-                  <Volume2 className="h-3.5 w-3.5" />
-                  {currentItem.term_en}
+                  <Volume2 className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{currentItem.term_en}</span>
                 </button>
                 <button
                   type="button"
                   onClick={(e) => handleSpeak(currentItem, true, e)}
                   title="Nghe chậm 0.5x"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink-secondary hover:border-primary hover:text-primary"
+                  className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-surface-subtle text-ink-secondary hover:border-primary hover:text-primary"
                 >
                   <Snail className="h-3.5 w-3.5" />
                 </button>
@@ -334,21 +344,21 @@ export function VocabFlashcardDeck({
             </div>
 
             <div className="my-auto flex flex-col items-center py-4 text-center">
-              <p className="text-2xl font-bold text-ink-primary sm:text-3xl">
+              <p className="break-words text-xl font-bold text-ink-primary sm:text-3xl">
                 {currentItem.meaning_vi}
               </p>
-              <p className="mt-2 text-sm text-ink-muted">
+              <p className="mt-2 break-words text-xs text-ink-muted sm:text-sm">
                 <span className="font-medium text-ink-secondary">
                   {currentItem.term_en}
                 </span>{" "}
                 ·{" "}
-                <span className="font-ipa text-[15px] text-ink-muted">
+                <span className="font-ipa text-[13px] text-ink-muted sm:text-[15px]">
                   {currentItem.ipa_uk}
                 </span>
               </p>
 
               {currentItem.example_math_latex && (
-                <div className="mt-4 w-full rounded-lg border border-line bg-surface-subtle px-4 py-2.5 text-left text-sm text-ink-primary">
+                <div className="mt-3.5 w-full rounded-lg border border-line bg-surface-subtle px-3.5 py-2.5 text-left text-xs text-ink-primary sm:mt-4 sm:px-4 sm:text-sm">
                   <span className="mb-1 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
                     Ví dụ (Example)
                   </span>
@@ -357,7 +367,7 @@ export function VocabFlashcardDeck({
               )}
             </div>
 
-            <p className="text-center text-xs text-ink-muted">
+            <p className="mt-2 text-center text-xs text-ink-muted">
               Chạm lại vào thẻ để quay về mặt tiếng Anh
             </p>
           </div>

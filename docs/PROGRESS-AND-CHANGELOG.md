@@ -614,6 +614,10 @@
   - Cập nhật [seed-supabase.ts](file:///d:/Study-math/scripts/seed-supabase.ts) lưu kèm cột `example_math_latex` khi seed lại DB.
   - Nâng cấp [VocabFlashcardDeck.tsx](file:///d:/Study-math/src/components/lesson/VocabFlashcardDeck.tsx): bổ sung bộ lọc `cleanTermForSpeech()` loại bỏ ký hiệu từ loại `(n)`, `(v)`, `(adj)` và chuẩn hóa dấu `/` / `…` trước khi phát giọng UK TTS; mở rộng chiều cao thẻ 3D (`min-h-[320px]`) kèm nhãn **`Ví dụ (Example)`** ở mặt sau và hiển thị câu ví dụ KaTeX ngay dưới bảng từ vựng tham khảo.
 
+### [LOG-090] Sửa lỗi tràn viền mặt sau Flashcard 3D trên mobile & giữ thanh đầu thẻ gọn 1 hàng
+- **Nguyên nhân:** Mặt trước và mặt sau Flashcard dùng `absolute inset-0` trong khung cố định `min-h-[320px]`, khiến thẻ có câu ví dụ dài trên màn hình mobile bị tràn dòng hướng dẫn xuống dưới viền thẻ; đồng thời nút phát âm trên mặt sau hiển thị nguyên cụm từ dài gây gãy dòng nhãn `NGHĨA TIẾNG VIỆT`.
+- **Sau khi sửa:** Chuyển khung 3D trong [VocabFlashcardDeck.tsx](file:///d:/Study-math/src/components/lesson/VocabFlashcardDeck.tsx) sang bố cục **CSS Grid chồng 1×1 (`grid` + `col-start-1 row-start-1`)** để thẻ tự giãn chiều cao theo mặt dài hơn (tuyệt đối không tràn viền), thêm `pointer-events-none` cho mặt khuất, thêm `-webkit-backface-visibility: hidden` trong [globals.css](file:///d:/Study-math/src/app/globals.css) cho iOS Safari, và giữ thanh tiêu đề mặt sau gọn trên 1 hàng (`whitespace-nowrap` + `truncate` cho nút nghe).
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

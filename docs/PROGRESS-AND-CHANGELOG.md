@@ -618,6 +618,12 @@
 - **Nguyên nhân:** Mặt trước và mặt sau Flashcard dùng `absolute inset-0` trong khung cố định `min-h-[320px]`, khiến thẻ có câu ví dụ dài trên màn hình mobile bị tràn dòng hướng dẫn xuống dưới viền thẻ; đồng thời nút phát âm trên mặt sau hiển thị nguyên cụm từ dài gây gãy dòng nhãn `NGHĨA TIẾNG VIỆT`.
 - **Sau khi sửa:** Chuyển khung 3D trong [VocabFlashcardDeck.tsx](file:///d:/Study-math/src/components/lesson/VocabFlashcardDeck.tsx) sang bố cục **CSS Grid chồng 1×1 (`grid` + `col-start-1 row-start-1`)** để thẻ tự giãn chiều cao theo mặt dài hơn (tuyệt đối không tràn viền), thêm `pointer-events-none` cho mặt khuất, thêm `-webkit-backface-visibility: hidden` trong [globals.css](file:///d:/Study-math/src/app/globals.css) cho iOS Safari, và giữ thanh tiêu đề mặt sau gọn trên 1 hàng (`whitespace-nowrap` + `truncate` cho nút nghe).
 
+### [LOG-091] Sửa lỗi `400 Dữ liệu nộp bài không hợp lệ` khi học sinh mở dở bài từ các ngày trước (`elapsedSeconds > 7200`)
+- **Nguyên nhân:** Khi học sinh bấm làm bài nhưng thoát ra chưa nộp, rồi **hơn 2 giờ (hoặc vài ngày) sau** quay lại làm tiếp (như ảnh thực tế đồng hồ chạy tới `3724:07` = ~223.447 giây tính từ `started_at` cũ), `ExerciseWorkspace` gửi `elapsedSeconds > 7200` lên `POST /api/student/exercises/submit`. Schema Zod cũ chặn cứng `max(7200)` nên trả lỗi `400 Bad Request: Dữ liệu nộp bài không hợp lệ`.
+- **Sau khi sửa:**
+  - [submit/route.ts](file:///d:/Study-math/src/app/api/student/exercises/submit/route.ts): Nới `elapsedSeconds` nhận giá trị số không âm và tự giới hạn an toàn về `7200` giây ở server khi lưu `duration_seconds`, đồng thời dùng `.nullish()` cho các trường đáp án tùy chọn (`selected_key`, `sub_answers`, `raw_text`, `image_paths`) và log chi tiết lỗi Zod nếu có.
+  - [ExerciseWorkspace.tsx](file:///d:/Study-math/src/components/lesson/exercise/ExerciseWorkspace.tsx): Nếu phiên chưa nộp lượt 1 có `started_at` cũ hơn 2 giờ, đồng hồ bắt đầu đếm lại từ thời điểm học sinh quay lại làm bài (không hiển thị giờ ảo hàng nghìn phút) và luôn chặn `elapsedSeconds <= 7200` trước khi gửi.
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

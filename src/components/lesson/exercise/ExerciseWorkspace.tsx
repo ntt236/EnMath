@@ -185,16 +185,28 @@ export function ExerciseWorkspace({
             currentAttemptsUsed === 1
               ? payload.session?.total_duration_seconds ?? 0
               : 0;
+          const nowMs = Date.now();
+          const serverStartMs = payload.session?.started_at
+            ? new Date(payload.session.started_at).getTime()
+            : NaN;
+          // If an unsubmitted Attempt 1 was opened > 2 hours ago (e.g. student came back days later),
+          // start the active timer from now instead of counting days-long idle time.
+          const hasRecentServerStart =
+            Number.isFinite(serverStartMs) && nowMs - serverStartMs <= 7200 * 1000;
           let anchor =
-            currentAttemptsUsed === 0 && payload.session?.started_at
-              ? new Date(payload.session.started_at).getTime()
-              : Date.now();
+            currentAttemptsUsed === 0 && hasRecentServerStart
+              ? serverStartMs
+              : nowMs;
 
           if (typeof window !== "undefined") {
             const storedAnchor = Number(
               window.sessionStorage.getItem(getTimerKey(currentAttemptsUsed))
             );
-            if (Number.isFinite(storedAnchor) && storedAnchor > 0) {
+            const hasValidStoredAnchor =
+              Number.isFinite(storedAnchor) &&
+              storedAnchor > 0 &&
+              nowMs - storedAnchor <= 7200 * 1000;
+            if (hasValidStoredAnchor) {
               anchor =
                 currentAttemptsUsed === 0
                   ? Math.min(anchor, storedAnchor)
@@ -448,10 +460,14 @@ export function ExerciseWorkspace({
         };
       }
 
-      const currentLegSeconds =
+      const rawLegSeconds =
         timerAnchorMs !== null
           ? Math.max(1, Math.floor((Date.now() - timerAnchorMs) / 1000))
           : elapsedSeconds;
+      const currentLegSeconds = Math.min(
+        7200,
+        Math.max(1, Math.round(rawLegSeconds))
+      );
 
       const res = await fetch("/api/student/exercises/submit", {
         method: "POST",

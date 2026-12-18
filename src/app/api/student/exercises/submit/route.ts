@@ -10,14 +10,14 @@ import {
 
 const SubmitSchema = z.object({
   unitId: z.number().int().positive(),
-  elapsedSeconds: z.number().int().min(0).max(7200).optional(),
+  elapsedSeconds: z.coerce.number().finite().min(0).optional(),
   answers: z.record(
     z.string(),
     z.object({
-      selected_key: z.string().optional(),
-      sub_answers: z.record(z.string(), z.boolean()).optional(),
-      raw_text: z.string().optional(),
-      image_paths: z.array(z.string()).max(3).optional(),
+      selected_key: z.string().nullish(),
+      sub_answers: z.record(z.string(), z.boolean()).nullish(),
+      raw_text: z.string().nullish(),
+      image_paths: z.array(z.string()).max(10).nullish(),
     })
   ),
 });
@@ -39,6 +39,10 @@ export async function POST(request: Request) {
     const body = await request.json();
     const parsed = SubmitSchema.safeParse(body);
     if (!parsed.success) {
+      console.warn(
+        "[POST /api/student/exercises/submit] Invalid payload:",
+        parsed.error.flatten()
+      );
       return NextResponse.json(
         { error: "Dữ liệu nộp bài không hợp lệ." },
         { status: 400 }
@@ -148,9 +152,9 @@ export async function POST(request: Request) {
       const submitted = answers[q.id];
       // Guard path ownership: every uploaded path must start with this student's prefix
       const studentPrefix = `${student.classId}/${student.studentId}/unit-${unitId}/`;
-      const validPaths = (submitted?.image_paths ?? []).filter((p) =>
-        p.startsWith(studentPrefix)
-      );
+      const validPaths = (submitted?.image_paths ?? [])
+        .filter((p) => p.startsWith(studentPrefix))
+        .slice(0, 3);
 
       if (validPaths.length > 0) {
         const downloadedImages: Array<{ mimeType: string; base64: string }> = [];
@@ -312,9 +316,9 @@ export async function POST(request: Request) {
         });
       } else if (q.question_type === "written") {
         const studentPrefix = `${student.classId}/${student.studentId}/unit-${unitId}/`;
-        const validPaths = (submitted.image_paths ?? []).filter((p) =>
-          p.startsWith(studentPrefix)
-        );
+        const validPaths = (submitted.image_paths ?? [])
+          .filter((p) => p.startsWith(studentPrefix))
+          .slice(0, 3);
 
         if (!writtenQuestionsNeedingAi.has(q.id)) {
           answerRowsToInsert.push({
@@ -394,9 +398,13 @@ export async function POST(request: Request) {
         )
       )
     );
+    const clampedClientElapsed =
+      typeof elapsedSeconds === "number" && Number.isFinite(elapsedSeconds)
+        ? Math.min(7200, Math.max(0, Math.round(elapsedSeconds)))
+        : null;
     const attemptDuration =
-      typeof elapsedSeconds === "number" && elapsedSeconds > 0
-        ? Math.min(elapsedSeconds, serverElapsed + 30)
+      clampedClientElapsed !== null && clampedClientElapsed > 0
+        ? Math.min(clampedClientElapsed, serverElapsed + 30)
         : serverElapsed;
 
     // 6. Clean up any incomplete orphan attempt for (session_id, attempt_number) before inserting

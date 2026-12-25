@@ -173,6 +173,8 @@ export async function GET(
         unitTitleVi: unitInfo.title_vi,
         attemptsUsed: sess.attempts_used,
         isLocked: sess.is_locked,
+        startedAt: sess.started_at,
+        updatedAt: sess.updated_at,
         totalDurationSeconds: sess.total_duration_seconds,
         attempt1Score:
           sess.attempt_1_score !== null ? Number(sess.attempt_1_score) : null,
@@ -188,6 +190,8 @@ export async function GET(
       student: {
         id: student.id,
         fullName: student.full_name,
+        studentCode: student.student_code ?? null,
+        classId: student.class_id,
         className: clsInfo?.name ?? "",
       },
       sessions: formattedSessions,

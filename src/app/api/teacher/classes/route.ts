@@ -35,12 +35,31 @@ const DeleteClassSchema = z.object({
   classId: z.string().uuid(),
 });
 
+const RenameClassSchema = z.object({
+  action: z.literal("rename_class"),
+  classId: z.string().uuid(),
+  name: z.string().trim().min(1).max(30),
+  academicYear: z.string().trim().min(4).max(20).optional(),
+});
+
+const BulkSetPinSchema = z.object({
+  action: z.literal("bulk_set_pin"),
+  pin: z
+    .string()
+    .trim()
+    .regex(/^[0-9]{4}$/, "Mã PIN chung phải gồm đúng 4 chữ số (0–9)."),
+  scope: z.enum(["class", "all"]),
+  classId: z.string().uuid().optional(),
+});
+
 const ActionSchema = z.discriminatedUnion("action", [
   CreateClassSchema,
   UpsertStudentSchema,
   UnlockPinSchema,
   DeleteStudentSchema,
   DeleteClassSchema,
+  RenameClassSchema,
+  BulkSetPinSchema,
 ]);
 
 export async function GET() {
@@ -162,6 +181,118 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: error.message }, { status: 400 });
       }
       return NextResponse.json({ ok: true, studentId });
+    }
+
+    if (payload.action === "rename_class") {
+      const { error: renErr } = await supabase
+        .from("classes")
+        .update({
+          name: payload.name,
+          ...(payload.academicYear ? { academic_year: payload.academicYear } : {}),
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", payload.classId)
+        .eq("teacher_id", teacher.id);
+
+      if (renErr) {
+        return NextResponse.json(
+          { error: `Không thể đổi tên lớp: ${renErr.message}` },
+          { status: 400 }
+        );
+      }
+      return NextResponse.json({ ok: true });
+    }
+
+    if (payload.action === "bulk_set_pin") {
+      let targetClassIds: string[] = [];
+      let scopeLabel = "tất cả các lớp";
+
+      if (payload.scope === "class") {
+        if (!payload.classId) {
+          return NextResponse.json(
+            { error: "Thiếu classId của lớp cần đặt mã PIN chung." },
+            { status: 400 }
+          );
+        }
+        const { data: cls } = await supabase
+          .from("classes")
+          .select("id, name")
+          .eq("id", payload.classId)
+          .eq("teacher_id", teacher.id)
+          .eq("is_active", true)
+          .maybeSingle();
+
+        if (!cls) {
+          return NextResponse.json(
+            { error: "Không tìm thấy lớp thuộc quyền quản lý của bạn." },
+            { status: 403 }
+          );
+        }
+        targetClassIds = [cls.id];
+        scopeLabel = `Lớp ${cls.name}`;
+      } else {
+        const { data: teacherClasses } = await supabase
+          .from("classes")
+          .select("id")
+          .eq("teacher_id", teacher.id)
+          .eq("is_active", true);
+        targetClassIds = (teacherClasses ?? []).map((c) => c.id);
+      }
+
+      if (targetClassIds.length === 0) {
+        return NextResponse.json(
+          { error: "Chưa có lớp học nào để cập nhật mã PIN." },
+          { status: 400 }
+        );
+      }
+
+      const { data: targetStudents, error: fetchErr } = await supabase
+        .from("students")
+        .select("id, class_id, full_name, student_code")
+        .in("class_id", targetClassIds)
+        .eq("is_active", true);
+
+      if (fetchErr) {
+        return NextResponse.json(
+          { error: `Không thể tải danh sách học sinh: ${fetchErr.message}` },
+          { status: 500 }
+        );
+      }
+
+      const list = targetStudents ?? [];
+      if (list.length === 0) {
+        return NextResponse.json(
+          { error: `Không có học sinh nào trong ${scopeLabel}.` },
+          { status: 400 }
+        );
+      }
+
+      // Apply shared PIN cleanly via parallel chunks using existing bcrypt RPC
+      let updatedCount = 0;
+      const CHUNK_SIZE = 15;
+      for (let i = 0; i < list.length; i += CHUNK_SIZE) {
+        const batch = list.slice(i, i + CHUNK_SIZE);
+        const results = await Promise.all(
+          batch.map((stu) =>
+            supabase.rpc("upsert_student_with_pin", {
+              p_class_id: stu.class_id,
+              p_full_name: stu.full_name,
+              p_pin: payload.pin,
+              p_student_code: stu.student_code ?? null,
+              p_pin_hint: null,
+            })
+          )
+        );
+        for (const r of results) {
+          if (!r.error) updatedCount++;
+        }
+      }
+
+      return NextResponse.json({
+        ok: true,
+        updatedCount,
+        message: `Đã đặt chung mã PIN "${payload.pin}" cho ${updatedCount} học sinh thuộc ${scopeLabel} (đồng thời mở khóa mọi tài khoản bị khóa PIN).`,
+      });
     }
 
     if (payload.action === "delete_class") {

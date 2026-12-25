@@ -624,6 +624,41 @@
   - [submit/route.ts](file:///d:/Study-math/src/app/api/student/exercises/submit/route.ts): Nới `elapsedSeconds` nhận giá trị số không âm và tự giới hạn an toàn về `7200` giây ở server khi lưu `duration_seconds`, đồng thời dùng `.nullish()` cho các trường đáp án tùy chọn (`selected_key`, `sub_answers`, `raw_text`, `image_paths`) và log chi tiết lỗi Zod nếu có.
   - [ExerciseWorkspace.tsx](file:///d:/Study-math/src/components/lesson/exercise/ExerciseWorkspace.tsx): Nếu phiên chưa nộp lượt 1 có `started_at` cũ hơn 2 giờ, đồng hồ bắt đầu đếm lại từ thời điểm học sinh quay lại làm bài (không hiển thị giờ ảo hàng nghìn phút) và luôn chặn `elapsedSeconds <= 7200` trước khi gửi.
 
+### [LOG-092] Tái thiết kế UI Khu vực Giáo viên & Trang bị đầy đủ quyền Quản trị / Xử lý sự cố toàn hệ thống
+- **Thay đổi:**
+  - **Thiết kế lại toàn bộ khung giao diện Giáo viên (Full-Width Topbar + Sub-Nav):**
+    - [TeacherShell.tsx](file:///d:/Study-math/src/components/teacher/TeacherShell.tsx): Thay thế sidebar trái chật hẹp bằng thanh Header xanh đồng bộ thương hiệu trường + dải 5 tab ngang (`Thống kê & Bảng điểm`, `Bài nộp tự luận`, `Quản trị & Xử lý lỗi`, `Lớp học & Học sinh`, `Kho Học liệu`), mở rộng không gian hiển thị bảng lên `max-w-7xl` và thêm nút mở nhanh Trang Học sinh.
+    - [login/page.tsx](file:///d:/Study-math/src/app/(teacher)/teacher/login/page.tsx): Làm mới màn hình đăng nhập Giáo viên trên nền lưới chấm tọa độ kèm nút bật/tắt xem mật khẩu.
+    - [TeacherAnalyticsDashboard.tsx](file:///d:/Study-math/src/components/teacher/TeacherAnalyticsDashboard.tsx): Bổ sung dải cảnh báo sự cố live (lỗi AI / bài chờ duyệt), bộ thẻ KPI mới, gắn badge `Lỗi AI` ngay trên dòng học sinh, khôi phục thống kê phân trang `Hiển thị X–Y trên Z học sinh` và nút vào nhanh tab **`Quản lý`** từng em.
+  - **Xây dựng Trung tâm Quản trị & Khắc phục Sự cố (`/teacher/incidents`):**
+    - [recovery.ts](file:///d:/Study-math/src/lib/teacher/recovery.ts), [incidents/route.ts](file:///d:/Study-math/src/app/api/teacher/incidents/route.ts), [TeacherIncidentsCenter.tsx](file:///d:/Study-math/src/components/teacher/TeacherIncidentsCenter.tsx) & [incidents/page.tsx](file:///d:/Study-math/src/app/(teacher)/teacher/incidents/page.tsx):
+      - Kiểm tra sức khỏe kết nối trực tiếp Supabase & Cổng AI (độ trễ ms, model đang chạy, số lượng key).
+      - Liệt kê toàn bộ câu tự luận **`ai_failed`** / **`needs_teacher_review`** với nút **`Chấm lại AI`** từng bài hoặc **`Chấm lại tất cả lỗi AI`** hàng loạt.
+      - Phát hiện và dọn các phiên mở đề > 2 giờ chưa nộp (`0/2`) hoặc phiên treo thời gian kịch trần (`>= 7200s`).
+      - Bảng can thiệp nhanh theo từng học sinh (mở khóa lộ trình tuần tự tới Bài 1..12, mở lại Lượt 2, reset 0/2, buộc đăng xuất thiết bị, reset toàn bộ tiến độ).
+  - **Mở rộng toàn quyền xử lý trong Hồ sơ Học sinh, Chấm ảnh & Lớp học:**
+    - [manage/route.ts](file:///d:/Study-math/src/app/api/teacher/students/[studentId]/manage/route.ts), [students/[studentId]/page.tsx](file:///d:/Study-math/src/app/(teacher)/teacher/students/[studentId]/page.tsx) & [StudentDetailPage.tsx](file:///d:/Study-math/src/components/teacher/StudentDetailPage.tsx): Cho phép Giáo viên **mở lại Lượt 2**, **reset bài về 0/2**, **chốt hoàn thành để mở bài kế**, **chấm lại AI**, **sửa điểm trực tiếp cả Phần I–III lẫn Phần IV**, sửa họ tên/mã HS/chuyển lớp và mở khóa lộ trình ở tab **`Quản trị & Xử lý lỗi`**.
+    - [WrittenSubmissionsManager.tsx](file:///d:/Study-math/src/components/teacher/WrittenSubmissionsManager.tsx) & [written-submissions/route.ts](file:///d:/Study-math/src/app/api/teacher/written-submissions/route.ts): Thêm bộ lọc `Lỗi AI chưa chấm` và nút **`Chấm lại bằng AI`** trực tiếp khi duyệt ảnh.
+    - [ClassPinManager.tsx](file:///d:/Study-math/src/components/teacher/ClassPinManager.tsx) & [classes/route.ts](file:///d:/Study-math/src/app/api/teacher/classes/route.ts): Thêm tính năng đổi tên lớp, lọc nhanh danh sách lớp, sửa tên/mã HS và chuyển lớp tại chỗ.
+
+### [LOG-093] Kích hoạt lại xác thực Mã PIN 4 số phía học sinh + Quản lý PIN phía giáo viên + Cập nhật Slogan mới
+- **Thay đổi:**
+  - **Xác thực 3 bước phía Học sinh (`Lớp → Họ tên → Mã PIN 4 số`):**
+    - [login/route.ts](file:///d:/Study-math/src/app/api/auth/student/login/route.ts): Bắt buộc kiểm tra `pin` gồm đúng 4 chữ số qua RPC `verify_student_pin` trên Supabase (băm bcrypt, thông báo số lần thử còn lại khi sai và tự động khóa 10 phút sau 5 lần nhập sai liên tiếp).
+    - [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Bổ sung Bước 3 nhập **Mã PIN 4 số** (`inputMode="numeric"`, `maxLength={4}`, nút hiện/ẩn mật khẩu), tự động focus sau khi chọn tên và tích hợp luồng bấm thẻ Chương ở [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx).
+  - **Quản lý & Mở khóa PIN toàn diện phía Giáo viên:**
+    - [manage/route.ts](file:///d:/Study-math/src/app/api/teacher/students/[studentId]/manage/route.ts): Bổ sung action `set_pin` (đặt lại PIN 4 số qua RPC `upsert_student_with_pin`) và `unlock_pin`.
+    - [ClassPinManager.tsx](file:///d:/Study-math/src/components/teacher/ClassPinManager.tsx): Hỗ trợ nhập cột `PIN` trong file CSV mẫu (`STT, Họ tên, Lớp, PIN`), ô nhập PIN 4 số khi thêm nhanh 1 học sinh, nút **`Đổi PIN`** tại chỗ từng dòng và huy hiệu **`Khóa PIN`** + **`Mở khóa PIN`**.
+    - [StudentDetailPage.tsx](file:///d:/Study-math/src/components/teacher/StudentDetailPage.tsx) & [TeacherIncidentsCenter.tsx](file:///d:/Study-math/src/components/teacher/TeacherIncidentsCenter.tsx) + [incidents/route.ts](file:///d:/Study-math/src/app/api/teacher/incidents/route.ts): Thêm mục đổi/reset mã PIN và danh sách cảnh báo học sinh đang bị khóa PIN để giáo viên mở khóa chỉ bằng 1 click.
+  - **Cập nhật Slogan & Thương hiệu học liệu số:**
+    - [GamifiedLandingClient.tsx](file:///d:/Study-math/src/components/home/GamifiedLandingClient.tsx) & [layout.tsx](file:///d:/Study-math/src/app/layout.tsx): Hiển thị nhãn **`Website học liệu số “Toán 9 song ngữ”`** cùng slogan **`Chinh phục Toán 9 – Mở rộng tư duy bằng tiếng Anh`** trên Hero Banner và metadata trang web.
+
+### [LOG-094] Hỗ trợ đặt chung 1 mã PIN cho cả lớp hoặc toàn bộ tất cả học sinh
+- **Thay đổi:**
+  - [classes/route.ts](file:///d:/Study-math/src/app/api/teacher/classes/route.ts): Thêm action `bulk_set_pin` (`scope: "class" | "all"`, `pin` 4 chữ số) cho phép giáo viên áp dụng đồng loạt 1 mã PIN chung cho toàn bộ học sinh của 1 lớp hoặc toàn trường (xử lý song song qua RPC `upsert_student_with_pin`, đồng thời tự động mở khóa mọi tài khoản từng bị khóa PIN).
+  - [ClassPinManager.tsx](file:///d:/Study-math/src/components/teacher/ClassPinManager.tsx): Thêm thẻ **Đặt chung 1 mã PIN cho tất cả học sinh** kèm nút `Áp dụng Lớp X` và `Áp dụng TẤT CẢ các lớp`.
+  - [StudentPinGate.tsx](file:///d:/Study-math/src/components/auth/StudentPinGate.tsx): Gọn placeholder ô mật khẩu thành `Nhập mã PIN 4 số`.
+
 ---
 
 ## 3. Cảnh Báo Dữ Liệu Nguồn Cần Giáo Viên Bổ Sung (Source Document Audit)

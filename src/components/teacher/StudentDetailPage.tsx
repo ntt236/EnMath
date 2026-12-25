@@ -3,18 +3,28 @@
 import * as React from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowLeft,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Copy,
   ExternalLink,
   FileImage,
+  KeyRound,
   Loader2,
+  LogOut,
   Maximize2,
   RefreshCw,
+  RotateCcw,
   RotateCw,
   Save,
   Sparkles,
+  Trash2,
+  Unlock,
+  UserCog,
+  Wrench,
   X,
   ZoomIn,
   ZoomOut,
@@ -104,22 +114,36 @@ interface StudentDetailPageProps {
   studentId: string;
   studentName: string;
   studentCode: string | null;
+  classId: string;
   className: string;
-  initialTab?: "submissions" | "ai_eval";
+  teacherClasses: Array<{ id: string; name: string }>;
+  lessons: Array<{ id: number; lesson_number: number; title_vi: string }>;
+  initialTab?: "submissions" | "ai_eval" | "admin";
 }
 
 export function StudentDetailPage({
   studentId,
   studentName,
   studentCode,
+  classId,
   className,
+  teacherClasses,
+  lessons,
   initialTab = "submissions",
 }: StudentDetailPageProps) {
-  const [tab, setTab] = React.useState<"submissions" | "ai_eval">(initialTab);
+  const [tab, setTab] = React.useState<"submissions" | "ai_eval" | "admin">(
+    initialTab
+  );
+  const [displayName, setDisplayName] = React.useState(studentName);
+  const [displayCode, setDisplayCode] = React.useState(studentCode ?? "");
+  const [displayClassId, setDisplayClassId] = React.useState(classId);
   const [loadingSub, setLoadingSub] = React.useState(true);
   const [sessions, setSessions] = React.useState<SubmissionSession[]>([]);
   const [selectedAttemptBySess, setSelectedAttemptBySess] = React.useState<
     Record<string, number>
+  >({});
+  const [expandedObjectiveBySess, setExpandedObjectiveBySess] = React.useState<
+    Record<string, boolean>
   >({});
 
   // Photo viewer zoom/rotate/lightbox state
@@ -137,9 +161,28 @@ export function StudentDetailPage({
   const [savingAnswerId, setSavingAnswerId] = React.useState<string | null>(
     null
   );
+  const [regradingAnswerId, setRegradingAnswerId] = React.useState<string | null>(
+    null
+  );
+  const [managingUnitId, setManagingUnitId] = React.useState<number | null>(
+    null
+  );
   const [savedAnswerNotice, setSavedAnswerNotice] = React.useState<
     string | null
   >(null);
+
+  // Admin / Error-Recovery Tab state
+  const [editFullName, setEditFullName] = React.useState(studentName);
+  const [editStudentCode, setEditStudentCode] = React.useState(studentCode ?? "");
+  const [editClassId, setEditClassId] = React.useState(classId);
+  const [newPinDraft, setNewPinDraft] = React.useState("0000");
+  const [unlockLessonNumber, setUnlockLessonNumber] = React.useState(2);
+  const [confirmWipeAll, setConfirmWipeAll] = React.useState(false);
+  const [adminBusy, setAdminBusy] = React.useState(false);
+  const [adminNotice, setAdminNotice] = React.useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   // AI Evaluation state
   const [aiEval, setAiEval] = React.useState<AiEvaluationRow | null>(null);
@@ -166,12 +209,10 @@ export function StudentDetailPage({
           if (lastAtt) attSel[s.id] = lastAtt.attempt_number;
           for (const att of s.attempts) {
             for (const an of att.answers) {
-              if (an.question_type === "written") {
-                scoreDrafts[an.id] = String(
-                  an.teacher_override_score ?? an.score_awarded
-                );
-                commentDrafts[an.id] = an.teacher_comment ?? "";
-              }
+              scoreDrafts[an.id] = String(
+                an.teacher_override_score ?? an.score_awarded
+              );
+              commentDrafts[an.id] = an.teacher_comment ?? "";
             }
           }
         }
@@ -274,7 +315,71 @@ export function StudentDetailPage({
     }
   };
 
-  const handleTabChange = (nextTab: "submissions" | "ai_eval") => {
+  const handleRegradeAnswerWithAi = async (ans: SubmissionAnswer) => {
+    setRegradingAnswerId(ans.id);
+    setSavedAnswerNotice(null);
+    try {
+      const res = await fetch("/api/teacher/incidents", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "regrade_answer", answerId: ans.id }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? "Không thể chấm lại AI.");
+      setSavedAnswerNotice(
+        `AI đã chấm lại Câu ${ans.question_number}: ${json.scoreAwarded}đ (Tổng lượt: ${json.newAttemptTotal}đ).`
+      );
+      await loadSubmissions();
+    } catch (err) {
+      setSavedAnswerNotice(
+        err instanceof Error ? err.message : "Lỗi chấm lại bằng AI."
+      );
+    } finally {
+      setRegradingAnswerId(null);
+    }
+  };
+
+  const handleManageStudent = async (
+    payload: Record<string, unknown>,
+    opts?: { unitId?: number; refreshSubmissions?: boolean }
+  ) => {
+    if (opts?.unitId) setManagingUnitId(opts.unitId);
+    setAdminBusy(true);
+    setAdminNotice(null);
+    setSavedAnswerNotice(null);
+    try {
+      const res = await fetch(`/api/teacher/students/${studentId}/manage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? "Thao tác thất bại.");
+      if (payload.action === "update_student") {
+        setDisplayName(String(payload.fullName ?? displayName));
+        setDisplayCode(String(payload.studentCode ?? ""));
+        if (payload.classId) setDisplayClassId(String(payload.classId));
+      }
+      setAdminNotice({
+        type: "success",
+        text: json.message ?? "Đã cập nhật thành công.",
+      });
+      setSavedAnswerNotice(json.message ?? "Đã cập nhật thành công.");
+      setConfirmWipeAll(false);
+      if (opts?.refreshSubmissions !== false) {
+        await loadSubmissions();
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "Lỗi thao tác.";
+      setAdminNotice({ type: "error", text: msg });
+      setSavedAnswerNotice(msg);
+    } finally {
+      setManagingUnitId(null);
+      setAdminBusy(false);
+    }
+  };
+
+  const handleTabChange = (nextTab: "submissions" | "ai_eval" | "admin") => {
     setTab(nextTab);
     if (typeof window !== "undefined") {
       const url = new URL(window.location.href);
@@ -282,6 +387,9 @@ export function StudentDetailPage({
       window.history.replaceState({}, "", url.toString());
     }
   };
+
+  const currentClassName =
+    teacherClasses.find((c) => c.id === displayClassId)?.name ?? className;
 
   return (
     <div className="space-y-6">
@@ -298,13 +406,13 @@ export function StudentDetailPage({
             </Link>
 
             <div className="flex flex-wrap items-center gap-2.5">
-              <h1 className="text-xl font-bold tracking-tight text-ink-primary sm:text-2xl">
-                {studentName}
+              <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                {displayName}
               </h1>
-              <Badge variant="primary">Lớp {className}</Badge>
-              {studentCode && (
-                <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-ink-muted">
-                  {studentCode}
+              <Badge variant="primary">Lớp {currentClassName}</Badge>
+              {displayCode && (
+                <span className="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-600">
+                  {displayCode}
                 </span>
               )}
             </div>
@@ -334,32 +442,45 @@ export function StudentDetailPage({
         </div>
 
         {/* Clean Underline Tabs */}
-        <div className="-mb-5 mt-5 flex gap-2 border-t border-slate-100 pt-1">
+        <div className="-mb-5 mt-5 flex gap-2 overflow-x-auto border-t border-slate-100 pt-1">
           <button
             type="button"
             onClick={() => handleTabChange("submissions")}
             className={cn(
-              "inline-flex items-center gap-2 border-b-2 px-3 py-3 text-sm font-medium transition-colors",
+              "inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-medium transition-colors",
               tab === "submissions"
-                ? "border-primary font-semibold text-primary"
-                : "border-transparent text-ink-secondary hover:text-ink-primary"
+                ? "border-[#2563EB] font-semibold text-[#1D4ED8]"
+                : "border-transparent text-slate-600 hover:text-slate-900"
             )}
           >
             <FileImage className="h-4 w-4" />
-            Bài làm &amp; Ảnh tự luận ({sessions.length})
+            Bài làm &amp; Chấm điểm ({sessions.length})
           </button>
           <button
             type="button"
             onClick={() => handleTabChange("ai_eval")}
             className={cn(
-              "inline-flex items-center gap-2 border-b-2 px-3 py-3 text-sm font-medium transition-colors",
+              "inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-medium transition-colors",
               tab === "ai_eval"
-                ? "border-primary font-semibold text-primary"
-                : "border-transparent text-ink-secondary hover:text-ink-primary"
+                ? "border-[#2563EB] font-semibold text-[#1D4ED8]"
+                : "border-transparent text-slate-600 hover:text-slate-900"
             )}
           >
             <Sparkles className="h-4 w-4" />
             AI Đánh giá học sinh
+          </button>
+          <button
+            type="button"
+            onClick={() => handleTabChange("admin")}
+            className={cn(
+              "inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-3 text-sm font-medium transition-colors",
+              tab === "admin"
+                ? "border-[#2563EB] font-semibold text-[#1D4ED8]"
+                : "border-transparent text-slate-600 hover:text-slate-900"
+            )}
+          >
+            <Wrench className="h-4 w-4" />
+            Quản trị &amp; Xử lý lỗi
           </button>
         </div>
       </div>
@@ -396,32 +517,37 @@ export function StudentDetailPage({
               const writtenAnswers = (activeAtt?.answers ?? []).filter(
                 (a) => a.question_type === "written"
               );
+              const objectiveAnswers = (activeAtt?.answers ?? []).filter(
+                (a) => a.question_type !== "written"
+              );
+              const isManagingThis = managingUnitId === sess.unitId;
+              const isExpandedObj = Boolean(expandedObjectiveBySess[sess.id]);
 
               return (
                 <section
                   key={sess.id}
-                  className="overflow-hidden rounded-xl border border-slate-200 bg-white"
+                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
                 >
                   {/* Session Header */}
-                  <div className="border-b border-slate-200 bg-canvas/70 px-5 py-4">
+                  <div className="border-b border-slate-200 bg-slate-50/80 px-5 py-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <span className="font-mono text-xs font-semibold text-primary">
+                        <span className="font-mono text-xs font-semibold text-[#2563EB]">
                           Bài {sess.lessonNumber} (Phần {sess.unitOrder})
                         </span>
-                        <h2 className="mt-0.5 text-base font-semibold text-ink-primary">
+                        <h2 className="mt-0.5 text-base font-bold text-slate-900">
                           {sess.unitTitleVi}
                         </h2>
                       </div>
 
-                      <div className="flex flex-wrap items-center gap-3">
-                        <span className="font-mono text-xs text-ink-muted">
+                      <div className="flex flex-wrap items-center gap-2.5">
+                        <span className="font-mono text-xs text-slate-500">
                           Thời gian: {(sess.totalDurationSeconds / 60).toFixed(1)} phút
                         </span>
                         <Badge variant={sess.isLocked ? "success" : "warning"}>
                           Lượt {sess.attemptsUsed}/2
                         </Badge>
-                        <span className="font-mono text-base font-bold text-ink-primary">
+                        <span className="font-mono text-base font-bold text-slate-900">
                           {sess.finalScore ?? 0}/{sess.maxScore}đ
                         </span>
 
@@ -440,8 +566,8 @@ export function StudentDetailPage({
                                 className={cn(
                                   "rounded-md px-3 py-1 font-mono text-xs font-medium transition-colors",
                                   a.attempt_number === activeAttNum
-                                    ? "bg-primary-soft text-primary"
-                                    : "text-ink-muted hover:text-ink-primary"
+                                    ? "bg-blue-50 font-semibold text-[#1D4ED8]"
+                                    : "text-slate-500 hover:text-slate-900"
                                 )}
                               >
                                 Lần {a.attempt_number} ({a.total_score}đ)
@@ -451,7 +577,66 @@ export function StudentDetailPage({
                         )}
                       </div>
                     </div>
+
+                    {/* Teacher Session Recovery Actions */}
+                    <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-slate-200/70 pt-3">
+                      <span className="text-[11px] font-semibold text-slate-500">
+                        Quyền xử lý lỗi phiên này:
+                      </span>
+                      {sess.attemptsUsed >= 1 && (
+                        <button
+                          type="button"
+                          disabled={isManagingThis}
+                          onClick={() =>
+                            void handleManageStudent(
+                              { action: "reopen_attempt_2", unitId: sess.unitId },
+                              { unitId: sess.unitId }
+                            )
+                          }
+                          className="inline-flex h-7 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2.5 text-[11px] font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-50"
+                        >
+                          <Unlock className="h-3 w-3" />
+                          Mở lại Lượt 2
+                        </button>
+                      )}
+                      {!sess.isLocked && (
+                        <button
+                          type="button"
+                          disabled={isManagingThis}
+                          onClick={() =>
+                            void handleManageStudent(
+                              { action: "mark_unit_completed", unitId: sess.unitId },
+                              { unitId: sess.unitId }
+                            )
+                          }
+                          className="inline-flex h-7 items-center gap-1 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 text-[11px] font-semibold text-emerald-700 hover:bg-emerald-100 disabled:opacity-50"
+                        >
+                          <CheckCircle2 className="h-3 w-3" />
+                          Chốt hoàn thành (mở bài kế)
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        disabled={isManagingThis}
+                        onClick={() =>
+                          void handleManageStudent(
+                            { action: "reset_unit_session", unitId: sess.unitId },
+                            { unitId: sess.unitId }
+                          )
+                        }
+                        className="inline-flex h-7 items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2.5 text-[11px] font-semibold text-red-700 hover:bg-red-100 disabled:opacity-50"
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        Reset làm lại từ đầu (0/2)
+                      </button>
+                    </div>
                   </div>
+
+                  {!activeAtt && (
+                    <div className="px-5 py-6 text-xs text-slate-500">
+                      Học sinh mới mở đề (chưa bấm nộp Lượt 1). Nếu bị treo đồng hồ hoặc lỗi, bấm <strong>Reset làm lại từ đầu (0/2)</strong> ở trên.
+                    </div>
+                  )}
 
                   {activeAtt && (
                     <div className="space-y-5 p-5">
@@ -794,29 +979,154 @@ export function StudentDetailPage({
                                       </Button>
                                     </div>
 
-                                    {ans.needs_teacher_review && (
-                                      <Button
-                                        type="button"
-                                        variant="secondary"
-                                        size="sm"
-                                        disabled={savingAnswerId === ans.id}
-                                        onClick={() =>
-                                          void handleSaveOverride(
-                                            ans,
-                                            "approve"
-                                          )
-                                        }
-                                        className="w-full justify-center text-xs sm:w-auto"
-                                      >
-                                        <CheckCircle2 className="h-3.5 w-3.5 text-status-success-text" />
-                                        Xác nhận AI chấm đúng ({ans.score_awarded}đ)
-                                      </Button>
-                                    )}
+                                    <div className="flex flex-wrap items-center gap-2">
+                                      {ans.image_urls.length > 0 && (
+                                        <Button
+                                          type="button"
+                                          variant="secondary"
+                                          size="sm"
+                                          disabled={regradingAnswerId === ans.id}
+                                          onClick={() =>
+                                            void handleRegradeAnswerWithAi(ans)
+                                          }
+                                          className="w-full justify-center border-blue-200 bg-blue-50 text-xs text-[#1D4ED8] hover:bg-blue-100 sm:w-auto"
+                                        >
+                                          <Sparkles className="h-3.5 w-3.5" />
+                                          {regradingAnswerId === ans.id
+                                            ? "Đang chấm lại AI..."
+                                            : "Chấm lại bằng AI"}
+                                        </Button>
+                                      )}
+
+                                      {ans.needs_teacher_review && (
+                                        <Button
+                                          type="button"
+                                          variant="secondary"
+                                          size="sm"
+                                          disabled={savingAnswerId === ans.id}
+                                          onClick={() =>
+                                            void handleSaveOverride(
+                                              ans,
+                                              "approve"
+                                            )
+                                          }
+                                          className="w-full justify-center text-xs sm:w-auto"
+                                        >
+                                          <CheckCircle2 className="h-3.5 w-3.5 text-status-success-text" />
+                                          Xác nhận AI chấm đúng ({ans.score_awarded}đ)
+                                        </Button>
+                                      )}
+                                    </div>
                                   </div>
                                 </div>
                               );
                             })}
                           </div>
+                        </div>
+                      )}
+
+                      {/* Parts I-III Objective Questions + Teacher Override */}
+                      {objectiveAnswers.length > 0 && (
+                        <div className="rounded-xl border border-slate-200 bg-slate-50/50">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setExpandedObjectiveBySess((prev) => ({
+                                ...prev,
+                                [sess.id]: !prev[sess.id],
+                              }))
+                            }
+                            className="flex w-full items-center justify-between px-4 py-3 text-left text-xs font-semibold text-slate-700 hover:text-slate-900"
+                          >
+                            <span>
+                              Xem &amp; sửa điểm Phần I–III ({objectiveAnswers.length} câu Trắc nghiệm / Đúng-Sai / Trả lời ngắn)
+                            </span>
+                            {isExpandedObj ? (
+                              <ChevronUp className="h-4 w-4 text-slate-500" />
+                            ) : (
+                              <ChevronDown className="h-4 w-4 text-slate-500" />
+                            )}
+                          </button>
+
+                          {isExpandedObj && (
+                            <div className="divide-y divide-slate-200 border-t border-slate-200 bg-white">
+                              {objectiveAnswers.map((ans) => {
+                                const payload = ans.submitted_payload as {
+                                  selected_key?: string;
+                                  raw_text?: string;
+                                  sub_answers?: Record<string, boolean>;
+                                };
+                                const displayVal =
+                                  ans.question_type === "mcq"
+                                    ? `Chọn: ${payload.selected_key || "—"}`
+                                    : ans.question_type === "short_answer"
+                                      ? `Nhập: ${payload.raw_text || "—"}`
+                                      : Object.entries(payload.sub_answers ?? {})
+                                          .map(([k, v]) => `${k}:${v ? "Đ" : "S"}`)
+                                          .join(", ") || "Chưa chọn";
+
+                                return (
+                                  <div
+                                    key={ans.id}
+                                    className="flex flex-col justify-between gap-3 px-4 py-3 text-xs sm:flex-row sm:items-center"
+                                  >
+                                    <div className="min-w-0 space-y-0.5">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span className="font-mono font-semibold text-[#2563EB]">
+                                          P{ans.part_number} · Câu {ans.question_number}
+                                        </span>
+                                        <span
+                                          className={cn(
+                                            "rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold",
+                                            ans.is_correct
+                                              ? "bg-emerald-50 text-emerald-700"
+                                              : "bg-red-50 text-red-700"
+                                          )}
+                                        >
+                                          {ans.teacher_override_score ?? ans.score_awarded}/{ans.max_points}đ
+                                        </span>
+                                        <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-700">
+                                          {displayVal}
+                                        </span>
+                                      </div>
+                                      <p className="line-clamp-1 text-slate-600">
+                                        <MathText text={ans.prompt_vi || ans.prompt_en} />
+                                      </p>
+                                    </div>
+
+                                    <div className="flex shrink-0 items-center gap-1.5">
+                                      <input
+                                        type="number"
+                                        step="0.25"
+                                        min={0}
+                                        max={ans.max_points}
+                                        value={overrideScores[ans.id] ?? ""}
+                                        onChange={(e) =>
+                                          setOverrideScores((p) => ({
+                                            ...p,
+                                            [ans.id]: e.target.value,
+                                          }))
+                                        }
+                                        className="h-8 w-20 rounded-lg border border-slate-200 bg-white px-2 font-mono text-xs font-semibold focus:border-[#2563EB] focus:outline-none"
+                                      />
+                                      <Button
+                                        type="button"
+                                        size="sm"
+                                        disabled={savingAnswerId === ans.id}
+                                        onClick={() =>
+                                          void handleSaveOverride(ans, "override")
+                                        }
+                                        className="h-8 px-2.5 text-xs"
+                                      >
+                                        <Save className="h-3 w-3" />
+                                        Sửa
+                                      </Button>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -996,6 +1306,271 @@ export function StudentDetailPage({
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {/* ============================================================
+          TAB 3: ADMIN & ERROR RECOVERY FOR STUDENT
+      ============================================================ */}
+      {tab === "admin" && (
+        <div className="space-y-5">
+          {adminNotice && (
+            <div
+              role="status"
+              className={cn(
+                "flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-medium",
+                adminNotice.type === "success"
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                  : "border-red-200 bg-red-50 text-red-700"
+              )}
+            >
+              {adminNotice.type === "success" ? (
+                <CheckCircle2 className="h-4 w-4 shrink-0" />
+              ) : (
+                <AlertTriangle className="h-4 w-4 shrink-0" />
+              )}
+              <span>{adminNotice.text}</span>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+            {/* Edit Profile & Transfer Class */}
+            <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <UserCog className="h-4 w-4 text-[#2563EB]" />
+                Chỉnh sửa thông tin &amp; Chuyển lớp
+              </h2>
+              <p className="mt-1 text-xs text-slate-500">
+                Sửa họ tên, mã số học sinh hoặc chuyển sang lớp khác mà vẫn giữ nguyên toàn bộ điểm và bài đã làm.
+              </p>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!editFullName.trim()) return;
+                  void handleManageStudent(
+                    {
+                      action: "update_student",
+                      fullName: editFullName.trim(),
+                      studentCode: editStudentCode.trim() || null,
+                      classId: editClassId,
+                    },
+                    { refreshSubmissions: false }
+                  );
+                }}
+                className="mt-4 space-y-3"
+              >
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    Họ và tên
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={editFullName}
+                    onChange={(e) => setEditFullName(e.target.value)}
+                    className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      Mã HS (tùy chọn)
+                    </label>
+                    <input
+                      type="text"
+                      value={editStudentCode}
+                      onChange={(e) => setEditStudentCode(e.target.value)}
+                      placeholder="VD: 9A1-01"
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 font-mono text-sm text-slate-900 focus:border-[#2563EB] focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      Lớp học
+                    </label>
+                    <select
+                      value={editClassId}
+                      onChange={(e) => setEditClassId(e.target.value)}
+                      className="h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-900 focus:border-[#2563EB] focus:outline-none"
+                    >
+                      {teacherClasses.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          Lớp {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <Button
+                  type="submit"
+                  size="sm"
+                  disabled={adminBusy || editFullName.trim().length < 2}
+                  className="rounded-xl"
+                >
+                  <Save className="h-3.5 w-3.5" />
+                  Lưu thông tin học sinh
+                </Button>
+              </form>
+            </section>
+
+            {/* Progression Unlock & Device Reset */}
+            <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+              <div>
+                <h2 className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                  <Unlock className="h-4 w-4 text-[#2563EB]" />
+                  Mở khóa lộ trình &amp; Xử lý kẹt tài khoản
+                </h2>
+                <p className="mt-1 text-xs text-slate-500">
+                  Can thiệp mở thẳng bài học khi học sinh gặp lỗi khóa tuần tự, hoặc đăng xuất khỏi thiết bị đang kẹt phiên.
+                </p>
+              </div>
+
+              <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                <label className="flex items-center gap-1.5 text-xs font-semibold text-slate-800">
+                  <KeyRound className="h-3.5 w-3.5 text-[#2563EB]" />
+                  Đặt lại Mã PIN đăng nhập (4 chữ số):
+                </label>
+                <div className="flex flex-wrap items-center gap-2">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    maxLength={4}
+                    value={newPinDraft}
+                    onChange={(e) =>
+                      setNewPinDraft(
+                        e.target.value.replace(/[^0-9]/g, "").slice(0, 4)
+                      )
+                    }
+                    placeholder="0000"
+                    className="h-9 w-28 rounded-lg border border-slate-200 bg-white px-3 text-center font-mono text-sm font-bold tracking-widest text-slate-900 focus:border-[#2563EB] focus:outline-none"
+                  />
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={adminBusy || !/^[0-9]{4}$/.test(newPinDraft)}
+                    onClick={() =>
+                      void handleManageStudent(
+                        { action: "set_pin", pin: newPinDraft },
+                        { refreshSubmissions: false }
+                      )
+                    }
+                    className="rounded-lg"
+                  >
+                    Lưu PIN mới
+                  </Button>
+                  <button
+                    type="button"
+                    disabled={adminBusy}
+                    onClick={() =>
+                      void handleManageStudent(
+                        { action: "unlock_pin" },
+                        { refreshSubmissions: false }
+                      )
+                    }
+                    className="inline-flex h-9 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-3 text-xs font-semibold text-amber-800 hover:bg-amber-100 disabled:opacity-50"
+                  >
+                    <Unlock className="h-3.5 w-3.5" />
+                    Mở khóa PIN
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+                <label className="block text-xs font-semibold text-slate-800">
+                  Mở khóa học thẳng tới Bài:
+                </label>
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <select
+                    value={unlockLessonNumber}
+                    onChange={(e) =>
+                      setUnlockLessonNumber(Number(e.target.value))
+                    }
+                    className="h-9 flex-1 rounded-lg border border-slate-200 bg-white px-2.5 text-xs font-medium text-slate-900 focus:border-[#2563EB] focus:outline-none"
+                  >
+                    {lessons.map((l) => (
+                      <option key={l.id} value={l.lesson_number}>
+                        Bài {l.lesson_number}: {l.title_vi}
+                      </option>
+                    ))}
+                  </select>
+                  <Button
+                    type="button"
+                    size="sm"
+                    disabled={adminBusy}
+                    onClick={() =>
+                      void handleManageStudent({
+                        action: "unlock_up_to_lesson",
+                        lessonNumber: unlockLessonNumber,
+                      })
+                    }
+                    className="rounded-lg"
+                  >
+                    <Unlock className="h-3.5 w-3.5" />
+                    Mở khóa ngay
+                  </Button>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2.5 pt-1">
+                <button
+                  type="button"
+                  disabled={adminBusy}
+                  onClick={() =>
+                    void handleManageStudent(
+                      { action: "force_logout" },
+                      { refreshSubmissions: false }
+                    )
+                  }
+                  className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                >
+                  <LogOut className="h-3.5 w-3.5" />
+                  Đăng xuất phiên học sinh trên mọi thiết bị
+                </button>
+
+                {!confirmWipeAll ? (
+                  <button
+                    type="button"
+                    onClick={() => setConfirmWipeAll(true)}
+                    className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-red-200 bg-red-50/50 px-4 text-xs font-semibold text-red-700 hover:bg-red-50"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    Reset toàn bộ tiến độ bài tập &amp; game của học sinh này
+                  </button>
+                ) : (
+                  <div className="rounded-xl border border-red-300 bg-red-50 p-3.5 text-xs">
+                    <p className="font-semibold text-red-800">
+                      Cảnh báo: Thao tác này sẽ xóa toàn bộ điểm bài tập, ảnh đã nộp và huy hiệu game của {displayName}. Chắc chắn thực hiện?
+                    </p>
+                    <div className="mt-2.5 flex gap-2">
+                      <button
+                        type="button"
+                        disabled={adminBusy}
+                        onClick={() =>
+                          void handleManageStudent({
+                            action: "reset_all_progress",
+                          })
+                        }
+                        className="inline-flex h-8 flex-1 items-center justify-center rounded-lg bg-red-600 px-3 font-semibold text-white hover:bg-red-700"
+                      >
+                        Xác nhận reset sạch
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmWipeAll(false)}
+                        className="inline-flex h-8 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 font-medium text-slate-700"
+                      >
+                        Hủy
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          </div>
         </div>
       )}
 

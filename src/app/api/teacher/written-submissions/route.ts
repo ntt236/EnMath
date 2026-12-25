@@ -331,6 +331,7 @@ export async function GET(request: Request) {
       total: allItems.length,
       withPhotos: allItems.filter((i) => i.imageUrls.length > 0).length,
       needsReview: allItems.filter((i) => i.needsTeacherReview).length,
+      aiFailed: allItems.filter((i) => i.gradingStatus === "ai_failed").length,
       lowScore: allItems.filter(
         (i) =>
           i.imageUrls.length > 0 &&
@@ -350,6 +351,7 @@ export async function GET(request: Request) {
             .includes(searchQ);
           if (!matchName && !matchLesson) return false;
         }
+        if (statusFilter === "ai_failed") return item.gradingStatus === "ai_failed";
         if (statusFilter === "needs_review") return item.needsTeacherReview;
         if (statusFilter === "with_photos") return item.imageUrls.length > 0;
         if (statusFilter === "low_score") {

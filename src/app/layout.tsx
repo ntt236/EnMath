@@ -28,9 +28,9 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Math9 English — THCS Nguyễn Phú Hường",
+  title: "Toán 9 Song Ngữ — Chinh phục Toán 9 – Mở rộng tư duy bằng tiếng Anh",
   description:
-    "Nền tảng học Toán lớp 9 bằng tiếng Anh (Song ngữ Anh – Việt) với Flashcard IPA, Bài tập 2 lượt chấm AI và 12 Trò chơi tương tác.",
+    "Website học liệu số “Toán 9 song ngữ” — Chinh phục Toán 9 – Mở rộng tư duy bằng tiếng Anh (Trường THCS Nguyễn Phú Hường).",
 };
 
 export default function RootLayout({

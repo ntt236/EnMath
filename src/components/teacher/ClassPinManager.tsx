@@ -4,13 +4,20 @@ import * as React from "react";
 import {
   CheckCircle2,
   Download,
+  ExternalLink,
   FileSpreadsheet,
+  KeyRound,
   Loader2,
+  Pencil,
   Plus,
+  Search,
   Trash2,
+  Unlock,
   Upload,
   Users,
+  X,
 } from "lucide-react";
+import Link from "next/link";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -21,6 +28,8 @@ interface StudentRow {
   student_code: string | null;
   full_name: string;
   last_login_at: string | null;
+  failed_pin_attempts?: number;
+  pin_locked_until?: string | null;
 }
 
 interface ClassItem {
@@ -33,6 +42,7 @@ interface ClassItem {
 export interface ParsedStudentCsvRow {
   fullName: string;
   className?: string;
+  pin?: string;
 }
 
 function splitCsvLine(line: string): string[] {
@@ -80,12 +90,13 @@ function parseStudentCsv(rawText: string): ParsedStudentCsvRow[] {
   let startIdx = 0;
   let nameCol = -1;
   let classCol = -1;
+  let pinCol = -1;
 
-  // Detect optional header row (e.g. "STT, Họ tên, Lớp" or "Họ và tên, Lớp")
+  // Detect optional header row (e.g. "STT, Họ tên, Lớp, PIN")
   const firstCells = splitCsvLine(lines[0]);
   const lowerFirst = firstCells.map((c) => c.toLowerCase());
   const looksLikeHeader = lowerFirst.some((c) =>
-    /^(stt|tt|họ\s*(và\s*)?tên|ho\s*(va\s*)?ten|tên\s*học\s*sinh|full[_\s]?name|lớp|lop|class)$/.test(
+    /^(stt|tt|họ\s*(và\s*)?tên|ho\s*(va\s*)?ten|tên\s*học\s*sinh|full[_\s]?name|lớp|lop|class|pin|mã\s*pin|mật\s*khẩu)$/.test(
       c
     )
   );
@@ -93,10 +104,12 @@ function parseStudentCsv(rawText: string): ParsedStudentCsvRow[] {
   if (looksLikeHeader) {
     startIdx = 1;
     lowerFirst.forEach((c, idx) => {
-      if (/(họ|ho|tên|ten|name)/.test(c) && !/(lớp|lop|class|stt)/.test(c)) {
+      if (/(họ|ho|tên|ten|name)/.test(c) && !/(lớp|lop|class|stt|pin)/.test(c)) {
         nameCol = idx;
       } else if (/(lớp|lop|class)/.test(c)) {
         classCol = idx;
+      } else if (/(pin|mật\s*khẩu|mat\s*khau|password)/.test(c)) {
+        pinCol = idx;
       }
     });
   }
@@ -109,14 +122,26 @@ function parseStudentCsv(rawText: string): ParsedStudentCsvRow[] {
 
     let fullName = "";
     let className = "";
+    let pin = "";
 
     if (nameCol !== -1) {
       fullName = cells[nameCol] ?? "";
       className = classCol !== -1 ? cells[classCol] ?? "" : "";
+      pin = pinCol !== -1 ? cells[pinCol] ?? "" : "";
+    } else if (cells.length >= 4 && /^\d+$/.test(cells[0])) {
+      // Format: STT, Họ tên, Lớp, PIN
+      fullName = cells[1] ?? "";
+      className = cells[2] ?? "";
+      pin = cells[3] ?? "";
     } else if (cells.length >= 3 && /^\d+$/.test(cells[0])) {
       // Format: STT, Họ tên, Lớp
       fullName = cells[1] ?? "";
       className = cells[2] ?? "";
+    } else if (cells.length >= 3) {
+      // Format: Họ tên, Lớp, PIN
+      fullName = cells[0] ?? "";
+      className = cells[1] ?? "";
+      pin = cells[2] ?? "";
     } else if (cells.length === 2) {
       if (/^\d+$/.test(cells[0])) {
         // Format: STT, Họ tên (no class column)
@@ -137,11 +162,13 @@ function parseStudentCsv(rawText: string): ParsedStudentCsvRow[] {
       .replace(/^lớp\s+/i, "")
       .replace(/^lop\s+/i, "")
       .trim();
+    const cleanedPin = pin.replace(/[^0-9]/g, "").slice(0, 4);
 
     if (fullName.length >= 2) {
       parsed.push({
         fullName,
         className: className || undefined,
+        pin: /^[0-9]{4}$/.test(cleanedPin) ? cleanedPin : undefined,
       });
     }
   }
@@ -166,7 +193,31 @@ export function ClassPinManager() {
   // Add single student form
   const [fullName, setFullName] = React.useState("");
   const [studentCode, setStudentCode] = React.useState("");
+  const [newStudentPin, setNewStudentPin] = React.useState("0000");
   const [savingStudent, setSavingStudent] = React.useState(false);
+
+  // Edit student / Reset PIN inline state
+  const [rosterSearch, setRosterSearch] = React.useState("");
+  const [editingStudentId, setEditingStudentId] = React.useState<string | null>(
+    null
+  );
+  const [editStudentName, setEditStudentName] = React.useState("");
+  const [editStudentCode, setEditStudentCode] = React.useState("");
+  const [editStudentClassId, setEditStudentClassId] = React.useState("");
+  const [savingEditStudent, setSavingEditStudent] = React.useState(false);
+  const [pinEditingStudentId, setPinEditingStudentId] = React.useState<
+    string | null
+  >(null);
+  const [pinDraftValue, setPinDraftValue] = React.useState("0000");
+  const [savingPin, setSavingPin] = React.useState(false);
+
+  // Shared bulk PIN state (set 1 PIN for a class or all students)
+  const [sharedPinDraft, setSharedPinDraft] = React.useState("0000");
+  const [savingBulkPin, setSavingBulkPin] = React.useState(false);
+
+  // Rename class inline state
+  const [renamingClass, setRenamingClass] = React.useState(false);
+  const [renameClassValue, setRenameClassValue] = React.useState("");
 
   // CSV file + Bulk paste import
   const [bulkText, setBulkText] = React.useState("");
@@ -242,6 +293,7 @@ export function ClassPinManager() {
   const handleAddStudent = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedClassId || !fullName.trim()) return;
+    const finalPin = /^[0-9]{4}$/.test(newStudentPin) ? newStudentPin : "0000";
     setSavingStudent(true);
     setNotice(null);
     try {
@@ -253,16 +305,18 @@ export function ClassPinManager() {
           classId: selectedClassId,
           fullName: fullName.trim(),
           studentCode: studentCode.trim() || undefined,
+          pin: finalPin,
         }),
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error);
       setNotice({
         type: "success",
-        text: `Đã thêm học sinh ${fullName.trim()} vào lớp ${activeClass?.name ?? ""}.`,
+        text: `Đã thêm học sinh ${fullName.trim()} vào lớp ${activeClass?.name ?? ""} (Mã PIN: ${finalPin}).`,
       });
       setFullName("");
       setStudentCode("");
+      setNewStudentPin("0000");
       await loadClasses();
     } catch (err) {
       setNotice({
@@ -287,7 +341,7 @@ export function ClassPinManager() {
 
   const handleDownloadSampleCsv = () => {
     const sample =
-      "\uFEFFSTT,Họ tên,Lớp\n1,Nguyễn Minh Anh,9A1\n2,Trần Gia Bảo,9A1\n3,Lê Thị Thu Hà,9A2\n";
+      "\uFEFFSTT,Họ tên,Lớp,PIN\n1,Nguyễn Minh Anh,9A1,0000\n2,Trần Gia Bảo,9A1,1234\n3,Lê Thị Thu Hà,9A2,0000\n";
     const blob = new Blob([sample], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -363,6 +417,166 @@ export function ClassPinManager() {
       });
     } finally {
       setDeletingClass(false);
+    }
+  };
+
+  const handleSaveEditStudent = async (studentId: string) => {
+    if (editStudentName.trim().length < 2) return;
+    setSavingEditStudent(true);
+    setNotice(null);
+    try {
+      const res = await fetch(`/api/teacher/students/${studentId}/manage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "update_student",
+          fullName: editStudentName.trim(),
+          studentCode: editStudentCode.trim() || null,
+          classId: editStudentClassId || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? "Không thể cập nhật học sinh.");
+      setNotice({
+        type: "success",
+        text: json.message ?? "Đã cập nhật thông tin học sinh.",
+      });
+      setEditingStudentId(null);
+      await loadClasses();
+    } catch (err) {
+      setNotice({
+        type: "error",
+        text: err instanceof Error ? err.message : "Lỗi cập nhật học sinh.",
+      });
+    } finally {
+      setSavingEditStudent(false);
+    }
+  };
+
+  const handleSaveRenameClass = async (cls: ClassItem) => {
+    if (!renameClassValue.trim()) return;
+    try {
+      const res = await fetch("/api/teacher/classes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "rename_class",
+          classId: cls.id,
+          name: renameClassValue.trim(),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? "Không thể đổi tên lớp.");
+      setNotice({
+        type: "success",
+        text: `Đã đổi tên lớp thành ${renameClassValue.trim()}.`,
+      });
+      setRenamingClass(false);
+      await loadClasses();
+    } catch (err) {
+      setNotice({
+        type: "error",
+        text: err instanceof Error ? err.message : "Lỗi đổi tên lớp.",
+      });
+    }
+  };
+
+  const handleSavePin = async (stu: StudentRow) => {
+    if (!/^[0-9]{4}$/.test(pinDraftValue)) {
+      setNotice({
+        type: "error",
+        text: "Mã PIN phải gồm đúng 4 chữ số (0–9).",
+      });
+      return;
+    }
+    setSavingPin(true);
+    setNotice(null);
+    try {
+      const res = await fetch(`/api/teacher/students/${stu.id}/manage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "set_pin", pin: pinDraftValue }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? "Không thể đặt mã PIN.");
+      setNotice({
+        type: "success",
+        text: `Đã đổi mã PIN cho ${stu.full_name} thành ${pinDraftValue}.`,
+      });
+      setPinEditingStudentId(null);
+      await loadClasses();
+    } catch (err) {
+      setNotice({
+        type: "error",
+        text: err instanceof Error ? err.message : "Lỗi đổi mã PIN.",
+      });
+    } finally {
+      setSavingPin(false);
+    }
+  };
+
+  const handleUnlockPin = async (stu: StudentRow) => {
+    const res = await fetch("/api/teacher/classes", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "unlock_student", studentId: stu.id }),
+    });
+    if (res.ok) {
+      setNotice({
+        type: "success",
+        text: `Đã mở khóa nhập mã PIN cho ${stu.full_name}.`,
+      });
+      await loadClasses();
+    }
+  };
+
+  const handleBulkSetPin = async (scope: "class" | "all") => {
+    if (!/^[0-9]{4}$/.test(sharedPinDraft)) {
+      setNotice({
+        type: "error",
+        text: "Mã PIN chung phải gồm đúng 4 chữ số (0–9).",
+      });
+      return;
+    }
+    const targetText =
+      scope === "class" && activeClass
+        ? `toàn bộ học sinh Lớp ${activeClass.name}`
+        : "TẤT CẢ học sinh ở mọi lớp";
+    if (
+      !window.confirm(
+        `Đặt chung mã PIN "${sharedPinDraft}" cho ${targetText}?`
+      )
+    ) {
+      return;
+    }
+
+    setSavingBulkPin(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/teacher/classes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "bulk_set_pin",
+          scope,
+          pin: sharedPinDraft,
+          ...(scope === "class" && activeClass ? { classId: activeClass.id } : {}),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? "Không thể đặt mã PIN chung.");
+      setNotice({
+        type: "success",
+        text: json.message ?? "Đã cập nhật mã PIN chung.",
+      });
+      await loadClasses();
+    } catch (err) {
+      setNotice({
+        type: "error",
+        text: err instanceof Error ? err.message : "Lỗi đặt mã PIN chung.",
+      });
+    } finally {
+      setSavingBulkPin(false);
     }
   };
 
@@ -477,8 +691,10 @@ export function ClassPinManager() {
                 </button>
               </div>
               <p className="mt-1 text-xs text-ink-muted">
-                Hỗ trợ cả 2 kiểu: <code className="font-mono">STT, Họ tên, Lớp</code> hoặc{" "}
-                <code className="font-mono">Họ tên, Lớp</code> (có thể nhập nhiều lớp cùng 1 file).
+                Hỗ trợ các định dạng:{" "}
+                <code className="font-mono">STT, Họ tên, Lớp, PIN</code> hoặc{" "}
+                <code className="font-mono">Họ tên, Lớp</code> (mặc định PIN{" "}
+                <code className="font-mono">0000</code> nếu bỏ trống).
               </p>
 
               {/* Real CSV File Picker */}
@@ -535,7 +751,8 @@ export function ClassPinManager() {
                           {r.fullName}
                         </span>
                         <span className="font-mono text-ink-muted">
-                          {r.className ?? activeClass?.name ?? "—"}
+                          {r.className ?? activeClass?.name ?? "—"} · PIN{" "}
+                          {r.pin ?? "0000"}
                         </span>
                       </div>
                     ))}
@@ -587,6 +804,28 @@ export function ClassPinManager() {
                     placeholder="Mã HS trong sổ điểm (tùy chọn)"
                     className="h-10 w-full rounded-lg border border-line bg-surface px-3 text-sm focus:border-line-active focus:outline-none focus:ring-2 focus:ring-primary/25"
                   />
+                  <div className="flex items-center gap-2">
+                    <label
+                      htmlFor="new-student-pin"
+                      className="shrink-0 text-xs font-medium text-slate-600"
+                    >
+                      Mã PIN (4 số):
+                    </label>
+                    <input
+                      id="new-student-pin"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={newStudentPin}
+                      onChange={(e) =>
+                        setNewStudentPin(
+                          e.target.value.replace(/[^0-9]/g, "").slice(0, 4)
+                        )
+                      }
+                      placeholder="0000"
+                      className="h-10 flex-1 rounded-lg border border-line bg-surface px-3 font-mono text-sm font-semibold tracking-widest focus:border-line-active focus:outline-none focus:ring-2 focus:ring-primary/25"
+                    />
+                  </div>
                   <Button
                     type="submit"
                     variant="secondary"
@@ -598,83 +837,359 @@ export function ClassPinManager() {
                 </form>
               </Card>
             )}
+
+            {/* Shared PIN for entire class or all classes */}
+            {classes.length > 0 && (
+              <Card className="p-5">
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-ink-primary">
+                  <KeyRound className="h-4 w-4 text-[#2563EB]" />
+                  Đặt chung 1 mã PIN cho tất cả học sinh
+                </h2>
+                <p className="mt-1 text-xs text-ink-muted">
+                  Tất cả học sinh có thể dùng chung 1 mật khẩu 4 số (mặc định ban đầu đang là{" "}
+                  <code className="font-mono font-semibold text-slate-700">0000</code>).
+                </p>
+                <div className="mt-3 space-y-2.5">
+                  <div className="flex items-center gap-2">
+                    <label
+                      htmlFor="shared-bulk-pin"
+                      className="shrink-0 text-xs font-medium text-slate-700"
+                    >
+                      Mã PIN chung:
+                    </label>
+                    <input
+                      id="shared-bulk-pin"
+                      type="text"
+                      inputMode="numeric"
+                      maxLength={4}
+                      value={sharedPinDraft}
+                      onChange={(e) =>
+                        setSharedPinDraft(
+                          e.target.value.replace(/[^0-9]/g, "").slice(0, 4)
+                        )
+                      }
+                      placeholder="0000"
+                      className="h-9 w-28 rounded-lg border border-slate-200 bg-white px-3 text-center font-mono text-sm font-bold tracking-widest focus:border-[#2563EB] focus:outline-none"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    {activeClass && (
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        disabled={savingBulkPin || !/^[0-9]{4}$/.test(sharedPinDraft)}
+                        onClick={() => void handleBulkSetPin("class")}
+                        className="rounded-lg text-xs"
+                      >
+                        Áp dụng Lớp {activeClass.name}
+                      </Button>
+                    )}
+                    <Button
+                      type="button"
+                      size="sm"
+                      disabled={savingBulkPin || !/^[0-9]{4}$/.test(sharedPinDraft)}
+                      onClick={() => void handleBulkSetPin("all")}
+                      className="rounded-lg text-xs"
+                    >
+                      {savingBulkPin ? "Đang cập nhật..." : "Áp dụng TẤT CẢ các lớp"}
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            )}
           </div>
 
           {/* Right: Student Roster Table */}
-          <Card className="overflow-hidden lg:col-span-7">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-surface-subtle/60 px-5 py-3.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-sm font-semibold text-ink-primary">
-                  {activeClass
-                    ? `Danh sách Lớp ${activeClass.name} (${activeClass.students.length} học sinh)`
-                    : "Danh sách Học sinh"}
-                </h2>
+          <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm lg:col-span-7">
+            <div className="space-y-3 border-b border-line bg-slate-50/80 px-5 py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeClass && renamingClass ? (
+                    <div className="flex items-center gap-1.5">
+                      <input
+                        type="text"
+                        value={renameClassValue}
+                        onChange={(e) => setRenameClassValue(e.target.value)}
+                        className="h-8 w-28 rounded-lg border border-primary bg-white px-2 text-xs font-semibold text-ink-primary focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => void handleSaveRenameClass(activeClass)}
+                        className="h-8 rounded-lg bg-[#2563EB] px-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8]"
+                      >
+                        Lưu
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setRenamingClass(false)}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ) : (
+                    <>
+                      <h2 className="text-sm font-bold text-slate-900">
+                        {activeClass
+                          ? `Danh sách Lớp ${activeClass.name} (${activeClass.students.length} học sinh)`
+                          : "Danh sách Học sinh"}
+                      </h2>
+                      {activeClass && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setRenameClassValue(activeClass.name);
+                            setRenamingClass(true);
+                          }}
+                          title="Đổi tên lớp"
+                          className="rounded-md p-1 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </>
+                  )}
+                  {activeClass && (
+                    <Badge variant="default">
+                      Niên khóa {activeClass.academic_year}
+                    </Badge>
+                  )}
+                </div>
                 {activeClass && (
-                  <Badge variant="default">
-                    Niên khóa {activeClass.academic_year}
-                  </Badge>
+                  <button
+                    type="button"
+                    disabled={deletingClass}
+                    onClick={() => void handleDeleteClass(activeClass)}
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-50 disabled:opacity-50"
+                  >
+                    {deletingClass ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Trash2 className="h-3.5 w-3.5" />
+                    )}
+                    Xóa lớp {activeClass.name}
+                  </button>
                 )}
               </div>
-              {activeClass && (
-                <button
-                  type="button"
-                  disabled={deletingClass}
-                  onClick={() => void handleDeleteClass(activeClass)}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-status-error-border bg-white px-2.5 py-1.5 text-xs font-medium text-status-error-text transition-colors hover:bg-status-error-bg disabled:opacity-50"
-                >
-                  {deletingClass ? (
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                  ) : (
-                    <Trash2 className="h-3.5 w-3.5" />
-                  )}
-                  Xóa lớp {activeClass.name}
-                </button>
+
+              {activeClass && activeClass.students.length > 0 && (
+                <div className="relative">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="text"
+                    value={rosterSearch}
+                    onChange={(e) => setRosterSearch(e.target.value)}
+                    placeholder="Lọc nhanh tên hoặc mã học sinh trong lớp..."
+                    className="h-8 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 text-xs text-slate-900 focus:border-[#2563EB] focus:outline-none"
+                  />
+                </div>
               )}
             </div>
 
-            <div className="divide-y divide-line">
+            <div className="divide-y divide-slate-100">
               {!activeClass || activeClass.students.length === 0 ? (
                 <p className="p-8 text-center text-sm text-ink-muted">
                   Chưa có học sinh nào trong lớp này. Hãy import file CSV định dạng{" "}
                   <code className="font-mono">STT, Họ tên, Lớp</code> bên trái.
                 </p>
               ) : (
-                activeClass.students.map((stu, idx) => (
-                  <div
-                    key={stu.id}
-                    className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm hover:bg-surface-hover/50"
-                  >
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-xs text-ink-muted">
-                          {String(idx + 1).padStart(2, "0")}.
-                        </span>
-                        <span className="font-medium text-ink-primary">
-                          {stu.full_name}
-                        </span>
-                        {stu.student_code && (
-                          <span className="font-mono text-[11px] text-ink-muted">
-                            ({stu.student_code})
-                          </span>
+                activeClass.students
+                  .filter((s) => {
+                    const q = rosterSearch.trim().toLowerCase();
+                    if (!q) return true;
+                    return (
+                      s.full_name.toLowerCase().includes(q) ||
+                      (s.student_code ?? "").toLowerCase().includes(q)
+                    );
+                  })
+                  .map((stu, idx) => {
+                    const isEditing = editingStudentId === stu.id;
+                    const isEditingPin = pinEditingStudentId === stu.id;
+                    const isPinLocked = Boolean(
+                      stu.pin_locked_until &&
+                        new Date(stu.pin_locked_until).getTime() > Date.now()
+                    );
+                    return (
+                      <div
+                        key={stu.id}
+                        className="px-5 py-3 text-sm hover:bg-slate-50/80"
+                      >
+                        {isEditing ? (
+                          <div className="flex flex-wrap items-center gap-2">
+                            <input
+                              type="text"
+                              value={editStudentName}
+                              onChange={(e) => setEditStudentName(e.target.value)}
+                              className="h-8 min-w-[170px] flex-1 rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium focus:border-[#2563EB] focus:outline-none"
+                              placeholder="Họ và tên"
+                            />
+                            <input
+                              type="text"
+                              value={editStudentCode}
+                              onChange={(e) => setEditStudentCode(e.target.value)}
+                              className="h-8 w-24 rounded-lg border border-slate-300 bg-white px-2 font-mono text-xs focus:border-[#2563EB] focus:outline-none"
+                              placeholder="Mã HS"
+                            />
+                            <select
+                              value={editStudentClassId}
+                              onChange={(e) =>
+                                setEditStudentClassId(e.target.value)
+                              }
+                              className="h-8 rounded-lg border border-slate-300 bg-white px-2 text-xs font-medium focus:border-[#2563EB] focus:outline-none"
+                            >
+                              {classes.map((c) => (
+                                <option key={c.id} value={c.id}>
+                                  Lớp {c.name}
+                                </option>
+                              ))}
+                            </select>
+                            <button
+                              type="button"
+                              disabled={savingEditStudent}
+                              onClick={() => void handleSaveEditStudent(stu.id)}
+                              className="h-8 rounded-lg bg-[#2563EB] px-3 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50"
+                            >
+                              Lưu
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingStudentId(null)}
+                              className="h-8 rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-slate-600"
+                            >
+                              Hủy
+                            </button>
+                          </div>
+                        ) : (
+                          <div className="space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-3">
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-2">
+                                  <span className="font-mono text-xs text-slate-400">
+                                    {String(idx + 1).padStart(2, "0")}.
+                                  </span>
+                                  <Link
+                                    href={`/teacher/students/${stu.id}`}
+                                    className="font-semibold text-slate-900 hover:text-[#2563EB]"
+                                  >
+                                    {stu.full_name}
+                                  </Link>
+                                  {stu.student_code && (
+                                    <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[11px] text-slate-500">
+                                      {stu.student_code}
+                                    </span>
+                                  )}
+                                  {isPinLocked && (
+                                    <span className="rounded bg-red-50 px-1.5 py-0.5 text-[10px] font-semibold text-red-700 ring-1 ring-red-200">
+                                      Khóa PIN
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="pl-6 text-[11px] text-slate-500">
+                                  {stu.last_login_at
+                                    ? `Đăng nhập gần nhất: ${new Date(stu.last_login_at).toLocaleString("vi-VN")}`
+                                    : "Chưa vào học lần nào"}
+                                </p>
+                              </div>
+
+                              <div className="flex items-center gap-1">
+                                {isPinLocked && (
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleUnlockPin(stu)}
+                                    title="Mở khóa PIN cho học sinh"
+                                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-amber-200 bg-amber-50 px-2 text-[11px] font-semibold text-amber-800 hover:bg-amber-100"
+                                  >
+                                    <Unlock className="h-3 w-3" />
+                                    Mở khóa PIN
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setPinEditingStudentId(
+                                      isEditingPin ? null : stu.id
+                                    );
+                                    setPinDraftValue("0000");
+                                  }}
+                                  title="Đặt / Đổi mã PIN 4 số"
+                                  className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50 hover:text-[#1D4ED8]"
+                                >
+                                  <KeyRound className="h-3.5 w-3.5" />
+                                  Đổi PIN
+                                </button>
+                                <Link
+                                  href={`/teacher/students/${stu.id}?tab=admin`}
+                                  title="Mở hồ sơ & xử lý lỗi"
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-slate-500 hover:border-slate-200 hover:bg-white hover:text-[#2563EB]"
+                                >
+                                  <ExternalLink className="h-3.5 w-3.5" />
+                                </Link>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setEditingStudentId(stu.id);
+                                    setEditStudentName(stu.full_name);
+                                    setEditStudentCode(stu.student_code ?? "");
+                                    setEditStudentClassId(activeClass.id);
+                                  }}
+                                  title="Sửa tên / mã HS / chuyển lớp"
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-slate-500 hover:border-slate-200 hover:bg-white hover:text-slate-900"
+                                >
+                                  <Pencil className="h-3.5 w-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => void handleDeactivate(stu)}
+                                  title="Xóa khỏi lớp"
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-slate-400 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              </div>
+                            </div>
+
+                            {isEditingPin && (
+                              <div className="ml-6 flex flex-wrap items-center gap-2 rounded-lg border border-blue-200 bg-blue-50/60 px-3 py-2">
+                                <span className="text-xs font-medium text-slate-700">
+                                  PIN mới (4 số):
+                                </span>
+                                <input
+                                  type="text"
+                                  inputMode="numeric"
+                                  maxLength={4}
+                                  value={pinDraftValue}
+                                  onChange={(e) =>
+                                    setPinDraftValue(
+                                      e.target.value.replace(/[^0-9]/g, "").slice(0, 4)
+                                    )
+                                  }
+                                  className="h-7 w-24 rounded-md border border-slate-300 bg-white px-2 text-center font-mono text-xs font-bold tracking-widest focus:border-[#2563EB] focus:outline-none"
+                                />
+                                <button
+                                  type="button"
+                                  disabled={
+                                    savingPin || !/^[0-9]{4}$/.test(pinDraftValue)
+                                  }
+                                  onClick={() => void handleSavePin(stu)}
+                                  className="h-7 rounded-md bg-[#2563EB] px-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] disabled:opacity-50"
+                                >
+                                  {savingPin ? "Đang lưu..." : "Lưu PIN"}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setPinEditingStudentId(null)}
+                                  className="h-7 rounded-md border border-slate-200 bg-white px-2 text-xs text-slate-600"
+                                >
+                                  Đóng
+                                </button>
+                              </div>
+                            )}
+                          </div>
                         )}
                       </div>
-                      <p className="pl-6 text-[11px] text-ink-muted">
-                        {stu.last_login_at
-                          ? `Đăng nhập gần nhất: ${new Date(stu.last_login_at).toLocaleString("vi-VN")}`
-                          : "Chưa vào học lần nào"}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => void handleDeactivate(stu)}
-                      title="Xóa khỏi lớp"
-                      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-transparent text-ink-muted hover:border-status-error-border hover:bg-status-error-bg hover:text-status-error-text"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                ))
+                    );
+                  })
               )}
             </div>
           </Card>

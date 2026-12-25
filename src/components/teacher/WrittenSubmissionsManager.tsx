@@ -45,6 +45,7 @@ interface SummaryCounts {
   total: number;
   withPhotos: number;
   needsReview: number;
+  aiFailed: number;
   lowScore: number;
   overridden: number;
 }
@@ -72,6 +73,7 @@ export function WrittenSubmissionsManager() {
     total: 0,
     withPhotos: 0,
     needsReview: 0,
+    aiFailed: 0,
     lowScore: 0,
     overridden: 0,
   });
@@ -99,6 +101,7 @@ export function WrittenSubmissionsManager() {
   const [commentDraft, setCommentDraft] = React.useState("");
   const [saving, setSaving] = React.useState(false);
   const [approving, setApproving] = React.useState(false);
+  const [regradingAi, setRegradingAi] = React.useState(false);
   const [notice, setNotice] = React.useState<{
     type: "success" | "error";
     text: string;
@@ -140,6 +143,7 @@ export function WrittenSubmissionsManager() {
           total: 0,
           withPhotos: 0,
           needsReview: 0,
+          aiFailed: 0,
           lowScore: 0,
           overridden: 0,
         }
@@ -256,6 +260,38 @@ export function WrittenSubmissionsManager() {
       });
     } finally {
       setApproving(false);
+    }
+  };
+
+  const handleRegradeWithAi = async () => {
+    if (!selectedItem) return;
+    setRegradingAi(true);
+    setNotice(null);
+    try {
+      const res = await fetch("/api/teacher/incidents", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "regrade_answer",
+          answerId: selectedItem.answerId,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        throw new Error(json.error ?? "Không thể chấm lại bằng AI.");
+      }
+      setNotice({
+        type: "success",
+        text: `AI đã chấm lại Câu ${selectedItem.questionNumber}: ${json.scoreAwarded}đ (Tổng bài: ${json.newAttemptTotal}/${selectedItem.sessionMaxScore}đ).`,
+      });
+      await loadData();
+    } catch (err) {
+      setNotice({
+        type: "error",
+        text: err instanceof Error ? err.message : "Lỗi chấm lại bằng AI.",
+      });
+    } finally {
+      setRegradingAi(false);
     }
   };
 
@@ -429,6 +465,7 @@ export function WrittenSubmissionsManager() {
               className="h-9 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-xs text-ink-primary focus:border-primary focus:outline-none"
             >
               <option value="with_photos">Chỉ bài có ảnh</option>
+              <option value="ai_failed">Lỗi AI chưa chấm ({summary.aiFailed})</option>
               <option value="needs_review">Cần GV rà soát</option>
               <option value="low_score">AI chấm chưa tối đa</option>
               <option value="ai_graded">AI chấm (chưa sửa)</option>
@@ -932,7 +969,7 @@ export function WrittenSubmissionsManager() {
                       <Button
                         type="submit"
                         size="sm"
-                        disabled={saving || approving}
+                        disabled={saving || approving || regradingAi}
                         className="rounded-lg"
                       >
                         {saving ? (
@@ -943,12 +980,30 @@ export function WrittenSubmissionsManager() {
                         Lưu điểm chấm lại
                       </Button>
 
+                      {selectedItem.imageUrls.length > 0 && (
+                        <Button
+                          type="button"
+                          variant="secondary"
+                          size="sm"
+                          disabled={saving || approving || regradingAi}
+                          onClick={() => void handleRegradeWithAi()}
+                          className="rounded-lg border-blue-200 bg-blue-50 text-[#1D4ED8] hover:bg-blue-100"
+                        >
+                          {regradingAi ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <Sparkles className="h-3.5 w-3.5" />
+                          )}
+                          Chấm lại bằng AI
+                        </Button>
+                      )}
+
                       {selectedItem.needsTeacherReview && (
                         <Button
                           type="button"
                           variant="secondary"
                           size="sm"
-                          disabled={saving || approving}
+                          disabled={saving || approving || regradingAi}
                           onClick={() => void handleApproveAi()}
                           className="rounded-lg bg-white"
                         >

@@ -8,6 +8,9 @@ import {
   ArrowRight,
   Check,
   ChevronDown,
+  Eye,
+  EyeOff,
+  KeyRound,
   Loader2,
   Lock,
   School,
@@ -29,7 +32,9 @@ interface StudentPinGateProps {
   compact?: boolean;
   bannerStyle?: boolean;
   popBrutalist?: boolean;
+  pinInputRef?: React.RefObject<HTMLInputElement | null>;
   onSelectedStudentChange?: (studentId: string) => void;
+  onPinChange?: (pin: string) => void;
 }
 
 function normalizeSearchText(input: string): string {
@@ -47,13 +52,17 @@ export function StudentPinGate({
   compact = false,
   bannerStyle = false,
   popBrutalist = false,
+  pinInputRef,
   onSelectedStudentChange,
+  onPinChange,
 }: StudentPinGateProps) {
   const router = useRouter();
   const [selectedClassId, setSelectedClassId] = React.useState<string>(
     initialClasses.length === 1 ? initialClasses[0].id : ""
   );
   const [selectedStudentId, setSelectedStudentId] = React.useState<string>("");
+  const [pin, setPin] = React.useState<string>("");
+  const [showPin, setShowPin] = React.useState(false);
   const [studentDropdownOpen, setStudentDropdownOpen] = React.useState(false);
   const [studentQuery, setStudentQuery] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
@@ -63,6 +72,9 @@ export function StudentPinGate({
   const triggerRef = React.useRef<HTMLButtonElement>(null);
   const portalMenuRef = React.useRef<HTMLDivElement>(null);
   const searchInputRef = React.useRef<HTMLInputElement>(null);
+  const internalPinRef = React.useRef<HTMLInputElement>(null);
+  const activePinRef = pinInputRef ?? internalPinRef;
+
   const [menuStyle, setMenuStyle] = React.useState<{
     top: number;
     left: number;
@@ -96,7 +108,8 @@ export function StudentPinGate({
   const isStep1Done = Boolean(selectedClassId);
   const isStep2Unlocked = isStep1Done && students.length > 0;
   const isStep2Done = Boolean(selectedStudentId);
-  const canSubmit = isStep1Done && isStep2Done && !submitting;
+  const isPinValid = /^[0-9]{4}$/.test(pin);
+  const canSubmit = isStep1Done && isStep2Done && isPinValid && !submitting;
 
   // Compute viewport-anchored portal coordinates so dropdown is never clipped by overflow-hidden parents
   React.useEffect(() => {
@@ -172,7 +185,9 @@ export function StudentPinGate({
   const handleClassChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setSelectedClassId(e.target.value);
     setSelectedStudentId("");
+    setPin("");
     onSelectedStudentChange?.("");
+    onPinChange?.("");
     setStudentDropdownOpen(false);
     setStudentQuery("");
     setErrorMsg(null);
@@ -180,9 +195,19 @@ export function StudentPinGate({
 
   const handlePickStudent = (studentId: string) => {
     setSelectedStudentId(studentId);
+    setPin("");
     onSelectedStudentChange?.(studentId);
+    onPinChange?.("");
     setStudentDropdownOpen(false);
     setErrorMsg(null);
+    window.setTimeout(() => activePinRef.current?.focus(), 40);
+  };
+
+  const handlePinInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const digitsOnly = e.target.value.replace(/[^0-9]/g, "").slice(0, 4);
+    setPin(digitsOnly);
+    onPinChange?.(digitsOnly);
+    if (errorMsg) setErrorMsg(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -196,13 +221,13 @@ export function StudentPinGate({
       const res = await fetch("/api/auth/student/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ studentId: selectedStudentId }),
+        body: JSON.stringify({ studentId: selectedStudentId, pin }),
       });
 
       const data = await res.json();
 
       if (!res.ok) {
-        setErrorMsg(data.error ?? "Không thể vào lớp lúc này.");
+        setErrorMsg(data.error ?? "Không thể đăng nhập lúc này.");
         setSubmitting(false);
         return;
       }
@@ -229,7 +254,7 @@ export function StudentPinGate({
   return (
     <form
       onSubmit={handleSubmit}
-      className={bannerStyle ? "space-y-3" : compact ? "space-y-4" : "space-y-5"}
+      className={bannerStyle ? "space-y-2.5" : compact ? "space-y-4" : "space-y-5"}
     >
       {/* Step 1: Class Select */}
       <div className={bannerStyle ? "" : "space-y-2"}>
@@ -253,16 +278,16 @@ export function StudentPinGate({
             onChange={handleClassChange}
             className={cn(
               "w-full appearance-none rounded-xl bg-white pl-10 pr-9 font-semibold text-slate-900 transition-all",
-              bannerStyle ? "h-11 text-sm" : "h-12 text-base sm:text-[15px]",
+              bannerStyle ? "h-10 text-sm" : "h-12 text-base sm:text-[15px]",
               popBrutalist
                 ? "border-2 border-slate-900 hover:bg-slate-50 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/20"
                 : cn(
-                  "border",
-                  isStep1Done
-                    ? "border-blue-200 hover:border-blue-300"
-                    : "border-slate-200 hover:border-slate-300",
-                  "focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/15"
-                )
+                    "border",
+                    isStep1Done
+                      ? "border-blue-200 hover:border-blue-300"
+                      : "border-slate-200 hover:border-slate-300",
+                    "focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                  )
             )}
           >
             <option value="">Chọn lớp học</option>
@@ -310,7 +335,7 @@ export function StudentPinGate({
             onClick={() => setStudentDropdownOpen((prev) => !prev)}
             className={cn(
               "flex w-full items-center justify-between gap-2 rounded-xl px-3.5 text-left transition-all",
-              bannerStyle ? "min-h-[48px] py-2 text-sm" : "h-12 text-base sm:text-[15px]",
+              bannerStyle ? "min-h-[42px] py-1.5 text-sm" : "h-12 text-base sm:text-[15px]",
               popBrutalist
                 ? !isStep2Unlocked
                   ? "cursor-not-allowed border-2 border-slate-300 bg-slate-50 text-slate-400"
@@ -337,43 +362,25 @@ export function StudentPinGate({
                   )}
                 />
               )}
-              {bannerStyle ? (
-                <span className="min-w-0 leading-tight">
-                  <span
-                    className={cn(
-                      "block truncate text-sm",
-                      selectedStudent
-                        ? "font-semibold text-slate-900"
-                        : isStep2Unlocked
-                          ? "font-medium text-slate-700"
-                          : "text-slate-400"
-                    )}
-                  >
-                    {!isStep1Done
-                      ? "Chọn lớp ở bước 1 trước"
-                      : students.length === 0
-                        ? "Lớp chưa có học sinh"
-                        : selectedStudent
-                          ? selectedStudent.full_name
-                          : "Chọn họ và tên của em"}
-                  </span>
-                  {!selectedStudent && isStep2Unlocked && (
-                    <span className="block text-[11px] text-slate-400">
-                      Danh sách học sinh
-                    </span>
-                  )}
-                </span>
-              ) : (
-                <span className="truncate">
-                  {!isStep1Done
-                    ? "Chọn lớp ở bước 1 trước"
-                    : students.length === 0
-                      ? "Lớp chưa có danh sách học sinh"
-                      : selectedStudent
-                        ? selectedStudent.full_name
-                        : "Chọn hoặc gõ tìm họ tên của em"}
-                </span>
-              )}
+              <span
+                className={cn(
+                  "truncate",
+                  bannerStyle && "text-sm",
+                  selectedStudent
+                    ? "font-semibold text-slate-900"
+                    : isStep2Unlocked
+                      ? "font-medium text-slate-700"
+                      : "text-slate-400"
+                )}
+              >
+                {!isStep1Done
+                  ? "Chọn lớp ở bước 1 trước"
+                  : students.length === 0
+                    ? "Lớp chưa có học sinh"
+                    : selectedStudent
+                      ? selectedStudent.full_name
+                      : "Chọn họ và tên của em"}
+              </span>
             </span>
             <ChevronDown
               className={cn(
@@ -459,10 +466,88 @@ export function StudentPinGate({
         </div>
       </div>
 
+      {/* Step 3: 4-Digit PIN Password Input */}
+      <div className={bannerStyle ? "" : "space-y-2"}>
+        {!bannerStyle && (
+          <label
+            htmlFor="student-pin-input"
+            className={cn(
+              "flex items-center gap-2 text-sm font-semibold transition-colors",
+              isStep2Done ? "text-slate-800" : "text-slate-400"
+            )}
+          >
+            <span
+              className={cn(
+                "inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md font-mono text-[11px] font-bold transition-colors",
+                isStep2Done
+                  ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/20"
+                  : "bg-slate-100 text-slate-400"
+              )}
+            >
+              {isPinValid ? <Check className="h-3 w-3" /> : "3"}
+            </span>
+            <span>Mã PIN (Mật khẩu 4 số)</span>
+          </label>
+        )}
+
+        <div className="relative">
+          <KeyRound
+            className={cn(
+              "pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2",
+              isStep2Done ? "text-[#2563EB]" : "text-slate-400"
+            )}
+          />
+          <input
+            ref={activePinRef}
+            id="student-pin-input"
+            type={showPin ? "text" : "password"}
+            inputMode="numeric"
+            pattern="[0-9]*"
+            maxLength={4}
+            autoComplete="one-time-code"
+            disabled={!isStep2Done}
+            value={pin}
+            onChange={handlePinInput}
+            placeholder={
+              !isStep2Done
+                ? "Chọn họ tên ở bước 2 trước"
+                : "Nhập mã PIN 4 số"
+            }
+            aria-label="Nhập mã PIN 4 chữ số"
+            className={cn(
+              "w-full rounded-xl pl-10 pr-10 font-mono text-sm font-semibold transition-all placeholder:font-sans placeholder:font-normal placeholder:tracking-normal",
+              bannerStyle ? "h-10" : "h-12 text-base sm:text-[15px]",
+              pin.length > 0 && "tracking-[0.35em]",
+              popBrutalist
+                ? !isStep2Done
+                  ? "cursor-not-allowed border-2 border-slate-300 bg-slate-50 text-slate-400 placeholder:text-slate-400"
+                  : "border-2 border-slate-900 bg-white text-slate-900 placeholder:text-slate-400 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/20"
+                : !isStep2Done
+                  ? "cursor-not-allowed border border-slate-200/80 bg-slate-50 text-slate-400"
+                  : "border border-slate-200 bg-white text-slate-900 focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+            )}
+          />
+          {isStep2Done && (
+            <button
+              type="button"
+              onClick={() => setShowPin((prev) => !prev)}
+              aria-label={showPin ? "Ẩn mã PIN" : "Hiện mã PIN"}
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            >
+              {showPin ? (
+                <EyeOff className="h-4 w-4" />
+              ) : (
+                <Eye className="h-4 w-4" />
+              )}
+            </button>
+          )}
+        </div>
+      </div>
+
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-status-error-border bg-status-error-bg px-3.5 py-2.5 text-xs text-status-error-text"
+          className="flex items-start gap-2 rounded-xl border border-status-error-border bg-status-error-bg px-3 py-2 text-xs font-medium text-status-error-text"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{errorMsg}</span>
@@ -470,7 +555,7 @@ export function StudentPinGate({
       )}
 
       {/* Primary CTA Button */}
-      <div className="pt-1">
+      <div className="pt-0.5">
         <button
           type="submit"
           disabled={!canSubmit}
@@ -478,26 +563,26 @@ export function StudentPinGate({
             "inline-flex w-full items-center justify-center gap-2 rounded-xl transition-all",
             popBrutalist
               ? cn(
-                "h-12 text-sm font-extrabold",
-                canSubmit
-                  ? "border-2 border-slate-900 bg-[#FACC15] text-slate-950 shadow-[3px_3px_0px_#0F172A] hover:bg-[#FDE047] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-                  : "cursor-not-allowed border-2 border-slate-400 bg-slate-200 text-slate-500 shadow-none"
-              )
+                  "h-11 text-sm font-extrabold",
+                  canSubmit
+                    ? "border-2 border-slate-900 bg-[#FACC15] text-slate-950 shadow-[3px_3px_0px_#0F172A] hover:bg-[#FDE047] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+                    : "cursor-not-allowed border-2 border-slate-400 bg-slate-200 text-slate-500 shadow-none"
+                )
               : cn(
-                "font-semibold",
-                bannerStyle ? "h-11 text-sm" : "h-12 text-[15px]",
-                canSubmit
-                  ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/25 hover:bg-[#1D4ED8] active:scale-[0.99]"
-                  : bannerStyle
-                    ? "cursor-not-allowed bg-[#2563EB]/60 text-white/95"
-                    : "cursor-not-allowed border border-slate-200/80 bg-slate-100 text-slate-400"
-              )
+                  "font-semibold",
+                  bannerStyle ? "h-11 text-sm" : "h-12 text-[15px]",
+                  canSubmit
+                    ? "bg-[#2563EB] text-white shadow-sm shadow-blue-600/25 hover:bg-[#1D4ED8] active:scale-[0.99]"
+                    : bannerStyle
+                      ? "cursor-not-allowed bg-[#2563EB]/60 text-white/95"
+                      : "cursor-not-allowed border border-slate-200/80 bg-slate-100 text-slate-400"
+                )
           )}
         >
           {submitting ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              Đang vào lớp học...
+              Đang kiểm tra PIN...
             </>
           ) : (
             <>

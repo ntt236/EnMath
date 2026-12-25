@@ -158,7 +158,9 @@ export async function GET(request: Request) {
 
     const sessionIds = (sessions ?? []).map((s) => s.id);
     const pendingReviewCountByStudent = new Map<string, number>();
+    const aiFailedCountByStudent = new Map<string, number>();
     let totalPendingReviews = 0;
+    let totalAiFailed = 0;
 
     // Single joined query (replaces 2 sequential queries exercise_attempts -> attempt_answers)
     if (sessionIds.length > 0) {
@@ -167,17 +169,22 @@ export async function GET(request: Request) {
       );
       const { data: flagged } = await supabase
         .from("attempt_answers")
-        .select("id, exercise_attempts!inner(session_id)")
+        .select("id, grading_status, needs_teacher_review, teacher_reviewed_at, exercise_attempts!inner(session_id)")
         .in("exercise_attempts.session_id", sessionIds)
-        .eq("needs_teacher_review", true)
-        .is("teacher_reviewed_at", null);
+        .or("grading_status.eq.ai_failed,and(needs_teacher_review.eq.true,teacher_reviewed_at.is.null)");
 
       for (const f of flagged ?? []) {
         const sessId = (
           f.exercise_attempts as unknown as { session_id?: string }
         )?.session_id;
         const sid = sessId ? sessionToStudent.get(sessId) : undefined;
-        if (sid) {
+        if (!sid) continue;
+
+        if (f.grading_status === "ai_failed") {
+          aiFailedCountByStudent.set(sid, (aiFailedCountByStudent.get(sid) ?? 0) + 1);
+          totalAiFailed++;
+        }
+        if (f.needs_teacher_review && !f.teacher_reviewed_at) {
           pendingReviewCountByStudent.set(
             sid,
             (pendingReviewCountByStudent.get(sid) ?? 0) + 1
@@ -270,6 +277,7 @@ export async function GET(request: Request) {
         totalMinutes: Math.round((totalSec / 60) * 10) / 10,
         badgesEarned: badgesCount,
         pendingWrittenReviews: pendingReviewCountByStudent.get(stu.id) ?? 0,
+        aiFailedCount: aiFailedCountByStudent.get(stu.id) ?? 0,
         hasAiEval,
         lastLoginAt: stu.last_login_at,
       };
@@ -336,6 +344,7 @@ export async function GET(request: Request) {
         avgImprovement,
         avgStudyMinutes,
         pendingWrittenReviews: totalPendingReviews,
+        aiFailedCount: totalAiFailed,
       },
       rows,
     });

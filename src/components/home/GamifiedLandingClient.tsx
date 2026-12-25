@@ -77,9 +77,11 @@ export function GamifiedLandingClient({
 }: GamifiedLandingClientProps) {
   const router = useRouter();
   const gateRef = React.useRef<HTMLDivElement>(null);
+  const pinInputRef = React.useRef<HTMLInputElement>(null);
   const highlightTimerRef = React.useRef<number | null>(null);
 
   const [selectedStudentId, setSelectedStudentId] = React.useState("");
+  const [enteredPin, setEnteredPin] = React.useState("");
   const [gateHighlighted, setGateHighlighted] = React.useState(false);
   const [chapterHint, setChapterHint] = React.useState<string | null>(null);
   const [quickEnteringChapter, setQuickEnteringChapter] = React.useState<
@@ -95,26 +97,37 @@ export function GamifiedLandingClient({
   }, []);
 
   const handleChapterCardClick = async (ch: LandingChapterCard) => {
-    if (selectedStudentId) {
+    if (selectedStudentId && /^[0-9]{4}$/.test(enteredPin)) {
       setQuickEnteringChapter(ch.chapter_number);
       try {
         const res = await fetch("/api/auth/student/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ studentId: selectedStudentId }),
+          body: JSON.stringify({
+            studentId: selectedStudentId,
+            pin: enteredPin,
+          }),
         });
+        const data = await res.json();
         if (res.ok) {
           router.push(`/courses?chapter=${ch.chapter_number}`);
           router.refresh();
           return;
         }
+        setChapterHint(data.error ?? "Mã PIN chưa đúng. Em kiểm tra lại nhé!");
+        setGateHighlighted(true);
+        gateRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+        window.setTimeout(() => pinInputRef.current?.focus(), 200);
+        return;
       } finally {
         setQuickEnteringChapter(null);
       }
     }
 
     setChapterHint(
-      `Em hãy chọn Lớp và Họ tên để vào Chương ${ch.chapter_number} nhé!`
+      selectedStudentId
+        ? `Em hãy nhập mã PIN 4 số để vào Chương ${ch.chapter_number} nhé!`
+        : `Em hãy chọn Lớp, Họ tên và nhập mã PIN để vào Chương ${ch.chapter_number} nhé!`
     );
     setGateHighlighted(true);
 
@@ -122,6 +135,10 @@ export function GamifiedLandingClient({
       behavior: "smooth",
       block: "center",
     });
+
+    if (selectedStudentId) {
+      window.setTimeout(() => pinInputRef.current?.focus(), 220);
+    }
 
     if (highlightTimerRef.current !== null) {
       window.clearTimeout(highlightTimerRef.current);
@@ -158,23 +175,25 @@ export function GamifiedLandingClient({
             />
           </div>
 
-          {/* Track 2: High-Contrast Bilingual Headline + Subtitle + 3 Balanced Feature Pills */}
-          <div className="order-1 min-w-0 space-y-2 py-0.5 text-center sm:space-y-3 sm:py-2 lg:order-2 lg:py-6 lg:text-left">
-            <h1 className="text-[22px] font-black leading-[1.15] tracking-tight text-white drop-shadow-[0_2px_0_rgba(15,23,42,0.92)] sm:text-[28px] lg:text-[26px] xl:text-[30px]">
-              <span className="xl:whitespace-nowrap">
-                Chinh phục Toán 9 bằng
-              </span>
+          {/* Track 2: Official Digital Curriculum Label + Slogan + Feature Pills */}
+          <div className="order-1 min-w-0 space-y-2 py-0.5 text-center sm:space-y-3 sm:py-2 lg:order-2 lg:py-5 lg:text-left">
+            <div className="inline-flex items-center rounded-full border border-white/35 bg-white/15 px-3 py-0.5 text-[11px] font-bold tracking-wide text-white backdrop-blur-sm sm:text-xs">
+              Website học liệu số “Toán 9 song ngữ”
+            </div>
+
+            <h1 className="text-[20px] font-black leading-[1.18] tracking-tight text-white drop-shadow-[0_2px_0_rgba(15,23,42,0.92)] sm:text-[26px] lg:text-[22px] xl:text-[27px]">
+              <span>Chinh phục Toán 9 –</span>
               <br />
-              <span className="whitespace-nowrap text-[#FDE047]">
-                Tiếng Anh!{" "}
+              <span className="text-[#FDE047]">
+                Mở rộng tư duy bằng tiếng Anh{" "}
                 <span role="img" aria-label="rocket">
                   🚀
                 </span>
               </span>
             </h1>
 
-            <p className="mx-auto max-w-[390px] text-[12px] font-medium leading-snug text-white/95 drop-shadow-[0_1px_2px_rgba(15,23,42,0.45)] sm:text-sm sm:leading-relaxed lg:mx-0">
-              Luyện từ vựng IPA, lý thuyết song ngữ, làm bài tập &amp; mini-game củng cố
+            <p className="mx-auto max-w-[400px] text-[12px] font-medium leading-snug text-white/95 drop-shadow-[0_1px_2px_rgba(15,23,42,0.45)] sm:text-sm sm:leading-relaxed lg:mx-0">
+              Sản phẩm website học liệu số Toán 9 song ngữ · Luyện từ vựng IPA, lý thuyết, bài tập &amp; mini-game củng cố
             </p>
 
             {/* 3 Pop-EdTech Feature Pills with crisp WCAG dark-stroke Lucide icons */}
@@ -234,9 +253,15 @@ export function GamifiedLandingClient({
                   submitLabel="Bắt đầu học ngay 🚀"
                   bannerStyle
                   popBrutalist
+                  pinInputRef={pinInputRef}
                   onSelectedStudentChange={(id) => {
                     setSelectedStudentId(id);
+                    setEnteredPin("");
                     if (id) setChapterHint(null);
+                  }}
+                  onPinChange={(nextPin) => {
+                    setEnteredPin(nextPin);
+                    if (nextPin.length === 4) setChapterHint(null);
                   }}
                 />
               </div>

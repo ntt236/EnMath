@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getTeacherSession } from "@/lib/auth/teacher-auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { recalculateAttemptAndSessionScores } from "@/lib/teacher/recovery";
 
 const OverrideSchema = z.object({
   score: z.number().min(0).max(10).optional(),
@@ -112,74 +113,16 @@ export async function POST(
       })
       .eq("id", answerId);
 
-    // 2. Recalculate attempt totals cleanly from all answers in this attempt
-    const { data: allAnswers } = await supabase
-      .from("attempt_answers")
-      .select("score_awarded, teacher_override_score, exercise_questions!inner(part_number)")
-      .eq("attempt_id", attInfo.id);
-
-    let s1 = 0;
-    let s2 = 0;
-    let s3 = 0;
-    let s4 = 0;
-    for (const a of allAnswers ?? []) {
-      const pts = Number(a.teacher_override_score ?? a.score_awarded ?? 0);
-      const part = (a.exercise_questions as unknown as { part_number: number })
-        .part_number;
-      if (part === 1) s1 += pts;
-      else if (part === 2) s2 += pts;
-      else if (part === 3) s3 += pts;
-      else s4 += pts;
-    }
-
-    const maxSessScore = Number(attInfo.exercise_sessions.max_score ?? 10);
-    const newTotal = Math.round(Math.min(maxSessScore, s1 + s2 + s3 + s4) * 100) / 100;
-
-    await supabase
-      .from("exercise_attempts")
-      .update({
-        score_mcq: Math.round(s1 * 100) / 100,
-        score_true_false: Math.round(s2 * 100) / 100,
-        score_short_answer: Math.round(s3 * 100) / 100,
-        score_written: Math.round(s4 * 100) / 100,
-        total_score: newTotal,
-      })
-      .eq("id", attInfo.id);
-
-    // 3. Update parent exercise_sessions scores without overwriting Attempt 2 final_score if editing Attempt 1
-    const sess = attInfo.exercise_sessions;
-    const nextAtt1 =
-      attInfo.attempt_number === 1
-        ? newTotal
-        : sess.attempt_1_score !== null
-          ? Number(sess.attempt_1_score)
-          : null;
-    const nextAtt2 =
-      attInfo.attempt_number >= 2
-        ? newTotal
-        : sess.attempt_2_score !== null
-          ? Number(sess.attempt_2_score)
-          : null;
-    const nextFinal = nextAtt2 ?? nextAtt1 ?? newTotal;
-
-    const sessUpdate: Record<string, unknown> = {
-      attempt_1_score: nextAtt1,
-      attempt_2_score: nextAtt2,
-      final_score: nextFinal,
-      updated_at: nowIso,
-    };
-
-    await supabase
-      .from("exercise_sessions")
-      .update(sessUpdate)
-      .eq("id", attInfo.session_id);
+    // 2. Recalculate attempt & session totals cleanly via shared helper
+    const { newAttemptTotal, newFinalScore } =
+      await recalculateAttemptAndSessionScores(supabase, attInfo.id);
 
     return NextResponse.json({
       ok: true,
       action: "override",
       newQuestionScore: clampedScore,
-      newAttemptTotal: newTotal,
-      newFinalScore: nextFinal,
+      newAttemptTotal,
+      newFinalScore,
     });
   } catch (err) {
     console.error("[POST /api/teacher/answers/[answerId]/override]", err);
